@@ -20,6 +20,7 @@ var level := 1
 var xp_progress := 0.0
 var claimed_pass_rewards: Array = []
 var pass_skin_unlocked := false
+var current_section := "DOWNY"
 
 func _ready() -> void:
     _load_progress()
@@ -188,6 +189,7 @@ func _add_nav_button(parent: VBoxContainer, caption: String, section: String) ->
     parent.add_child(button)
 
 func _show_section(section: String) -> void:
+    current_section = section
     if section_content != null and is_instance_valid(section_content):
         section_content.queue_free()
     var panel_box := VBoxContainer.new()
@@ -259,6 +261,8 @@ func _show_section(section: String) -> void:
                 claim.disabled = claimed_pass_rewards.has(reward_number) or level < required_level
                 row.add_child(claim)
                 var pass_status := Label.new()
+                pass_status.add_theme_font_size_override("font_size", 12)
+                row.add_child(pass_status)
                 claim.pressed.connect(_claim_pass_reward.bind(reward_number, claim, pass_status))
             var pass_status_label := Label.new()
             pass_status_label.text = "Odměny se odemykají podle levelu. Zatím level %d." % level
@@ -400,6 +404,7 @@ func _on_finish(body: Node3D) -> void:
         course_started = false
         section_panel.visible = true
         player.global_position = Vector3(0, 1, 3)
+        _show_section(current_section)
         _save_progress()
 
 func _process(_delta: float) -> void:
