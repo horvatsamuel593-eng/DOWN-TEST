@@ -14,8 +14,15 @@ var free_pass_claimed := false
 var course_started := false
 var finish_area: Area3D
 var currency_label: Label
+var xp_label: Label
+var xp_bar: ProgressBar
+var level := 1
+var xp_progress := 0.0
+var claimed_pass_rewards: Array = []
+var pass_skin_unlocked := false
 
 func _ready() -> void:
+    _load_progress()
     _setup_input()
     _make_world()
     _make_lobby()
@@ -224,30 +231,39 @@ func _show_section(section: String) -> void:
             )
         "PASS":
             _add_info(panel_box, "BEZPLATNÝ DOWN PASS")
-            _add_info(panel_box, "Všechny úrovně jsou zdarma. Odměny jsou coiny a gemy.")
-            _add_info(panel_box, "Úroveň 1: 1 000 coinů")
-            _add_info(panel_box, "Úroveň 2: 50 gemů")
-            _add_info(panel_box, "Úroveň 3: 2 000 coinů")
-            _add_info(panel_box, "Úroveň 4: 100 gemů")
-            _add_info(panel_box, "KONEC PASSU: exkluzivní skin")
-            var claim := Button.new()
-            claim.text = "VYZVEDNOUT BEZPLATNÉ ODMĚNY"
-            claim.custom_minimum_size = Vector2(330, 52)
-            claim.disabled = free_pass_claimed
-            panel_box.add_child(claim)
-            var pass_status := Label.new()
-            pass_status.text = "Ukázkový pass: odměny lze vyzvednout jednou."
-            pass_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-            panel_box.add_child(pass_status)
-            claim.pressed.connect(func():
-                if not free_pass_claimed:
-                    coins += 3000
-                    gems += 150
-                    free_pass_claimed = true
-                    _refresh_currency()
-                    claim.disabled = true
-                    pass_status.text = "Coiny a gemy vyzvednuty! Skin na konci passu je zatím ukázková odměna."
-            )
+            _add_info(panel_box, "Celkem 100 odměn. Každých 10 levelů odemkneš další odměnu.")
+            _add_info(panel_box, "Poslední odměna na levelu 1 000 je speciální skin.")
+            var scroll := ScrollContainer.new()
+            scroll.custom_minimum_size = Vector2(480, 230)
+            scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+            panel_box.add_child(scroll)
+            var rewards := VBoxContainer.new()
+            rewards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            scroll.add_child(rewards)
+            for i in range(100):
+                var reward_number := i + 1
+                var required_level := reward_number * 10
+                var row := HBoxContainer.new()
+                rewards.add_child(row)
+                var reward_text := Label.new()
+                if reward_number == 100:
+                    reward_text.text = "Odměna 100  •  LEVEL 1000  •  SPECIÁLNÍ SKIN"
+                elif reward_number % 2 == 1:
+                    reward_text.text = "Odměna %d  •  LEVEL %d  •  500 coinů" % [reward_number, required_level]
+                else:
+                    reward_text.text = "Odměna %d  •  LEVEL %d  •  25 gemů" % [reward_number, required_level]
+                reward_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+                row.add_child(reward_text)
+                var claim := Button.new()
+                claim.text = "VYZVEDNUTO" if claimed_pass_rewards.has(reward_number) else "VYZVEDNOUT"
+                claim.disabled = claimed_pass_rewards.has(reward_number) or level < required_level
+                row.add_child(claim)
+                var pass_status := Label.new()
+                claim.pressed.connect(_claim_pass_reward.bind(reward_number, claim, pass_status))
+            var pass_status_label := Label.new()
+            pass_status_label.text = "Odměny se odemykají podle levelu. Zatím level %d." % level
+            pass_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            panel_box.add_child(pass_status_label)
         "SKINS":
             _add_info(panel_box, "Vzhledy pro tvého Downyho.")
             _add_info(panel_box, "Každý skin stojí 10 000 000 Downpointů.")
@@ -278,6 +294,63 @@ func _add_info(parent: VBoxContainer, message: String) -> void:
 func _refresh_currency() -> void:
     if currency_label != null:
         currency_label.text = "🪙 %s     💎 %s     🔵 %s DP" % [str(coins), str(gems), str(downpoints)]
+
+func _refresh_xp() -> void:
+    if xp_label != null:
+        xp_label.text = "LEVEL %d   •   XP %.2f / 1.00" % [level, xp_progress]
+    if xp_bar != null:
+        xp_bar.value = xp_progress
+
+func _add_win_xp() -> void:
+    xp_progress += 0.5
+    if xp_progress >= 1.0:
+        xp_progress -= 1.0
+        level += 1
+    _refresh_xp()
+    _save_progress()
+
+func _claim_pass_reward(reward_number: int, claim_button: Button, status_label_node: Label) -> void:
+    var required_level := reward_number * 10
+    if level < required_level or claimed_pass_rewards.has(reward_number):
+        return
+    claimed_pass_rewards.append(reward_number)
+    if reward_number == 100:
+        pass_skin_unlocked = true
+        status_label_node.text = "Speciální skin z PASSU odemčen!"
+    elif reward_number % 2 == 1:
+        coins += 500
+        status_label_node.text = "Získáváš 500 coinů!"
+    else:
+        gems += 25
+        status_label_node.text = "Získáváš 25 gemů!"
+    claim_button.text = "VYZVEDNUTO"
+    claim_button.disabled = true
+    _refresh_currency()
+    _save_progress()
+
+func _save_progress() -> void:
+    var config := ConfigFile.new()
+    config.set_value("player", "coins", coins)
+    config.set_value("player", "gems", gems)
+    config.set_value("player", "downpoints", downpoints)
+    config.set_value("player", "level", level)
+    config.set_value("player", "xp_progress", xp_progress)
+    config.set_value("pass", "claimed", claimed_pass_rewards)
+    config.set_value("pass", "skin_unlocked", pass_skin_unlocked)
+    config.save("user://down_test_progress.cfg")
+
+func _load_progress() -> void:
+    var config := ConfigFile.new()
+    if config.load("user://down_test_progress.cfg") != OK:
+        return
+    coins = int(config.get_value("player", "coins", coins))
+    gems = int(config.get_value("player", "gems", gems))
+    downpoints = int(config.get_value("player", "downpoints", downpoints))
+    level = int(config.get_value("player", "level", level))
+    xp_progress = float(config.get_value("player", "xp_progress", xp_progress))
+    var saved_claims: Array = config.get_value("pass", "claimed", [])
+    claimed_pass_rewards = saved_claims
+    pass_skin_unlocked = bool(config.get_value("pass", "skin_unlocked", false))
 
 func _add_touch_button(ui: Control, caption: String, offset: Vector2, action: String) -> void:
     var button := Button.new()
@@ -321,11 +394,13 @@ func _start_course() -> void:
 func _on_finish(body: Node3D) -> void:
     if body == player:
         downpoints += 100
+        _add_win_xp()
         _refresh_currency()
-        status_label.text = "CÍL! Získáváš 100 Downpointů. Vrať se do lobby a zahraj znovu."
+        status_label.text = "VÝHRA V TRÉNINKU! +0,50 XP a 100 Downpointů. Vrať se do lobby a zahraj znovu."
         course_started = false
         section_panel.visible = true
         player.global_position = Vector3(0, 1, 3)
+        _save_progress()
 
 func _process(_delta: float) -> void:
     pass
