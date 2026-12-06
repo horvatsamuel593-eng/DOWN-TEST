@@ -240,6 +240,7 @@ class MainActivity : Activity() {
 
     private fun startTraining() {
         practiceStep = 0
+        safeTile = Random.nextInt(9)
         showTraining()
     }
     private fun showTraining() {
