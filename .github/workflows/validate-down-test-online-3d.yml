@@ -1,0 +1,22 @@
+name: Validate DOWN TEST ONLINE 3D
+
+on:
+  push:
+    paths:
+      - "DOWN_TEST_ONLINE_3D/**"
+      - ".github/workflows/validate-down-test-online-3d.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.4.1
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip
+          unzip -q Godot_v4.4.1-stable_linux.x86_64.zip
+          chmod +x Godot_v4.4.1-stable_linux.x86_64
+      - name: Import and validate project
+        run: |
+          ./Godot_v4.4.1-stable_linux.x86_64 --headless --editor --path DOWN_TEST_ONLINE_3D --quit
