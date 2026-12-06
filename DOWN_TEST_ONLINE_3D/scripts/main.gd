@@ -9,7 +9,7 @@ var section_panel: PanelContainer
 var section_content: VBoxContainer
 var coins := 1000
 var gems := 0
-var power_points := 0
+var downpoints := 0
 var free_pass_claimed := false
 var course_started := false
 var finish_area: Area3D
@@ -223,47 +223,49 @@ func _show_section(section: String) -> void:
                     invite_status.text = "Pozvánka pro " + friend_name + " bude dostupná po zapojení online hry."
             )
         "PASS":
-            _add_info(panel_box, "BEZPLATNÝ PASS")
-            _add_info(panel_box, "Odměny jsou zdarma – žádná placená cesta.")
+            _add_info(panel_box, "BEZPLATNÝ DOWN PASS")
+            _add_info(panel_box, "Všechny úrovně jsou zdarma. Odměny jsou coiny a gemy.")
             _add_info(panel_box, "Úroveň 1: 1 000 coinů")
-            _add_info(panel_box, "Úroveň 2: 10 gemů")
-            _add_info(panel_box, "Úroveň 3: 100 Power Pointů")
+            _add_info(panel_box, "Úroveň 2: 50 gemů")
+            _add_info(panel_box, "Úroveň 3: 2 000 coinů")
+            _add_info(panel_box, "Úroveň 4: 100 gemů")
+            _add_info(panel_box, "KONEC PASSU: exkluzivní skin")
             var claim := Button.new()
-            claim.text = "VYZVEDNOUT ODMĚNU"
-            claim.custom_minimum_size = Vector2(260, 52)
+            claim.text = "VYZVEDNOUT BEZPLATNÉ ODMĚNY"
+            claim.custom_minimum_size = Vector2(330, 52)
             claim.disabled = free_pass_claimed
             panel_box.add_child(claim)
             var pass_status := Label.new()
-            pass_status.text = "Odměnu lze vyzvednout jednou."
+            pass_status.text = "Ukázkový pass: odměny lze vyzvednout jednou."
+            pass_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
             panel_box.add_child(pass_status)
             claim.pressed.connect(func():
                 if not free_pass_claimed:
-                    coins += 1000
-                    gems += 10
-                    power_points += 100
+                    coins += 3000
+                    gems += 150
                     free_pass_claimed = true
                     _refresh_currency()
                     claim.disabled = true
-                    pass_status.text = "Odměny vyzvednuty!"
+                    pass_status.text = "Coiny a gemy vyzvednuty! Skin na konci passu je zatím ukázková odměna."
             )
         "SKINS":
             _add_info(panel_box, "Vzhledy pro tvého Downyho.")
-            _add_info(panel_box, "Speciální skin – cena: 10 000 000 coinů.")
+            _add_info(panel_box, "Každý skin stojí 10 000 000 Downpointů.")
             var skin := Button.new()
-            skin.text = "KOUPIT SKIN  •  10 000 000 COINŮ"
-            skin.custom_minimum_size = Vector2(390, 52)
+            skin.text = "KOUPIT SKIN  •  10 000 000 DOWNPOINTŮ"
+            skin.custom_minimum_size = Vector2(430, 52)
             panel_box.add_child(skin)
             var skin_status := Label.new()
-            skin_status.text = "Coiny získáš za dokončené závody: 1 000 za výhru."
+            skin_status.text = "Za dokončený závod získáš 100 Downpointů."
             skin_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
             panel_box.add_child(skin_status)
             skin.pressed.connect(func():
-                if coins >= 10000000:
-                    coins -= 10000000
+                if downpoints >= 10000000:
+                    downpoints -= 10000000
                     _refresh_currency()
                     skin_status.text = "Skin zakoupen!"
                 else:
-                    skin_status.text = "Ještě nemáš dost coinů. Za výhru získáš 1 000."
+                    skin_status.text = "Ještě nemáš dost Downpointů. Za závod získáš 100."
             )
 
 func _add_info(parent: VBoxContainer, message: String) -> void:
@@ -275,7 +277,7 @@ func _add_info(parent: VBoxContainer, message: String) -> void:
 
 func _refresh_currency() -> void:
     if currency_label != null:
-        currency_label.text = "🪙 %s     💎 %s     ⚡ %s" % [str(coins), str(gems), str(power_points)]
+        currency_label.text = "🪙 %s     💎 %s     🔵 %s DP" % [str(coins), str(gems), str(downpoints)]
 
 func _add_touch_button(ui: Control, caption: String, offset: Vector2, action: String) -> void:
     var button := Button.new()
@@ -318,9 +320,9 @@ func _start_course() -> void:
 
 func _on_finish(body: Node3D) -> void:
     if body == player:
-        coins += 1000
+        downpoints += 100
         _refresh_currency()
-        status_label.text = "CÍL! Získáváš 1 000 coinů. Vrať se do lobby a zahraj znovu."
+        status_label.text = "CÍL! Získáváš 100 Downpointů. Vrať se do lobby a zahraj znovu."
         course_started = false
         section_panel.visible = true
         player.global_position = Vector3(0, 1, 3)
