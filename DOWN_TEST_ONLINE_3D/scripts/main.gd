@@ -5,6 +5,8 @@ const PLAYER_SCRIPT := preload("res://scripts/player.gd")
 var player: CharacterBody3D
 var camera: Camera3D
 var status_label: Label
+var course_started := false
+var course_nodes: Array[Node] = []
 
 func _ready() -> void:
     _setup_input()
@@ -55,7 +57,7 @@ func _make_lobby() -> void:
     for i in range(5):
         _box("Practice obstacle %d" % i, Vector3(-6 + i * 3, 0.4, -14), Vector3(1.5, 0.8, 1.5), Color(0.95, 0.55, 0.25))
 
-func _box(label: String, pos: Vector3, size: Vector3, color: Color) -> void:
+func _box(label: String, pos: Vector3, size: Vector3, color: Color) -> StaticBody3D:
     var body := StaticBody3D.new()
     body.name = label
     body.position = pos
@@ -73,6 +75,7 @@ func _box(label: String, pos: Vector3, size: Vector3, color: Color) -> void:
     collision.shape = shape
     body.add_child(collision)
     add_child(body)
+    return body
 
 func _make_player() -> void:
     player = CharacterBody3D.new()
@@ -118,6 +121,15 @@ func _make_hud() -> void:
     status_label.position = Vector2(24, 58)
     status_label.add_theme_font_size_override("font_size", 17)
     layer.add_child(status_label)
+
+    var play_button := Button.new()
+    play_button.text = "PLAY"
+    play_button.position = Vector2(24, 100)
+    play_button.custom_minimum_size = Vector2(180, 58)
+    play_button.add_theme_font_size_override("font_size", 24)
+    play_button.pressed.connect(_start_course)
+    layer.add_child(play_button)
+
     _add_touch_button(layer, "◀", Vector2(28, -112), "move_left")
     _add_touch_button(layer, "▶", Vector2(148, -112), "move_right")
     _add_touch_button(layer, "▲", Vector2(88, -172), "move_forward")
@@ -140,6 +152,23 @@ func _add_touch_button(layer: CanvasLayer, caption: String, offset: Vector2, act
     button.button_up.connect(func(): Input.action_release(action))
     layer.add_child(button)
 
+func _start_course() -> void:
+    if course_started:
+        return
+    course_started = true
+    status_label.text = "TRÉNINKOVÝ ZÁVOD  •  Dostaň se až na konec!"
+    for node in get_tree().get_nodes_in_group("lobby_only"):
+        node.queue_free()
+    var start := player.global_position
+    player.global_position = Vector3(0, 1, 5)
+    _box("Course base", Vector3(0, -0.5, -28), Vector3(12, 1, 75), Color(0.20, 0.18, 0.35))
+    for i in range(8):
+        var x := [-3.0, 2.5, -2.0, 3.0, -3.0, 2.0, -2.5, 3.0][i]
+        var z := -5.0 - float(i) * 7.0
+        var obstacle := _box("Jump obstacle %d" % i, Vector3(x, 0.8, z), Vector3(2.5, 1.6, 2.5), Color(0.98, 0.48 + float(i) * 0.035, 0.24))
+        obstacle.add_to_group("course_obstacles")
+    _box("Finish platform", Vector3(0, 0.1, -65), Vector3(10, 0.4, 5), Color(0.2, 0.85, 0.55))
+
 func _process(_delta: float) -> void:
-    if player != null and status_label != null:
-        status_label.text = "LOBBY  •  Pohyb: WASD / šipky  •  Skok: mezerník"
+    if player != null and status_label != null and not course_started:
+        pass
