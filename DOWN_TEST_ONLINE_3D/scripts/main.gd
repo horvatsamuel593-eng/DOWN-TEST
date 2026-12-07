@@ -472,7 +472,7 @@ func _show_section(section: String) -> void:
             daily_button.custom_minimum_size = Vector2(360, 58)
             panel_box.add_child(daily_button)
             var daily_status := Label.new()
-            daily_status.text = "Odměna: 500 coinů + 25 gemů + 100 Downpointů"
+            daily_status.text = "Odměna: 500 coinů + 25 gemů + 50 Downpointů"
             daily_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
             panel_box.add_child(daily_status)
             daily_button.pressed.connect(func():
@@ -481,7 +481,7 @@ func _show_section(section: String) -> void:
                 daily_claim_date = _today_string()
                 coins += 500
                 gems += 25
-                downpoints += 100
+                downpoints += 50
                 daily_button.text = "DNES UŽ VYZVEDNUTO"
                 daily_button.disabled = true
                 daily_status.text = "Denní odměna připsána! Zítra si můžeš vyzvednout další."
