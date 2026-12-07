@@ -244,11 +244,15 @@ func _make_hud() -> void:
     ui.add_child(xp_bar)
     _refresh_xp()
 
+    var nav_scroll := ScrollContainer.new()
+    nav_scroll.position = Vector2(24, 145)
+    nav_scroll.size = Vector2(205, 470)
+    nav_scroll.custom_minimum_size = Vector2(205, 470)
+    ui.add_child(nav_scroll)
     var nav := VBoxContainer.new()
-    nav.position = Vector2(24, 145)
-    nav.custom_minimum_size = Vector2(190, 0)
+    nav.custom_minimum_size = Vector2(185, 0)
     nav.add_theme_constant_override("separation", 12)
-    ui.add_child(nav)
+    nav_scroll.add_child(nav)
     _add_nav_button(nav, "DOWNY", "DOWNY")
     _add_nav_button(nav, "DOWŇÁCI", "DOWŇÁCI")
     _add_nav_button(nav, "PASS", "PASS")
@@ -409,6 +413,7 @@ func _add_nav_button(parent: VBoxContainer, caption: String, section: String) ->
     button.custom_minimum_size = Vector2(180, 62)
     button.add_theme_font_size_override("font_size", 21)
     button.set_meta("section", section)
+    button.pressed.connect(_play_sfx.bind(620.0))
     button.pressed.connect(_show_section.bind(section))
     parent.add_child(button)
 
@@ -430,7 +435,7 @@ func _show_section(section: String) -> void:
         "SHOP":
             _add_info(panel_box, "TAJNÝ OBCHOD  •  nabídka se mění každý den")
             var secret_names := ["ZLATÉ MÁVNUTÍ","NEONOVÁ AURA","HVĚZDNÝ PÁD","TANČÍCÍ DOWNY"]
-            var day_number := int(Time.get_datetime_dict_from_system().day)
+            var day_number := int(Time.get_unix_time_from_system() / 86400.0)
             var secret_item := secret_names[day_number % secret_names.size()]
             _add_info(panel_box, "Dnešní limitovaná nabídka: " + secret_item + "  •  2 500 coinů")
             var secret_buy := Button.new()
@@ -810,6 +815,7 @@ func _show_section(section: String) -> void:
         "SKINS":
             _add_info(panel_box, "Vzhledy pro tvého Downyho.")
             _add_info(panel_box, "Každý skin stojí 10 000 000 Downpointů.")
+            _add_info(panel_box, "Skiny získané z truhel: " + (", ".join(chest_skins) if not chest_skins.is_empty() else "zatím žádné"))
             var skin := Button.new()
             skin.text = "KOUPIT SKIN  •  10 000 000 DOWNPOINTŮ"
             skin.custom_minimum_size = Vector2(430, 52)
@@ -965,7 +971,10 @@ func _add_touch_button(ui: Control, caption: String, offset: Vector2, action: St
     button.offset_right = offset.x + 92
     button.offset_top = offset.y
     button.offset_bottom = offset.y + 56
-    button.button_down.connect(func(): Input.action_press(action))
+    button.button_down.connect(func():
+        Input.action_press(action)
+        _play_sfx(720.0) if action == "jump" else null
+    )
     button.button_up.connect(func(): Input.action_release(action))
     ui.add_child(button)
 
@@ -1055,6 +1064,7 @@ func _on_finish(body: Node3D) -> void:
 
 func _process(_delta: float) -> void:
     if course_started and player != null and player.global_position.y < -10.0:
+        _play_sfx(160.0)
         player.global_position = Vector3(0, 1, 5)
         player.velocity = Vector3.ZERO
         status_label.text = "Spadl jsi! Zkus překážku znovu."
