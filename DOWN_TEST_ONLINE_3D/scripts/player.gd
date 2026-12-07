@@ -11,6 +11,8 @@ func _physics_process(delta: float) -> void:
         velocity.y -= GRAVITY * delta
     elif Input.is_action_just_pressed("jump"):
         velocity.y = JUMP_VELOCITY
+        if get_parent().has_method("_play_sfx"):
+            get_parent().call("_play_sfx", 720.0)
 
     var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
     var direction := Vector3(input.x, 0, input.y)
