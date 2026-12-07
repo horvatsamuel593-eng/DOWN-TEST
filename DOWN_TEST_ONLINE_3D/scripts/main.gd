@@ -54,6 +54,7 @@ var race_started_msec := 0
 var last_race_time := 0.0
 var achievement_claimed: Array = []
 var task_progress: Array = [0, 0, 0]
+var secret_shop_claim_date := ""
 
 func _ready() -> void:
     _load_progress()
@@ -427,6 +428,29 @@ func _show_section(section: String) -> void:
 
     match section:
         "SHOP":
+            _add_info(panel_box, "TAJNÝ OBCHOD  •  nabídka se mění každý den")
+            var secret_names := ["ZLATÉ MÁVNUTÍ","NEONOVÁ AURA","HVĚZDNÝ PÁD","TANČÍCÍ DOWNY"]
+            var day_number := int(Time.get_datetime_dict_from_system().day)
+            var secret_item := secret_names[day_number % secret_names.size()]
+            _add_info(panel_box, "Dnešní limitovaná nabídka: " + secret_item + "  •  2 500 coinů")
+            var secret_buy := Button.new()
+            secret_buy.text = "KOUPIT TAJNOU NABÍDKU" if secret_shop_claim_date != _today_string() else "DNES JIŽ ZAKOUPENO"
+            secret_buy.disabled = secret_shop_claim_date == _today_string()
+            panel_box.add_child(secret_buy)
+            secret_buy.pressed.connect(func():
+                if secret_shop_claim_date == _today_string():
+                    return
+                if coins < 2500:
+                    _add_info(panel_box, "Nemáš dost coinů na tajnou nabídku.")
+                    return
+                coins -= 2500
+                secret_shop_claim_date = _today_string()
+                shop_owned.append("secret_" + _today_string())
+                secret_buy.text = "DNES JIŽ ZAKOUPENO"
+                secret_buy.disabled = true
+                _refresh_currency()
+                _save_progress()
+            )
             _add_info(panel_box, "COINY = běžné doplňky  •  GEMY = vzácnější doplňky")
             _add_info(panel_box, "Skiny se tady nekupují. Skiny jsou pouze za Downpointy.")
             var shop_items := [
@@ -479,12 +503,14 @@ func _show_section(section: String) -> void:
                 )
         "MORE":
             _add_info(panel_box, "DALŠÍ HERNÍ FUNKCE")
-            for entry in [{"NÁZEV":"DENNÍ ÚKOLY","ID":"TASKS"},{"NÁZEV":"TRUHLY","ID":"CHESTS"},{"NÁZEV":"EMOTY","ID":"EMOTES"},{"NÁZEV":"ÚSPĚCHY","ID":"ACHIEVEMENTS"},{"NÁZEV":"TROFEJE A LIGY","ID":"TROPHIES"},{"NÁZEV":"JMENOVKY","ID":"NAMEPLATES"},{"NÁZEV":"STATISTIKY MAP","ID":"MAP_STATS"},{"NÁZEV":"UPRAVIT DOWNYHO","ID":"CUSTOMIZE"}]:
+            var extra_names := ["DENNÍ ÚKOLY","TRUHLY","EMOTY","ÚSPĚCHY","TROFEJE A LIGY","JMENOVKY","STATISTIKY MAP","UPRAVIT DOWNYHO"]
+            var extra_ids := ["TASKS","CHESTS","EMOTES","ACHIEVEMENTS","TROPHIES","NAMEPLATES","MAP_STATS","CUSTOMIZE"]
+            for i in range(extra_names.size()):
                 var more_button := Button.new()
-                more_button.text = str(entry.NÁZEV)
+                more_button.text = extra_names[i]
                 more_button.custom_minimum_size = Vector2(360, 42)
                 panel_box.add_child(more_button)
-                more_button.pressed.connect(_show_section.bind(str(entry.ID)))
+                more_button.pressed.connect(_show_section.bind(extra_ids[i]))
         "TASKS":
             _ensure_daily_tasks()
             _add_info(panel_box, "Splň úkoly a získej odměny. Úkoly se obnovují každý den.")
@@ -655,6 +681,7 @@ func _show_section(section: String) -> void:
             )
         "DAILY":
             _add_info(panel_box, "Denní odměnu můžeš vyzvednout jednou za každý den.")
+            _add_info(panel_box, "Přihlašovací série: %d dní. Každý 7. den získáš navíc 25 gemů." % daily_streak)
             var daily_button := Button.new()
             daily_button.text = "VYZVEDNOUT DENNÍ ODMĚNU" if daily_claim_date != _today_string() else "DNES UŽ VYZVEDNUTO"
             daily_button.disabled = daily_claim_date == _today_string()
@@ -671,6 +698,9 @@ func _show_section(section: String) -> void:
                 coins += 500
                 gems += 25
                 downpoints += 50
+                if daily_streak > 0 and daily_streak % 7 == 0:
+                    gems += 25
+                    daily_status.text = "Sedmidenní série! Bonus +25 gemů přidán."
                 daily_button.text = "DNES UŽ VYZVEDNUTO"
                 daily_button.disabled = true
                 daily_status.text = "Denní odměna připsána! Zítra si můžeš vyzvednout další."
@@ -709,7 +739,7 @@ func _show_section(section: String) -> void:
                 var entered_name := name_input.text.strip_edges()
                 if not entered_name.is_empty():
                     player_name = entered_name.left(20)
-                    profile_stats.text = "Profil: %s\nLevel: %d\nVýhry: %d\nXP: %.2f / 1.00\nDownpointy: %d" % [player_name, level, wins, xp_progress, downpoints]
+                    profile_stats.text = "Profil: %s\nJmenovka: %s\nLevel: %d\nVýhry: %d\nTrofeje: %d\nXP: %.2f / 1.00\nDownpointy: %d" % [player_name, selected_nameplate, level, wins, trophies, xp_progress, downpoints]
                     _save_progress()
             )
         "DOWNY":
@@ -884,6 +914,7 @@ func _save_progress() -> void:
     config.set_value("extras", "map_best_times", map_best_times)
     config.set_value("extras", "achievement_claimed", achievement_claimed)
     config.set_value("extras", "task_progress", task_progress)
+    config.set_value("extras", "secret_shop_claim_date", secret_shop_claim_date)
     config.save("user://down_test_progress.cfg")
 
 func _load_progress() -> void:
@@ -920,6 +951,7 @@ func _load_progress() -> void:
     map_best_times = config.get_value("extras", "map_best_times", map_best_times)
     achievement_claimed = config.get_value("extras", "achievement_claimed", [])
     task_progress = config.get_value("extras", "task_progress", task_progress)
+    secret_shop_claim_date = str(config.get_value("extras", "secret_shop_claim_date", secret_shop_claim_date))
 
 func _add_touch_button(ui: Control, caption: String, offset: Vector2, action: String) -> void:
     var button := Button.new()
