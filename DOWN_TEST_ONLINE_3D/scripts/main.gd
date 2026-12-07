@@ -104,7 +104,7 @@ func _make_lobby_music() -> void:
         var note_time := fposmod(time, beat_seconds)
         var envelope := minf(1.0, note_time * 18.0) * (1.0 - 0.18 * note_time / beat_seconds)
         var lead := sin(TAU * melody[note_index] * time) * 0.20
-        var bass_frequency := [130.81, 146.83, 164.81, 196.0][(beat_index / 4) % 4]
+        var bass_frequency: float = [130.81, 146.83, 164.81, 196.0][(beat_index / 4) % 4]
         var bass := sin(TAU * bass_frequency * time) * 0.16
         var kick := 0.0
         if note_time < 0.12:
@@ -436,7 +436,7 @@ func _show_section(section: String) -> void:
             _add_info(panel_box, "TAJNÝ OBCHOD  •  nabídka se mění každý den")
             var secret_names := ["ZLATÉ MÁVNUTÍ","NEONOVÁ AURA","HVĚZDNÝ PÁD","TANČÍCÍ DOWNY"]
             var day_number := int(Time.get_unix_time_from_system() / 86400.0)
-            var secret_item := secret_names[day_number % secret_names.size()]
+            var secret_item: String = secret_names[day_number % secret_names.size()]
             _add_info(panel_box, "Dnešní limitovaná nabídka: " + secret_item + "  •  2 500 coinů")
             var secret_buy := Button.new()
             secret_buy.text = "KOUPIT TAJNOU NABÍDKU" if secret_shop_claim_date != _today_string() else "DNES JIŽ ZAKOUPENO"
@@ -599,7 +599,7 @@ func _show_section(section: String) -> void:
             var plates := ["ZÁKLADNÍ","ZÁVODNÍK","VÍTĚZ","ŠAMPION"]
             for i in range(plates.size()):
                 var plate: String = plates[i]
-                var unlocked := i == 0 or trophies >= [0, 10, 30, 60][i]
+                var unlocked: bool = i == 0 or trophies >= [0, 10, 30, 60][i]
                 var plate_button := Button.new()
                 plate_button.text = ("✓ " if selected_nameplate == plate else "") + plate + ("  •  ODEMČENO" if unlocked else "  •  ZAMČENO")
                 plate_button.disabled = not unlocked
@@ -1009,7 +1009,7 @@ func _begin_course() -> void:
         0:
             # Original bumper-style zig-zag obstacle lane.
             for i in range(9):
-                var x := [-3.0, 2.5, -2.0, 3.0, -3.0, 2.0, -2.5, 3.0, 0.0][i]
+                var x: float = [-3.0, 2.5, -2.0, 3.0, -3.0, 2.0, -2.5, 3.0, 0.0][i]
                 var z := -5.0 - float(i) * 6.0
                 _box("Bumper %d" % i, Vector3(x, 0.9, z), Vector3(2.8, 1.8, 2.0), Color(0.98, 0.48, 0.24))
         1:
@@ -1022,7 +1022,7 @@ func _begin_course() -> void:
         2:
             # Floating stepping islands with gaps between platforms.
             for i in range(10):
-                var x := [-3.0, 2.5, 0.0, -2.5, 3.0][i % 5]
+                var x: float = [-3.0, 2.5, 0.0, -2.5, 3.0][i % 5]
                 var z := -6.0 - float(i) * 6.0
                 _box("Jump island %d" % i, Vector3(x, 0.25, z), Vector3(3.0, 0.5, 3.0), Color(0.65, 0.42, 0.96))
         3:
