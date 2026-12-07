@@ -31,6 +31,13 @@ var language_code := "cs"
 var nav_button_nodes: Array = []
 var play_button_node: Button
 var lobby_music: AudioStreamPlayer
+var player_name := "Downy hráč"
+var wins := 0
+var selected_map_index := 0
+var daily_claim_date := ""
+var master_volume := 0.8
+var music_volume := 0.65
+var sound_muted := false
 
 func _ready() -> void:
     _load_progress()
@@ -97,7 +104,7 @@ func _make_lobby_music() -> void:
     lobby_music = AudioStreamPlayer.new()
     lobby_music.name = "OriginalLobbyMusic"
     lobby_music.stream = music_stream
-    lobby_music.volume_db = -12.0
+    lobby_music.volume_db = -12.0 + linear_to_db(maxf(music_volume, 0.001))
     add_child(lobby_music)
     lobby_music.play()
 
@@ -227,6 +234,9 @@ func _make_hud() -> void:
     _add_nav_button(nav, "DOWŇÁCI", "DOWŇÁCI")
     _add_nav_button(nav, "PASS", "PASS")
     _add_nav_button(nav, "SKINS", "SKINS")
+    _add_nav_button(nav, "DENNÍ ODMĚNA", "DAILY")
+    _add_nav_button(nav, "MAPY", "MAPS")
+    _add_nav_button(nav, "PROFIL", "PROFILE")
     _add_nav_button(nav, "⚙ " + _t("SETTINGS"), "SETTINGS")
 
     section_panel = PanelContainer.new()
@@ -398,6 +408,41 @@ func _show_section(section: String) -> void:
     match section:
         "SETTINGS":
             _add_info(panel_box, _t("LANGUAGE_HINT"))
+            _add_info(panel_box, "HLAVNÍ HLASITOST")
+            var master_slider := HSlider.new()
+            master_slider.min_value = 0.0
+            master_slider.max_value = 1.0
+            master_slider.step = 0.05
+            master_slider.value = master_volume
+            master_slider.custom_minimum_size = Vector2(360, 35)
+            panel_box.add_child(master_slider)
+            _add_info(panel_box, "HLASITOST HUDBY")
+            var music_slider := HSlider.new()
+            music_slider.min_value = 0.0
+            music_slider.max_value = 1.0
+            music_slider.step = 0.05
+            music_slider.value = music_volume
+            music_slider.custom_minimum_size = Vector2(360, 35)
+            panel_box.add_child(music_slider)
+            var mute_check := CheckBox.new()
+            mute_check.text = "VYPNOUT ZVUK"
+            mute_check.button_pressed = sound_muted
+            panel_box.add_child(mute_check)
+            master_slider.value_changed.connect(func(value: float):
+                master_volume = value
+                _apply_audio_settings()
+                _save_progress()
+            )
+            music_slider.value_changed.connect(func(value: float):
+                music_volume = value
+                _apply_audio_settings()
+                _save_progress()
+            )
+            mute_check.toggled.connect(func(value: bool):
+                sound_muted = value
+                _apply_audio_settings()
+                _save_progress()
+            )
             var language_picker := OptionButton.new()
             language_picker.custom_minimum_size = Vector2(360, 52)
             var language_names := ["Čeština", "English", "Deutsch", "Français", "Italiano", "Español", "日本語", "Українська", "Русский"]
@@ -417,6 +462,65 @@ func _show_section(section: String) -> void:
                 _show_section("SETTINGS")
                 _refresh_xp()
                 status_label.text = _t("LOBBY_STATUS")
+            )
+        "DAILY":
+            _add_info(panel_box, "Denní odměnu můžeš vyzvednout jednou za každý den.")
+            var daily_button := Button.new()
+            daily_button.text = "VYZVEDNOUT DENNÍ ODMĚNU" if daily_claim_date != _today_string() else "DNES UŽ VYZVEDNUTO"
+            daily_button.disabled = daily_claim_date == _today_string()
+            daily_button.custom_minimum_size = Vector2(360, 58)
+            panel_box.add_child(daily_button)
+            var daily_status := Label.new()
+            daily_status.text = "Odměna: 500 coinů + 25 gemů + 100 Downpointů"
+            daily_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            panel_box.add_child(daily_status)
+            daily_button.pressed.connect(func():
+                if daily_claim_date == _today_string():
+                    return
+                daily_claim_date = _today_string()
+                coins += 500
+                gems += 25
+                downpoints += 100
+                daily_button.text = "DNES UŽ VYZVEDNUTO"
+                daily_button.disabled = true
+                daily_status.text = "Denní odměna připsána! Zítra si můžeš vyzvednout další."
+                _refresh_currency()
+                _save_progress()
+            )
+        "MAPS":
+            _add_info(panel_box, "Vyber si mapu pro další závod. Výběr se uloží.")
+            var map_names := ["BUMPER RUN", "DVEŘNÍ BLUDIŠTĚ", "SKÁKACÍ OSTROVY", "KLIČKOVANÁ CESTA"]
+            for i in range(map_names.size()):
+                var map_button := Button.new()
+                map_button.text = ("✓  " if selected_map_index == i else "   ") + map_names[i]
+                map_button.custom_minimum_size = Vector2(360, 48)
+                panel_box.add_child(map_button)
+                map_button.pressed.connect(func():
+                    selected_map_index = i
+                    _save_progress()
+                    _show_section("MAPS")
+                )
+            _add_info(panel_box, "Vybraná mapa: " + map_names[selected_map_index])
+        "PROFILE":
+            _add_info(panel_box, "Tvůj profil hráče v DOWN TEST: ONLINE")
+            var name_input := LineEdit.new()
+            name_input.text = player_name
+            name_input.placeholder_text = "Jméno hráče"
+            name_input.custom_minimum_size = Vector2(360, 48)
+            panel_box.add_child(name_input)
+            var save_name := Button.new()
+            save_name.text = "ULOŽIT JMÉNO"
+            panel_box.add_child(save_name)
+            var profile_stats := Label.new()
+            profile_stats.text = "Level: %d\nVýhry: %d\nXP: %.2f / 1.00\nDownpointy: %d" % [level, wins, xp_progress, downpoints]
+            profile_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            panel_box.add_child(profile_stats)
+            save_name.pressed.connect(func():
+                var entered_name := name_input.text.strip_edges()
+                if not entered_name.is_empty():
+                    player_name = entered_name.left(20)
+                    profile_stats.text = "Profil: %s\nLevel: %d\nVýhry: %d\nXP: %.2f / 1.00\nDownpointy: %d" % [player_name, level, wins, xp_progress, downpoints]
+                    _save_progress()
             )
         "DOWNY":
             _add_info(panel_box, "Vyber si svého Downyho. Zatím je připravený základní avatar.")
@@ -510,6 +614,18 @@ func _add_info(parent: VBoxContainer, message: String) -> void:
     label.add_theme_font_size_override("font_size", 17)
     parent.add_child(label)
 
+func _apply_audio_settings() -> void:
+    var master_bus := AudioServer.get_bus_index("Master")
+    if master_bus >= 0:
+        AudioServer.set_bus_mute(master_bus, sound_muted)
+        AudioServer.set_bus_volume_db(master_bus, linear_to_db(maxf(master_volume, 0.001)))
+    if lobby_music != null:
+        lobby_music.volume_db = -12.0 + linear_to_db(maxf(music_volume, 0.001))
+
+func _today_string() -> String:
+    var date := Time.get_date_dict_from_system()
+    return "%04d-%02d-%02d" % [date.year, date.month, date.day]
+
 func _refresh_currency() -> void:
     if currency_label != null:
         currency_label.text = "🪙 %s     💎 %s     🔵 %s DP" % [str(coins), str(gems), str(downpoints)]
@@ -555,6 +671,13 @@ func _save_progress() -> void:
     config.set_value("player", "level", level)
     config.set_value("player", "xp_progress", xp_progress)
     config.set_value("settings", "language", language_code)
+    config.set_value("settings", "master_volume", master_volume)
+    config.set_value("settings", "music_volume", music_volume)
+    config.set_value("settings", "sound_muted", sound_muted)
+    config.set_value("player", "name", player_name)
+    config.set_value("player", "wins", wins)
+    config.set_value("player", "selected_map", selected_map_index)
+    config.set_value("daily", "claim_date", daily_claim_date)
     config.set_value("pass", "claimed", claimed_pass_rewards)
     config.set_value("pass", "skin_unlocked", pass_skin_unlocked)
     config.save("user://down_test_progress.cfg")
@@ -569,6 +692,13 @@ func _load_progress() -> void:
     level = int(config.get_value("player", "level", level))
     xp_progress = float(config.get_value("player", "xp_progress", xp_progress))
     language_code = str(config.get_value("settings", "language", language_code))
+    master_volume = float(config.get_value("settings", "master_volume", master_volume))
+    music_volume = float(config.get_value("settings", "music_volume", music_volume))
+    sound_muted = bool(config.get_value("settings", "sound_muted", sound_muted))
+    player_name = str(config.get_value("player", "name", player_name))
+    wins = int(config.get_value("player", "wins", wins))
+    selected_map_index = clampi(int(config.get_value("player", "selected_map", selected_map_index)), 0, 3)
+    daily_claim_date = str(config.get_value("daily", "claim_date", daily_claim_date))
     var saved_claims: Array = config.get_value("pass", "claimed", [])
     claimed_pass_rewards = saved_claims
     pass_skin_unlocked = bool(config.get_value("pass", "skin_unlocked", false))
@@ -607,7 +737,7 @@ func _start_course() -> void:
 func _begin_course() -> void:
     status_label.text = "TRÉNINKOVÝ ZÁVOD  •  Dostaň se až na konec!"
     player.global_position = Vector3(0, 1, 5)
-    stage_number = randi_range(0, 3)
+    stage_number = selected_map_index
     var stage_names := ["BUMPER RUN", "DVEŘNÍ BLUDIŠTĚ", "SKÁKACÍ OSTROVY", "KLIČKOVANÁ CESTA"]
     stage_name = stage_names[stage_number]
     status_label.text = "LEVEL: " + stage_name + "  •  Dostaň se až na konec!"
@@ -655,6 +785,7 @@ func _begin_course() -> void:
 func _on_finish(body: Node3D) -> void:
     if body == player:
         downpoints += 100
+        wins += 1
         _add_win_xp()
         _refresh_currency()
         status_label.text = "VÝHRA: " + stage_name + "  •  +0,50 XP a 100 Downpointů!"
