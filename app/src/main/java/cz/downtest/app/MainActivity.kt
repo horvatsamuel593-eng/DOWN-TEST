@@ -117,12 +117,12 @@ class MainActivity : AppCompatActivity() {
         GameMode("DOWN TEST", "💀"),
         GameMode("AURA TEST", "✨"),
         GameMode("GOONER TEST", "😎"),
-        GameMode("TROLL TEST", "🤡", true),
-        GameMode("GIGACHAD TEST", "🗿", true),
-        GameMode("BRAINROT TEST", "🧠", true),
-        GameMode("NPC TEST", "🤖", true),
-        GameMode("SIGMA TEST", "🐺", true),
-        GameMode("FOOTBALL PASS", "⚽", true)
+        GameMode("TROLL TEST", "🤡"),
+        GameMode("GIGACHAD TEST", "🗿"),
+        GameMode("BRAINROT TEST", "🧠"),
+        GameMode("NPC TEST", "🤖"),
+        GameMode("SIGMA TEST", "🐺"),
+        GameMode("FOOTBALL PASS", "⚽")
     )
 
     private val cameraPermission =
@@ -231,8 +231,7 @@ class MainActivity : AppCompatActivity() {
 
         modes.forEach { mode ->
             val button = makeButton(
-                "${mode.emoji} ${mode.name}" +
-                    if (mode.premium) " 🔒 PREMIUM" else ""
+                "${mode.emoji} ${mode.name}"
             )
 
             list.addView(button, params())
@@ -240,12 +239,6 @@ class MainActivity : AppCompatActivity() {
             button.setOnClickListener {
                 if (mode.name == "FOOTBALL PASS") {
                     showFootballPassScreen()
-                } else if (mode.premium) {
-                    AlertDialog.Builder(this)
-                        .setTitle("🔒 PREMIUM")
-                        .setMessage("Tento režim je zatím zamčený.")
-                        .setPositiveButton("OK", null)
-                        .show()
                 } else {
                     currentMode = mode.name
                     if (mode.name == "DOWN TEST" ||
