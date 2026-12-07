@@ -1,6 +1,7 @@
 extends Node3D
 
 const PLAYER_SCRIPT := preload("res://scripts/player.gd")
+const JOYSTICK_SCRIPT := preload("res://scripts/joystick.gd")
 
 var player: CharacterBody3D
 var camera: Camera3D
@@ -43,6 +44,7 @@ func _setup_input() -> void:
     _add_key_action("move_right", KEY_D)
     _add_key_action("move_right", KEY_RIGHT)
     _add_key_action("jump", KEY_SPACE)
+    _add_key_action("crouch", KEY_CTRL)
 
 func _add_key_action(action: String, key: Key) -> void:
     if not InputMap.has_action(action):
@@ -146,7 +148,7 @@ func _make_hud() -> void:
     _refresh_currency()
 
     status_label = Label.new()
-    status_label.text = "LOBBY  •  Pohyb: WASD / šipky  •  Skok: mezerník"
+    status_label.text = "LOBBY  •  Pohyb: joystick  •  Skrčit: tlačítko  •  Skočit: tlačítko"
     status_label.position = Vector2(24, 62)
     status_label.add_theme_font_size_override("font_size", 16)
     ui.add_child(status_label)
@@ -189,11 +191,19 @@ func _make_hud() -> void:
     play_button.pressed.connect(_start_course)
     ui.add_child(play_button)
 
-    _add_touch_button(ui, "◀", Vector2(28, -112), "move_left")
-    _add_touch_button(ui, "▶", Vector2(148, -112), "move_right")
-    _add_touch_button(ui, "▲", Vector2(88, -172), "move_forward")
-    _add_touch_button(ui, "▼", Vector2(88, -52), "move_back")
-    _add_touch_button(ui, "SKOK", Vector2(-150, -100), "jump")
+    var joystick := Control.new()
+    joystick.set_script(JOYSTICK_SCRIPT)
+    joystick.anchor_left = 0.0
+    joystick.anchor_right = 0.0
+    joystick.anchor_top = 1.0
+    joystick.anchor_bottom = 1.0
+    joystick.offset_left = 28
+    joystick.offset_top = -205
+    joystick.offset_right = 208
+    joystick.offset_bottom = -25
+    ui.add_child(joystick)
+    _add_touch_button(ui, "SKRČIT", Vector2(-270, -100), "crouch")
+    _add_touch_button(ui, "SKOČIT", Vector2(-150, -100), "jump")
 
 func _add_nav_button(parent: VBoxContainer, caption: String, section: String) -> void:
     var button := Button.new()
