@@ -24,6 +24,9 @@ var pass_skin_unlocked := false
 var current_section := "DOWNY"
 var stage_number := 0
 var stage_name := ""
+var loading_overlay: Control
+var loading_progress: ProgressBar
+var loading_title: Label
 
 func _ready() -> void:
     _load_progress()
@@ -208,6 +211,103 @@ func _make_hud() -> void:
     ui.add_child(joystick)
     _add_touch_button(ui, "SKRČIT", Vector2(-270, -100), "crouch")
     _add_touch_button(ui, "SKOČIT", Vector2(-150, -100), "jump")
+
+    loading_overlay = Control.new()
+    loading_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    loading_overlay.visible = false
+    loading_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+    ui.add_child(loading_overlay)
+    var loading_bg := ColorRect.new()
+    loading_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    loading_bg.color = Color(0.10, 0.06, 0.20, 0.98)
+    loading_overlay.add_child(loading_bg)
+
+    var loading_title_label := Label.new()
+    loading_title_label.text = "PŘIPRAV SE!"
+    loading_title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    loading_title_label.anchor_left = 0.5
+    loading_title_label.anchor_right = 0.5
+    loading_title_label.anchor_top = 0.18
+    loading_title_label.anchor_bottom = 0.18
+    loading_title_label.offset_left = -300
+    loading_title_label.offset_right = 300
+    loading_title_label.offset_top = -25
+    loading_title_label.offset_bottom = 35
+    loading_title_label.add_theme_font_size_override("font_size", 38)
+    loading_overlay.add_child(loading_title_label)
+    loading_title = loading_title_label
+
+    var crown_label := Label.new()
+    crown_label.text = "👑"
+    crown_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    crown_label.anchor_left = 0.5
+    crown_label.anchor_right = 0.5
+    crown_label.anchor_top = 0.34
+    crown_label.anchor_bottom = 0.34
+    crown_label.offset_left = -100
+    crown_label.offset_right = 100
+    crown_label.offset_top = -70
+    crown_label.offset_bottom = 70
+    crown_label.add_theme_font_size_override("font_size", 100)
+    loading_overlay.add_child(crown_label)
+
+    var chosen_downy := Label.new()
+    chosen_downy.text = "●"
+    chosen_downy.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    chosen_downy.anchor_left = 0.5
+    chosen_downy.anchor_right = 0.5
+    chosen_downy.anchor_top = 0.52
+    chosen_downy.anchor_bottom = 0.52
+    chosen_downy.offset_left = -100
+    chosen_downy.offset_right = 100
+    chosen_downy.offset_top = -45
+    chosen_downy.offset_bottom = 65
+    chosen_downy.add_theme_font_size_override("font_size", 92)
+    chosen_downy.add_theme_color_override("font_color", Color(0.45, 0.78, 1.0))
+    loading_overlay.add_child(chosen_downy)
+
+    var downy_name := Label.new()
+    downy_name.text = "ZÁKLADNÍ DOWNY"
+    downy_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    downy_name.anchor_left = 0.5
+    downy_name.anchor_right = 0.5
+    downy_name.anchor_top = 0.68
+    downy_name.anchor_bottom = 0.68
+    downy_name.offset_left = -260
+    downy_name.offset_right = 260
+    downy_name.offset_top = -15
+    downy_name.offset_bottom = 35
+    downy_name.add_theme_font_size_override("font_size", 24)
+    loading_overlay.add_child(downy_name)
+
+    loading_progress = ProgressBar.new()
+    loading_progress.anchor_left = 0.5
+    loading_progress.anchor_right = 0.5
+    loading_progress.anchor_top = 0.80
+    loading_progress.anchor_bottom = 0.80
+    loading_progress.offset_left = -230
+    loading_progress.offset_right = 230
+    loading_progress.offset_top = -12
+    loading_progress.offset_bottom = 18
+    loading_progress.min_value = 0
+    loading_progress.max_value = 100
+    loading_overlay.add_child(loading_progress)
+
+    var loading_caption := Label.new()
+    loading_caption.text = "NAČÍTÁNÍ ZÁVODU..."
+    loading_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    loading_caption.anchor_left = 0.5
+    loading_caption.anchor_right = 0.5
+    loading_caption.anchor_top = 0.85
+    loading_caption.anchor_bottom = 0.85
+    loading_caption.offset_left = -250
+    loading_caption.offset_right = 250
+    loading_caption.offset_top = -5
+    loading_caption.offset_bottom = 35
+    loading_caption.add_theme_font_size_override("font_size", 20)
+    loading_overlay.add_child(loading_caption)
+
+
 
 func _add_nav_button(parent: VBoxContainer, caption: String, section: String) -> void:
     var button := Button.new()
@@ -405,8 +505,19 @@ func _start_course() -> void:
     if course_started:
         return
     course_started = true
-    status_label.text = "TRÉNINKOVÝ ZÁVOD  •  Dostaň se až na konec!"
     section_panel.visible = false
+    loading_overlay.visible = true
+    loading_progress.value = 0
+    loading_title.text = "PŘIPRAV SE!"
+    status_label.text = "Načítání závodu..."
+    for step in range(10):
+        await get_tree().create_timer(0.18).timeout
+        loading_progress.value = (step + 1) * 10
+    loading_overlay.visible = false
+    _begin_course()
+
+func _begin_course() -> void:
+    status_label.text = "TRÉNINKOVÝ ZÁVOD  •  Dostaň se až na konec!"
     player.global_position = Vector3(0, 1, 5)
     stage_number = randi_range(0, 3)
     var stage_names := ["BUMPER RUN", "DVEŘNÍ BLUDIŠTĚ", "SKÁKACÍ OSTROVY", "KLIČKOVANÁ CESTA"]
