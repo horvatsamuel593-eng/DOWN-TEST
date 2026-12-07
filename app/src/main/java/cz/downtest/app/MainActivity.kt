@@ -241,14 +241,7 @@ class MainActivity : AppCompatActivity() {
                     showFootballPassScreen()
                 } else {
                     currentMode = mode.name
-                    if (mode.name == "DOWN TEST" ||
-                        mode.name == "AURA TEST" ||
-                        mode.name == "GOONER TEST"
-                    ) {
-                        showTestChoice(mode.name)
-                    } else {
-                        showModeScreen(mode.name)
-                    }
+                    showTestChoice(mode.name)
                 }
             }
         }
