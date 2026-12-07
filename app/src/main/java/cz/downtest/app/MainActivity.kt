@@ -577,7 +577,7 @@ class MainActivity : AppCompatActivity() {
         page.addView(label("Nákup zatím není aktivní. FOOTBALL IQ TEST si můžeš zatím vyzkoušet v náhledovém režimu.", 15f, white), params())
 
         val iqButton = makeButton("⚽ FOOTBALL IQ TEST – NÁHLED")
-        val barcaButton = makeButton("❤️💙 BARÇA FAN TEST 🔒")
+        val barcaButton = makeButton("❤️💙 BARÇA IQ TEST")
         val madridButton = makeButton("🤍 MADRID TEST 🔒")
         val czechButton = makeButton("🇨🇿 CZECH FOOTBALL IQ 🔒")
         val backButton = makeButton("⬅ ZPĚT")
@@ -589,7 +589,8 @@ class MainActivity : AppCompatActivity() {
         page.addView(backButton, params())
 
         iqButton.setOnClickListener { startQuestions("FOOTBALL IQ TEST") }
-        listOf(barcaButton, madridButton, czechButton).forEach { button ->
+        barcaButton.setOnClickListener { startQuestions("BARÇA IQ TEST") }
+        listOf(madridButton, czechButton).forEach { button ->
             button.setOnClickListener {
                 Toast.makeText(this, "Tento test bude doplněn později.", Toast.LENGTH_SHORT).show()
             }
@@ -621,6 +622,29 @@ class MainActivity : AppCompatActivity() {
         Question("20/20 – POZNEJ HRÁČE", listOf("Carlos Tevez" to 0, "Sergio Agüero" to 1, "Gonzalo Higuaín" to 0, "Radamel Falcao" to 0), imageAsset = "aguero")
     )
 
+    private fun barcaIqQuestions(): List<Question> = listOf(
+        Question("1. Kdo vstřelil vítězný gól Barcelony ve finále Ligy mistrů 2006?", listOf("Juliano Belletti" to 1, "Samuel Eto'o" to 0, "Ronaldinho" to 0, "Deco" to 0)),
+        Question("2. Který tým Barcelona porazila ve finále Ligy mistrů 2009?", listOf("Manchester United" to 1, "Chelsea" to 0, "Arsenal" to 0, "Liverpool" to 0)),
+        Question("3. Kdo trénoval Barcelonu při zisku šesti trofejí v roce 2009?", listOf("Pep Guardiola" to 1, "Frank Rijkaard" to 0, "Luis Enrique" to 0, "Tito Vilanova" to 0)),
+        Question("4. Kdo vstřelil gól Barcelony v semifinále proti Chelsea v roce 2009?", listOf("Andrés Iniesta" to 1, "Xavi" to 0, "Lionel Messi" to 0, "Thierry Henry" to 0)),
+        Question("5. Jak se přezdívalo slavnému týmu Barcelony z počátku 90. let?", listOf("Dream Team" to 1, "Golden Team" to 0, "Magic Team" to 0, "Super Team" to 0)),
+        Question("6. Kdo byl kapitánem Barcelony při finále Ligy mistrů 2011?", listOf("Carles Puyol" to 1, "Gerard Piqué" to 0, "Víctor Valdés" to 0, "Xavi" to 0)),
+        Question("7. Kteří dva hráči Barcelony skórovali ve finále Ligy mistrů 2015?", listOf("Luis Suárez a Neymar" to 1, "Messi a Neymar" to 0, "Pedro a Messi" to 0, "Iniesta a Suárez" to 0)),
+        Question("8. Který nizozemský útočník přišel do Barcelony z AC Milán v roce 1998?", listOf("Patrick Kluivert" to 1, "Marc Overmars" to 0, "Frank de Boer" to 0, "Ronald de Boer" to 0)),
+        Question("9. Který brankář byl dlouho jedničkou Barcelony v éře Xaviho a Iniesty?", listOf("Víctor Valdés" to 1, "José Manuel Pinto" to 0, "Claudio Bravo" to 0, "Marc-André ter Stegen" to 0)),
+        Question("10. Který hráč Barcelony měl přezdívku „El Guaje“?", listOf("David Villa" to 1, "Pedro" to 0, "Luis Suárez" to 0, "Samuel Eto'o" to 0)),
+        Question("11. Kdo trénoval Barcelonu při vítězství 6:1 nad PSG v roce 2017?", listOf("Luis Enrique" to 1, "Pep Guardiola" to 0, "Ernesto Valverde" to 0, "Ronald Koeman" to 0)),
+        Question("12. Kdo vstřelil vítězný gól Barcelony ve finále Evropského poháru 1992?", listOf("Ronald Koeman" to 1, "Hristo Stoichkov" to 0, "Michael Laudrup" to 0, "Pep Guardiola" to 0)),
+        Question("13. Který z těchto hráčů patřil do útočného tria MSN?", listOf("Neymar" to 1, "David Villa" to 0, "Pedro" to 0, "Alexis Sánchez" to 0)),
+        Question("14. Který hráč Barcelony získal Zlatý míč v roce 1999?", listOf("Rivaldo" to 1, "Ronaldinho" to 0, "Luis Figo" to 0, "Patrick Kluivert" to 0)),
+        Question("15. Který tým Barcelona porazila ve finále Ligy mistrů 2011?", listOf("Manchester United" to 1, "Bayern Mnichov" to 0, "Chelsea" to 0, "Arsenal" to 0)),
+        Question("16. Na kterém stadionu Barcelona získala svůj první Evropský pohár v roce 1992?", listOf("Wembley" to 1, "San Siro" to 0, "Stade de France" to 0, "Old Trafford" to 0)),
+        Question("17. Kdo vstřelil třetí gól Barcelony ve finále Ligy mistrů 2011?", listOf("David Villa" to 1, "Pedro" to 0, "Lionel Messi" to 0, "Xavi" to 0)),
+        Question("18. Kdo trénoval Barcelonu při zisku treble v roce 2015?", listOf("Luis Enrique" to 1, "Pep Guardiola" to 0, "Tito Vilanova" to 0, "Frank Rijkaard" to 0)),
+        Question("19. Který hráč Barcelony vstřelil dva góly při comebacku 6:1 proti PSG v roce 2017?", listOf("Neymar" to 1, "Luis Suárez" to 0, "Lionel Messi" to 0, "Sergi Roberto" to 0)),
+        Question("20. Kdo je historicky nejlepším střelcem Barcelony?", listOf("Lionel Messi" to 1, "César Rodríguez" to 0, "Luis Suárez" to 0, "Ronaldinho" to 0))
+    )
+
     private fun startQuestions(name: String, playIntro: Boolean = true) {
         questionType = name
         currentMode = name
@@ -639,6 +663,7 @@ class MainActivity : AppCompatActivity() {
                 "NPC TEST" -> npcQuestions()
                 "SIGMA TEST" -> sigmaQuestions()
                 "FOOTBALL IQ TEST" -> footballIqQuestions()
+                "BARÇA IQ TEST" -> barcaIqQuestions()
                 else -> downQuestions()
             }
         ).shuffled()
@@ -649,7 +674,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showQuestion() {
         val question = randomizedQuestions[questionIndex]
-        val isFootball = questionType == "FOOTBALL IQ TEST"
+        val isFootball = questionType == "FOOTBALL IQ TEST" || questionType == "BARÇA IQ TEST"
         val page = root()
 
         if (isFootball) {
@@ -657,7 +682,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         page.addView(
-            label(if (isFootball) "⚽ FOOTBALL PASS" else "💀 $questionType – OTÁZKY", 25f, if (isFootball) white else purple, true),
+            label(if (questionType == "BARÇA IQ TEST") "❤️💙 BARÇA IQ TEST" else if (isFootball) "⚽ FOOTBALL PASS" else "💀 $questionType – OTÁZKY", 25f, if (isFootball) white else purple, true),
             params()
         )
         page.addView(
@@ -798,7 +823,7 @@ class MainActivity : AppCompatActivity() {
             "AURA TEST" -> showAuraResult(score)
             "GOONER TEST" -> showGoonerResult(score)
             "TROLL TEST", "GIGACHAD TEST", "BRAINROT TEST", "NPC TEST", "SIGMA TEST" -> showPremiumModeResult(score)
-            "FOOTBALL IQ TEST" -> showFootballIqResult(score)
+            "FOOTBALL IQ TEST", "BARÇA IQ TEST" -> showFootballIqResult(score)
             else -> showDownResult(score)
         }
     }
@@ -860,8 +885,8 @@ class MainActivity : AppCompatActivity() {
     private fun showFootballIqResult(score: Int) {
         val page = root()
         val percentage = (score * 5).coerceIn(0, 100)
-        history.add("FOOTBALL IQ TEST: $score / 20")
-        page.addView(label("⚽ FOOTBALL IQ TEST", 28f, gold, true), params())
+        history.add("$questionType: $score / 20")
+        page.addView(label(if (questionType == "BARÇA IQ TEST") "❤️💙 BARÇA IQ TEST" else "⚽ FOOTBALL IQ TEST", 28f, gold, true), params())
         page.addView(label("$score / 20 správně", 25f, white, true), params())
         page.addView(label("$percentage %", 42f, gold, true), params())
         val rank = when {
@@ -872,12 +897,12 @@ class MainActivity : AppCompatActivity() {
             else -> "JEŠTĚ JE CO STUDOVAT"
         }
         page.addView(label(rank, 20f, white, true), params())
-        page.addView(label("Toto je zatím náhledová verze bez skutečných obrázků a nákupu passu.", 14f, white), params())
+        page.addView(label(if (questionType == "BARÇA IQ TEST") "BARÇA FAN TEST" else "Nákup passu zatím není aktivní.", 14f, white), params())
         val againButton = makeButton("🔄 ZKUSIT ZNOVU")
         val passButton = makeButton("⬅ ZPĚT NA FOOTBALL PASS")
         page.addView(againButton, params())
         page.addView(passButton, params())
-        againButton.setOnClickListener { startQuestions("FOOTBALL IQ TEST") }
+        againButton.setOnClickListener { startQuestions(questionType) }
         passButton.setOnClickListener { showFootballPassScreen() }
         setContentView(page)
     }
