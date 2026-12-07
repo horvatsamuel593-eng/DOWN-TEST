@@ -106,6 +106,7 @@ func _make_lobby_music() -> void:
     lobby_music.stream = music_stream
     lobby_music.volume_db = -12.0 + linear_to_db(maxf(music_volume, 0.001))
     add_child(lobby_music)
+    _apply_audio_settings()
     lobby_music.play()
 
 func _make_world() -> void:
