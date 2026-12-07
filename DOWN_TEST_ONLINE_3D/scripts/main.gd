@@ -815,7 +815,7 @@ func _show_section(section: String) -> void:
         "SKINS":
             _add_info(panel_box, "Vzhledy pro tvého Downyho.")
             _add_info(panel_box, "Každý skin stojí 10 000 000 Downpointů.")
-            _add_info(panel_box, "Skiny získané z truhel: " + (", ".join(chest_skins) if not chest_skins.is_empty() else "zatím žádné"))
+            _add_info(panel_box, "Skiny získané z truhel: " + (str(chest_skins) if not chest_skins.is_empty() else "zatím žádné"))
             var skin := Button.new()
             skin.text = "KOUPIT SKIN  •  10 000 000 DOWNPOINTŮ"
             skin.custom_minimum_size = Vector2(430, 52)
@@ -973,7 +973,8 @@ func _add_touch_button(ui: Control, caption: String, offset: Vector2, action: St
     button.offset_bottom = offset.y + 56
     button.button_down.connect(func():
         Input.action_press(action)
-        _play_sfx(720.0) if action == "jump" else null
+        if action == "jump":
+            _play_sfx(720.0)
     )
     button.button_up.connect(func(): Input.action_release(action))
     ui.add_child(button)
@@ -1074,7 +1075,7 @@ func _update_login_streak() -> void:
     var today := _today_string()
     if last_login_date == today:
         return
-    var yesterday_unix := Time.get_unix_time_from_system() - 86400
+    var yesterday_unix := int(Time.get_unix_time_from_system()) - 86400
     var yesterday := Time.get_date_dict_from_unix_time(yesterday_unix)
     var yesterday_text := "%04d-%02d-%02d" % [yesterday.year, yesterday.month, yesterday.day]
     daily_streak = daily_streak + 1 if last_login_date == yesterday_text else 1
