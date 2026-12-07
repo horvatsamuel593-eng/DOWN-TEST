@@ -39,9 +39,25 @@ var master_volume := 0.8
 var music_volume := 0.65
 var sound_muted := false
 var shop_owned: Array = []
+var chest_skins: Array = []
+var selected_nameplate := "ZÁKLADNÍ"
+var selected_emote := "MÁVNUTÍ"
+var selected_downy_color := "MODRÁ"
+var daily_task_date := ""
+var daily_task_claimed: Array = []
+var daily_streak := 0
+var last_login_date := ""
+var trophies := 0
+var map_wins: Array = [0, 0, 0, 0]
+var map_best_times: Array = [0.0, 0.0, 0.0, 0.0]
+var race_started_msec := 0
+var last_race_time := 0.0
+var achievement_claimed: Array = []
+var task_progress: Array = [0, 0, 0]
 
 func _ready() -> void:
     _load_progress()
+    _update_login_streak()
     _setup_input()
     _make_world()
     _make_lobby()
@@ -166,7 +182,7 @@ func _make_player() -> void:
     mesh.name = "PlayerMesh"
     mesh.mesh = capsule
     var mat := StandardMaterial3D.new()
-    mat.albedo_color = Color(0.45, 0.78, 1.0)
+    mat.albedo_color = _downy_color_value()
     mesh.material_override = mat
     mesh.position.y = 0.75
     player.add_child(mesh)
@@ -238,6 +254,7 @@ func _make_hud() -> void:
     _add_nav_button(nav, "SKINS", "SKINS")
     _add_nav_button(nav, "OBCHOD", "SHOP")
     _add_nav_button(nav, "DENNÍ ODMĚNA", "DAILY")
+    _add_nav_button(nav, "DALŠÍ", "MORE")
     _add_nav_button(nav, "MAPY", "MAPS")
     _add_nav_button(nav, "PROFIL", "PROFILE")
     _add_nav_button(nav, "⚙ " + _t("SETTINGS"), "SETTINGS")
@@ -459,6 +476,125 @@ func _show_section(section: String) -> void:
                     item_label.text = str(item.name) + "  •  ZAKOUPENO"
                     _refresh_currency()
                     _save_progress()
+                )
+        "MORE":
+            _add_info(panel_box, "DALŠÍ HERNÍ FUNKCE")
+            for entry in [{"NÁZEV":"DENNÍ ÚKOLY","ID":"TASKS"},{"NÁZEV":"TRUHLY","ID":"CHESTS"},{"NÁZEV":"EMOTY","ID":"EMOTES"},{"NÁZEV":"ÚSPĚCHY","ID":"ACHIEVEMENTS"},{"NÁZEV":"TROFEJE A LIGY","ID":"TROPHIES"},{"NÁZEV":"JMENOVKY","ID":"NAMEPLATES"},{"NÁZEV":"STATISTIKY MAP","ID":"MAP_STATS"},{"NÁZEV":"UPRAVIT DOWNYHO","ID":"CUSTOMIZE"}]:
+                var more_button := Button.new()
+                more_button.text = str(entry.NÁZEV)
+                more_button.custom_minimum_size = Vector2(360, 42)
+                panel_box.add_child(more_button)
+                more_button.pressed.connect(_show_section.bind(str(entry.ID)))
+        "TASKS":
+            _ensure_daily_tasks()
+            _add_info(panel_box, "Splň úkoly a získej odměny. Úkoly se obnovují každý den.")
+            var task_defs := [
+                {"name":"Dokonči 1 závod","goal":1,"reward_coins":500,"reward_dp":25},
+                {"name":"Dokonči 3 závody","goal":3,"reward_coins":1000,"reward_dp":50},
+                {"name":"Vyhraj 1 závod","goal":1,"reward_gems":5,"reward_dp":25}
+            ]
+            for i in range(task_defs.size()):
+                var task: Dictionary = task_defs[i]
+                var task_row := HBoxContainer.new()
+                panel_box.add_child(task_row)
+                var task_label := Label.new()
+                task_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+                task_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+                task_label.text = "%s  (%d/%d)" % [task.name, int(task_progress[i]), int(task.goal)]
+                task_row.add_child(task_label)
+                var task_claim := Button.new()
+                task_claim.text = "VYZVEDNUTO" if daily_task_claimed.has(i) else "VYZVEDNOUT"
+                task_claim.disabled = daily_task_claimed.has(i) or int(task_progress[i]) < int(task.goal)
+                task_row.add_child(task_claim)
+                task_claim.pressed.connect(_claim_daily_task.bind(i, task, task_claim, task_label))
+        "CHESTS":
+            _add_info(panel_box, "TAJEMNÁ TRUHLA stojí 10 000 coinů.")
+            _add_info(panel_box, "Šance na tajemný skin je přesně 1 %. Skin dostane vlastní vzhled v další úpravě.")
+            var chest_button := Button.new()
+            chest_button.text = "OTEVŘÍT TRUHLU  •  10 000 COINŮ"
+            chest_button.custom_minimum_size = Vector2(380, 58)
+            panel_box.add_child(chest_button)
+            var chest_result := Label.new()
+            chest_result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            panel_box.add_child(chest_result)
+            chest_button.pressed.connect(func():
+                chest_result.text = _open_chest()
+                _refresh_currency()
+                _save_progress()
+            )
+        "EMOTES":
+            _add_info(panel_box, "Vyber emot, který chceš používat. Zatím se zobrazí jako hláška.")
+            for emote in ["MÁVNUTÍ","VÍTĚZNÁ PÓZA","TANEC","SMÍCH"]:
+                var emote_button := Button.new()
+                emote_button.text = ("✓  " if selected_emote == emote else "") + emote
+                panel_box.add_child(emote_button)
+                emote_button.pressed.connect(func():
+                    selected_emote = emote
+                    _save_progress()
+                    _show_section("EMOTES")
+                )
+            var use_emote := Button.new()
+            use_emote.text = "POUŽÍT EMOT"
+            panel_box.add_child(use_emote)
+            use_emote.pressed.connect(func(): status_label.text = player_name + " používá emot: " + selected_emote)
+        "ACHIEVEMENTS":
+            _add_info(panel_box, "Za splněné úspěchy získáš jednorázové odměny.")
+            var achievements := [
+                {"id":"first_win","name":"První vítězství","goal":wins >= 1,"reward":"500 coinů"},
+                {"id":"ten_wins","name":"10 vítězství","goal":wins >= 10,"reward":"10 gemů"},
+                {"id":"dp_hunter","name":"500 Downpointů","goal":downpoints >= 500,"reward":"1000 coinů"},
+                {"id":"level_ten","name":"Level 10","goal":level >= 10,"reward":"25 Downpointů"}
+            ]
+            for achievement in achievements:
+                var ach_row := HBoxContainer.new()
+                panel_box.add_child(ach_row)
+                var ach_label := Label.new()
+                ach_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+                ach_label.text = str(achievement.name) + "  •  " + str(achievement.reward)
+                ach_row.add_child(ach_label)
+                var ach_button := Button.new()
+                ach_button.text = "VYZVEDNUTO" if achievement_claimed.has(achievement.id) else ("VYZVEDNOUT" if achievement.goal else "ZAMČENO")
+                ach_button.disabled = not achievement.goal or achievement_claimed.has(achievement.id)
+                ach_row.add_child(ach_button)
+                ach_button.pressed.connect(_claim_achievement.bind(achievement, ach_button))
+        "TROPHIES":
+            _add_info(panel_box, "Za každé vítězství získáš 1 trofej.")
+            _add_info(panel_box, "Tvoje trofeje: %d" % trophies)
+            var league := "BRONZOVÁ LIGA" if trophies < 10 else ("STŘÍBRNÁ LIGA" if trophies < 30 else ("ZLATÁ LIGA" if trophies < 60 else "DIAMANTOVÁ LIGA"))
+            _add_info(panel_box, "Aktuální liga: " + league)
+            _add_info(panel_box, "Další hranice: 10 / 30 / 60 trofejí")
+        "NAMEPLATES":
+            _add_info(panel_box, "Jmenovky se odemykají podle počtu trofejí.")
+            var plates := ["ZÁKLADNÍ","ZÁVODNÍK","VÍTĚZ","ŠAMPION"]
+            for i in range(plates.size()):
+                var plate: String = plates[i]
+                var unlocked := i == 0 or trophies >= [0, 10, 30, 60][i]
+                var plate_button := Button.new()
+                plate_button.text = ("✓ " if selected_nameplate == plate else "") + plate + ("  •  ODEMČENO" if unlocked else "  •  ZAMČENO")
+                plate_button.disabled = not unlocked
+                panel_box.add_child(plate_button)
+                plate_button.pressed.connect(func():
+                    selected_nameplate = plate
+                    _save_progress()
+                    _show_section("NAMEPLATES")
+                )
+        "MAP_STATS":
+            _add_info(panel_box, "Dokončení a nejlepší časy na mapách.")
+            var stat_names := ["BUMPER RUN","DVEŘNÍ BLUDIŠTĚ","SKÁKACÍ OSTROVY","KLIČKOVANÁ CESTA"]
+            for i in range(stat_names.size()):
+                var best_text := "zatím žádný" if float(map_best_times[i]) <= 0.0 else "%.2f s" % float(map_best_times[i])
+                _add_info(panel_box, "%s  •  Dokončení: %d  •  Nejlepší čas: %s" % [stat_names[i], int(map_wins[i]), best_text])
+        "CUSTOMIZE":
+            _add_info(panel_box, "Změň barvu svého Downyho.")
+            for color_name in ["MODRÁ","ČERVENÁ","ZELENÁ","FIALOVÁ","ŽLUTÁ"]:
+                var color_button := Button.new()
+                color_button.text = ("✓ " if selected_downy_color == color_name else "") + color_name
+                panel_box.add_child(color_button)
+                color_button.pressed.connect(func():
+                    selected_downy_color = color_name
+                    _apply_downy_color()
+                    _save_progress()
+                    _show_section("CUSTOMIZE")
                 )
         "SETTINGS":
             _add_info(panel_box, _t("LANGUAGE_HINT"))
@@ -735,6 +871,19 @@ func _save_progress() -> void:
     config.set_value("pass", "claimed", claimed_pass_rewards)
     config.set_value("pass", "skin_unlocked", pass_skin_unlocked)
     config.set_value("shop", "owned", shop_owned)
+    config.set_value("extras", "chest_skins", chest_skins)
+    config.set_value("extras", "selected_nameplate", selected_nameplate)
+    config.set_value("extras", "selected_emote", selected_emote)
+    config.set_value("extras", "selected_downy_color", selected_downy_color)
+    config.set_value("extras", "daily_task_date", daily_task_date)
+    config.set_value("extras", "daily_task_claimed", daily_task_claimed)
+    config.set_value("extras", "daily_streak", daily_streak)
+    config.set_value("extras", "last_login_date", last_login_date)
+    config.set_value("extras", "trophies", trophies)
+    config.set_value("extras", "map_wins", map_wins)
+    config.set_value("extras", "map_best_times", map_best_times)
+    config.set_value("extras", "achievement_claimed", achievement_claimed)
+    config.set_value("extras", "task_progress", task_progress)
     config.save("user://down_test_progress.cfg")
 
 func _load_progress() -> void:
@@ -758,6 +907,19 @@ func _load_progress() -> void:
     claimed_pass_rewards = saved_claims
     pass_skin_unlocked = bool(config.get_value("pass", "skin_unlocked", false))
     shop_owned = config.get_value("shop", "owned", [])
+    chest_skins = config.get_value("extras", "chest_skins", [])
+    selected_nameplate = str(config.get_value("extras", "selected_nameplate", selected_nameplate))
+    selected_emote = str(config.get_value("extras", "selected_emote", selected_emote))
+    selected_downy_color = str(config.get_value("extras", "selected_downy_color", selected_downy_color))
+    daily_task_date = str(config.get_value("extras", "daily_task_date", daily_task_date))
+    daily_task_claimed = config.get_value("extras", "daily_task_claimed", [])
+    daily_streak = int(config.get_value("extras", "daily_streak", daily_streak))
+    last_login_date = str(config.get_value("extras", "last_login_date", last_login_date))
+    trophies = int(config.get_value("extras", "trophies", trophies))
+    map_wins = config.get_value("extras", "map_wins", map_wins)
+    map_best_times = config.get_value("extras", "map_best_times", map_best_times)
+    achievement_claimed = config.get_value("extras", "achievement_claimed", [])
+    task_progress = config.get_value("extras", "task_progress", task_progress)
 
 func _add_touch_button(ui: Control, caption: String, offset: Vector2, action: String) -> void:
     var button := Button.new()
@@ -827,6 +989,7 @@ func _begin_course() -> void:
                 var x := 0.0 if i % 2 == 0 else 3.2
                 var z := -5.0 - float(i) * 6.0
                 _box("Zigzag block %d" % i, Vector3(x, 1.0, z), Vector3(2.0, 2.0, 2.4), Color(0.98, 0.35, 0.62))
+    race_started_msec = Time.get_ticks_msec()
     _box("Finish platform", Vector3(0, 0.1, -65), Vector3(10, 0.4, 5), Color(0.2, 0.85, 0.55))
     finish_area = Area3D.new()
     finish_area.position = Vector3(0, 1, -65)
@@ -840,15 +1003,22 @@ func _begin_course() -> void:
 
 func _on_finish(body: Node3D) -> void:
     if body == player:
+        last_race_time = float(Time.get_ticks_msec() - race_started_msec) / 1000.0
         downpoints += 50
         wins += 1
+        trophies += 1
+        map_wins[stage_number] = int(map_wins[stage_number]) + 1
+        if float(map_best_times[stage_number]) <= 0.0 or last_race_time < float(map_best_times[stage_number]):
+            map_best_times[stage_number] = last_race_time
+        _update_task_progress()
         _add_win_xp()
+        _play_sfx(880.0)
         _refresh_currency()
         status_label.text = "VÝHRA: " + stage_name + "  •  +0,50 XP a 50 Downpointů!"
         course_started = false
         section_panel.visible = true
         player.global_position = Vector3(0, 1, 3)
-        _show_section(current_section)
+        _show_results()
         _save_progress()
 
 func _process(_delta: float) -> void:
@@ -856,3 +1026,137 @@ func _process(_delta: float) -> void:
         player.global_position = Vector3(0, 1, 5)
         player.velocity = Vector3.ZERO
         status_label.text = "Spadl jsi! Zkus překážku znovu."
+
+
+func _update_login_streak() -> void:
+    var today := _today_string()
+    if last_login_date == today:
+        return
+    var yesterday_unix := Time.get_unix_time_from_system() - 86400
+    var yesterday := Time.get_date_dict_from_unix_time(yesterday_unix)
+    var yesterday_text := "%04d-%02d-%02d" % [yesterday.year, yesterday.month, yesterday.day]
+    daily_streak = daily_streak + 1 if last_login_date == yesterday_text else 1
+    last_login_date = today
+    _save_progress()
+
+func _ensure_daily_tasks() -> void:
+    if daily_task_date != _today_string():
+        daily_task_date = _today_string()
+        daily_task_claimed = []
+        task_progress = [0, 0, 0]
+        _save_progress()
+
+func _update_task_progress() -> void:
+    _ensure_daily_tasks()
+    task_progress[0] = mini(1, int(task_progress[0]) + 1)
+    task_progress[1] = mini(3, int(task_progress[1]) + 1)
+    task_progress[2] = mini(1, int(task_progress[2]) + 1)
+
+func _claim_daily_task(index: int, task: Dictionary, button: Button, label: Label) -> void:
+    _ensure_daily_tasks()
+    if daily_task_claimed.has(index) or int(task_progress[index]) < int(task.goal):
+        return
+    daily_task_claimed.append(index)
+    coins += int(task.get("reward_coins", 0))
+    gems += int(task.get("reward_gems", 0))
+    downpoints += int(task.get("reward_dp", 0))
+    button.text = "VYZVEDNUTO"
+    button.disabled = true
+    label.text = str(task.name) + "  •  SPLNĚNO!"
+    _refresh_currency()
+    _save_progress()
+
+func _open_chest() -> String:
+    if coins < 10000:
+        return "Nemáš dost coinů. Potřebuješ 10 000."
+    coins -= 10000
+    var roll := randi_range(1, 100)
+    if roll == 1:
+        var skin_name := "TAJEMNÝ SKIN " + str(chest_skins.size() + 1)
+        chest_skins.append(skin_name)
+        _play_sfx(1200.0)
+        return "NEUVĚŘITELNÉ! Získal jsi %s! Šance byla 1 %%." % skin_name
+    if roll <= 46:
+        coins += 5000
+        return "Získal jsi zpět 5 000 coinů!"
+    if roll <= 71:
+        downpoints += 25
+        return "Získal jsi 25 Downpointů!"
+    if roll <= 91:
+        gems += 10
+        return "Získal jsi 10 gemů!"
+    coins += 1000
+    return "Získal jsi bonus 1 000 coinů!"
+
+func _claim_achievement(achievement: Dictionary, button: Button) -> void:
+    if achievement_claimed.has(achievement.id) or not achievement.goal:
+        return
+    achievement_claimed.append(achievement.id)
+    match str(achievement.id):
+        "first_win": coins += 500
+        "ten_wins": gems += 10
+        "dp_hunter": coins += 1000
+        "level_ten": downpoints += 25
+    button.text = "VYZVEDNUTO"
+    button.disabled = true
+    _refresh_currency()
+    _save_progress()
+
+func _downy_color_value() -> Color:
+    match selected_downy_color:
+        "ČERVENÁ": return Color(0.95, 0.28, 0.32)
+        "ZELENÁ": return Color(0.30, 0.85, 0.48)
+        "FIALOVÁ": return Color(0.68, 0.38, 0.95)
+        "ŽLUTÁ": return Color(0.98, 0.82, 0.24)
+        _: return Color(0.45, 0.78, 1.0)
+
+func _apply_downy_color() -> void:
+    if player == null:
+        return
+    var mesh := player.get_node_or_null("PlayerMesh") as MeshInstance3D
+    if mesh != null:
+        var material := StandardMaterial3D.new()
+        material.albedo_color = _downy_color_value()
+        mesh.material_override = material
+
+func _show_results() -> void:
+    _show_section("RESULTS")
+    _add_info(section_content, "ZÁVOD DOKONČEN!")
+    _add_info(section_content, "Mapa: %s" % stage_name)
+    _add_info(section_content, "Čas: %.2f sekund" % last_race_time)
+    _add_info(section_content, "Odměny: +50 Downpointů  •  +0,50 XP  •  +1 trofej")
+    _add_info(section_content, "Celkem výher: %d  •  Trofeje: %d" % [wins, trophies])
+    var again := Button.new()
+    again.text = "HRÁT ZNOVU"
+    section_content.add_child(again)
+    again.pressed.connect(_start_course)
+    var lobby := Button.new()
+    lobby.text = "ZPĚT DO LOBBY"
+    section_content.add_child(lobby)
+    lobby.pressed.connect(func():
+        _show_section("DOWNY")
+        status_label.text = "LOBBY"
+    )
+
+func _play_sfx(frequency: float) -> void:
+    if sound_muted or master_volume <= 0.0:
+        return
+    var rate := 22050
+    var count := 2205
+    var bytes := PackedByteArray()
+    bytes.resize(count * 2)
+    for i in range(count):
+        var t := float(i) / float(rate)
+        var envelope := 1.0 - float(i) / float(count)
+        var sample := sin(TAU * frequency * t) * envelope * 0.22
+        bytes.encode_s16(i * 2, int(sample * 32767.0))
+    var stream := AudioStreamWAV.new()
+    stream.format = AudioStreamWAV.FORMAT_16_BITS
+    stream.mix_rate = rate
+    stream.data = bytes
+    var sound := AudioStreamPlayer.new()
+    sound.stream = stream
+    sound.volume_db = -8.0
+    add_child(sound)
+    sound.finished.connect(sound.queue_free)
+    sound.play()
