@@ -1110,6 +1110,7 @@ func _start_course() -> void:
     _begin_course()
 
 func _begin_course() -> void:
+    player.set("controls_enabled", true)
     status_label.text = "TRÉNINKOVÝ ZÁVOD  •  Dostaň se až na konec!"
     player.global_position = Vector3(0, 1, 5)
     stage_number = selected_map_index
@@ -1173,6 +1174,7 @@ func _on_finish(body: Node3D) -> void:
         _refresh_currency()
         status_label.text = "VÝHRA: " + stage_name + "  •  +0,50 XP a 50 Downpointů!"
         course_started = false
+        player.set("controls_enabled", false)
         for node in lobby_hud_nodes:
             node.visible = true
         section_panel.visible = true
