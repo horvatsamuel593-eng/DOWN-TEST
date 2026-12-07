@@ -398,7 +398,10 @@ func _start_course() -> void:
     var stage_names := ["BUMPER RUN", "DVEŘNÍ BLUDIŠTĚ", "SKÁKACÍ OSTROVY", "HOUPEJÍCÍ SE CESTA"]
     stage_name = stage_names[stage_number]
     status_label.text = "LEVEL: " + stage_name + "  •  Dostaň se až na konec!"
-    _box("Course base", Vector3(0, -0.5, -28), Vector3(12, 1, 75), Color(0.20, 0.18, 0.35))
+    if stage_number == 2:
+        _box("Island start pad", Vector3(0, -0.25, 5), Vector3(8, 0.5, 6), Color(0.20, 0.18, 0.35))
+    else:
+        _box("Course base", Vector3(0, -0.5, -28), Vector3(12, 1, 75), Color(0.20, 0.18, 0.35))
     match stage_number:
         0:
             # Original bumper-style zig-zag obstacle lane.
@@ -449,4 +452,7 @@ func _on_finish(body: Node3D) -> void:
         _save_progress()
 
 func _process(_delta: float) -> void:
-    pass
+    if course_started and player != null and player.global_position.y < -10.0:
+        player.global_position = Vector3(0, 1, 5)
+        player.velocity = Vector3.ZERO
+        status_label.text = "Spadl jsi! Zkus překážku znovu."
