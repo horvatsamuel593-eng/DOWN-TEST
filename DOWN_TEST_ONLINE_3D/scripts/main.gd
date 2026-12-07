@@ -395,7 +395,7 @@ func _start_course() -> void:
     section_panel.visible = false
     player.global_position = Vector3(0, 1, 5)
     stage_number = randi_range(0, 3)
-    var stage_names := ["BUMPER RUN", "DVEŘNÍ BLUDIŠTĚ", "SKÁKACÍ OSTROVY", "HOUPEJÍCÍ SE CESTA"]
+    var stage_names := ["BUMPER RUN", "DVEŘNÍ BLUDIŠTĚ", "SKÁKACÍ OSTROVY", "KLIČKOVANÁ CESTA"]
     stage_name = stage_names[stage_number]
     status_label.text = "LEVEL: " + stage_name + "  •  Dostaň se až na konec!"
     if stage_number == 2:
@@ -427,7 +427,7 @@ func _start_course() -> void:
             for i in range(10):
                 var x := 0.0 if i % 2 == 0 else 3.2
                 var z := -5.0 - float(i) * 6.0
-                _box("Swing path block %d" % i, Vector3(x, 1.0, z), Vector3(2.0, 2.0, 2.4), Color(0.98, 0.35, 0.62))
+                _box("Zigzag block %d" % i, Vector3(x, 1.0, z), Vector3(2.0, 2.0, 2.4), Color(0.98, 0.35, 0.62))
     _box("Finish platform", Vector3(0, 0.1, -65), Vector3(10, 0.4, 5), Color(0.2, 0.85, 0.55))
     finish_area = Area3D.new()
     finish_area.position = Vector3(0, 1, -65)
