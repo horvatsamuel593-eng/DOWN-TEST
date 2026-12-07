@@ -21,6 +21,8 @@ var xp_progress := 0.0
 var claimed_pass_rewards: Array = []
 var pass_skin_unlocked := false
 var current_section := "DOWNY"
+var stage_number := 0
+var stage_name := ""
 
 func _ready() -> void:
     _load_progress()
@@ -148,6 +150,19 @@ func _make_hud() -> void:
     status_label.position = Vector2(24, 62)
     status_label.add_theme_font_size_override("font_size", 16)
     ui.add_child(status_label)
+
+    xp_label = Label.new()
+    xp_label.position = Vector2(24, 94)
+    xp_label.size = Vector2(350, 28)
+    xp_label.add_theme_font_size_override("font_size", 18)
+    ui.add_child(xp_label)
+    xp_bar = ProgressBar.new()
+    xp_bar.position = Vector2(24, 122)
+    xp_bar.size = Vector2(300, 18)
+    xp_bar.min_value = 0.0
+    xp_bar.max_value = 1.0
+    ui.add_child(xp_bar)
+    _refresh_xp()
 
     var nav := VBoxContainer.new()
     nav.position = Vector2(24, 145)
@@ -379,11 +394,37 @@ func _start_course() -> void:
     status_label.text = "TRÉNINKOVÝ ZÁVOD  •  Dostaň se až na konec!"
     section_panel.visible = false
     player.global_position = Vector3(0, 1, 5)
+    stage_number = randi_range(0, 3)
+    var stage_names := ["BUMPER RUN", "DVEŘNÍ BLUDIŠTĚ", "SKÁKACÍ OSTROVY", "HOUPEJÍCÍ SE CESTA"]
+    stage_name = stage_names[stage_number]
+    status_label.text = "LEVEL: " + stage_name + "  •  Dostaň se až na konec!"
     _box("Course base", Vector3(0, -0.5, -28), Vector3(12, 1, 75), Color(0.20, 0.18, 0.35))
-    for i in range(8):
-        var x := [-3.0, 2.5, -2.0, 3.0, -3.0, 2.0, -2.5, 3.0][i]
-        var z := -5.0 - float(i) * 7.0
-        _box("Jump obstacle %d" % i, Vector3(x, 0.8, z), Vector3(2.5, 1.6, 2.5), Color(0.98, 0.48 + float(i) * 0.035, 0.24))
+    match stage_number:
+        0:
+            # Original bumper-style zig-zag obstacle lane.
+            for i in range(9):
+                var x := [-3.0, 2.5, -2.0, 3.0, -3.0, 2.0, -2.5, 3.0, 0.0][i]
+                var z := -5.0 - float(i) * 6.0
+                _box("Bumper %d" % i, Vector3(x, 0.9, z), Vector3(2.8, 1.8, 2.0), Color(0.98, 0.48, 0.24))
+        1:
+            # Door maze: alternate openings through tall wall segments.
+            for i in range(8):
+                var z := -7.0 - float(i) * 7.0
+                var opening_left := i % 2 == 0
+                var blocked_x := -2.5 if opening_left else 2.5
+                _box("Door wall %d" % i, Vector3(blocked_x, 1.4, z), Vector3(5.0, 2.8, 1.2), Color(0.35, 0.72, 0.96))
+        2:
+            # Floating stepping islands with gaps between platforms.
+            for i in range(10):
+                var x := [-3.0, 2.5, 0.0, -2.5, 3.0][i % 5]
+                var z := -6.0 - float(i) * 6.0
+                _box("Jump island %d" % i, Vector3(x, 0.25, z), Vector3(3.0, 0.5, 3.0), Color(0.65, 0.42, 0.96))
+        3:
+            # Narrow path with offset blocks to dodge around.
+            for i in range(10):
+                var x := 0.0 if i % 2 == 0 else 3.2
+                var z := -5.0 - float(i) * 6.0
+                _box("Swing path block %d" % i, Vector3(x, 1.0, z), Vector3(2.0, 2.0, 2.4), Color(0.98, 0.35, 0.62))
     _box("Finish platform", Vector3(0, 0.1, -65), Vector3(10, 0.4, 5), Color(0.2, 0.85, 0.55))
     finish_area = Area3D.new()
     finish_area.position = Vector3(0, 1, -65)
@@ -400,7 +441,7 @@ func _on_finish(body: Node3D) -> void:
         downpoints += 100
         _add_win_xp()
         _refresh_currency()
-        status_label.text = "VÝHRA V TRÉNINKU! +0,50 XP a 100 Downpointů. Vrať se do lobby a zahraj znovu."
+        status_label.text = "VÝHRA: " + stage_name + "  •  +0,50 XP a 100 Downpointů!"
         course_started = false
         section_panel.visible = true
         player.global_position = Vector3(0, 1, 3)
