@@ -105,6 +105,7 @@ func _make_player() -> void:
     capsule.radius = 0.42
     capsule.height = 1.5
     var mesh := MeshInstance3D.new()
+    mesh.name = "PlayerMesh"
     mesh.mesh = capsule
     var mat := StandardMaterial3D.new()
     mat.albedo_color = Color(0.45, 0.78, 1.0)
@@ -115,6 +116,7 @@ func _make_player() -> void:
     var capsule_shape := CapsuleShape3D.new()
     capsule_shape.radius = 0.42
     capsule_shape.height = 1.5
+    collision.name = "PlayerCollision"
     collision.shape = capsule_shape
     collision.position.y = 0.75
     player.add_child(collision)
