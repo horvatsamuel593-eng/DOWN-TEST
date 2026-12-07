@@ -28,6 +28,8 @@ var loading_overlay: Control
 var loading_progress: ProgressBar
 var loading_title: Label
 var language_code := "cs"
+var nav_button_nodes: Array = []
+var play_button_node: Button
 
 func _ready() -> void:
     _load_progress()
@@ -194,6 +196,7 @@ func _make_hud() -> void:
 
     var play_button := Button.new()
     play_button.text = _t("PLAY")
+    play_button_node = play_button
     play_button.position = Vector2(850, 560)
     play_button.custom_minimum_size = Vector2(300, 90)
     play_button.add_theme_font_size_override("font_size", 34)
@@ -328,9 +331,11 @@ func _t(key: String) -> String:
 
 func _add_nav_button(parent: VBoxContainer, caption: String, section: String) -> void:
     var button := Button.new()
-    button.text = caption
+    button.text = _t(section) if section != "SETTINGS" else "⚙ " + _t("SETTINGS")
+    nav_button_nodes.append(button)
     button.custom_minimum_size = Vector2(180, 62)
     button.add_theme_font_size_override("font_size", 21)
+    button.set_meta("section", section)
     button.pressed.connect(_show_section.bind(section))
     parent.add_child(button)
 
@@ -361,6 +366,11 @@ func _show_section(section: String) -> void:
             panel_box.add_child(language_picker)
             language_picker.item_selected.connect(func(index: int):
                 language_code = language_codes[index]
+                for nav_button in nav_button_nodes:
+                    var nav_section := str(nav_button.get_meta("section", ""))
+                    nav_button.text = _t(nav_section) if nav_section != "SETTINGS" else "⚙ " + _t("SETTINGS")
+                if play_button_node != null:
+                    play_button_node.text = _t("PLAY")
                 _save_progress()
                 _show_section("SETTINGS")
                 _refresh_xp()
