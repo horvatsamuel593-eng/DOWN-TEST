@@ -55,6 +55,11 @@ var last_race_time := 0.0
 var achievement_claimed: Array = []
 var task_progress: Array = [0, 0, 0]
 var secret_shop_claim_date := ""
+var map_selection_overlay: Control
+var map_selection_label: Label
+var map_selection_button: Button
+var map_selection_ready := false
+var race_controls: Array = []
 
 func _ready() -> void:
     _load_progress()
@@ -277,7 +282,15 @@ func _make_hud() -> void:
     play_button.position = Vector2(850, 560)
     play_button.custom_minimum_size = Vector2(300, 90)
     play_button.add_theme_font_size_override("font_size", 34)
-    play_button.pressed.connect(_start_course)
+    play_button.pressed.connect(func():
+        section_panel.visible = false
+        play_button_node.visible = false
+        map_selection_ready = false
+        map_selection_button.text = "LOSOVAT MAPU"
+        map_selection_button.disabled = false
+        map_selection_label.text = "PŘIPRAVEN?"
+        map_selection_overlay.visible = true
+    )
     ui.add_child(play_button)
 
     var joystick := Control.new()
@@ -291,8 +304,11 @@ func _make_hud() -> void:
     joystick.offset_right = 208
     joystick.offset_bottom = -25
     ui.add_child(joystick)
-    _add_touch_button(ui, "SKRČIT", Vector2(-270, -100), "crouch")
-    _add_touch_button(ui, "SKOČIT", Vector2(-150, -100), "jump")
+    race_controls.append(joystick)
+    race_controls.append(_add_touch_button(ui, "SKRČIT", Vector2(-270, -100), "crouch"))
+    race_controls.append(_add_touch_button(ui, "SKOČIT", Vector2(-150, -100), "jump"))
+    for control in race_controls:
+        control.visible = false
 
     loading_overlay = Control.new()
     loading_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -389,7 +405,69 @@ func _make_hud() -> void:
     loading_caption.add_theme_font_size_override("font_size", 20)
     loading_overlay.add_child(loading_caption)
 
+    # Samostatná obrazovka losování mapy mezi lobby a závodem.
+    map_selection_overlay = Control.new()
+    map_selection_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    map_selection_overlay.visible = false
+    map_selection_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+    ui.add_child(map_selection_overlay)
 
+    var selection_bg := ColorRect.new()
+    selection_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    selection_bg.color = Color(0.055, 0.035, 0.12, 0.97)
+    map_selection_overlay.add_child(selection_bg)
+
+    var selection_panel := PanelContainer.new()
+    selection_panel.anchor_left = 0.5
+    selection_panel.anchor_right = 0.5
+    selection_panel.anchor_top = 0.5
+    selection_panel.anchor_bottom = 0.5
+    selection_panel.offset_left = -300
+    selection_panel.offset_right = 300
+    selection_panel.offset_top = -220
+    selection_panel.offset_bottom = 220
+    map_selection_overlay.add_child(selection_panel)
+
+    var selection_content := VBoxContainer.new()
+    selection_content.alignment = BoxContainer.ALIGNMENT_CENTER
+    selection_content.add_theme_constant_override("separation", 22)
+    selection_panel.add_child(selection_content)
+
+    var selection_title := Label.new()
+    selection_title.text = "PŘÍPRAVA ZÁVODU"
+    selection_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    selection_title.add_theme_font_size_override("font_size", 34)
+    selection_content.add_child(selection_title)
+
+    var selection_hint := Label.new()
+    selection_hint.text = "VYBEREME NÁHODNOU MAPU"
+    selection_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    selection_hint.add_theme_font_size_override("font_size", 19)
+    selection_content.add_child(selection_hint)
+
+    map_selection_label = Label.new()
+    map_selection_label.text = "PŘIPRAVEN?"
+    map_selection_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    map_selection_label.custom_minimum_size = Vector2(0, 100)
+    map_selection_label.add_theme_font_size_override("font_size", 30)
+    selection_content.add_child(map_selection_label)
+
+    map_selection_button = Button.new()
+    map_selection_button.text = "LOSOVAT MAPU"
+    map_selection_button.custom_minimum_size = Vector2(300, 70)
+    map_selection_button.add_theme_font_size_override("font_size", 26)
+    map_selection_button.pressed.connect(_on_map_selection_button)
+    selection_content.add_child(map_selection_button)
+
+    var selection_back := Button.new()
+    selection_back.text = "ZPĚT DO LOBBY"
+    selection_back.custom_minimum_size = Vector2(300, 52)
+    selection_back.pressed.connect(func():
+        map_selection_overlay.visible = false
+        section_panel.visible = true
+        play_button_node.visible = true
+    )
+    selection_content.add_child(selection_back)
 
 
 func _t(key: String) -> String:
@@ -959,7 +1037,7 @@ func _load_progress() -> void:
     task_progress = config.get_value("extras", "task_progress", task_progress)
     secret_shop_claim_date = str(config.get_value("extras", "secret_shop_claim_date", secret_shop_claim_date))
 
-func _add_touch_button(ui: Control, caption: String, offset: Vector2, action: String) -> void:
+func _add_touch_button(ui: Control, caption: String, offset: Vector2, action: String) -> Button:
     var button := Button.new()
     button.text = caption
     button.custom_minimum_size = Vector2(92, 56)
@@ -978,12 +1056,40 @@ func _add_touch_button(ui: Control, caption: String, offset: Vector2, action: St
     )
     button.button_up.connect(func(): Input.action_release(action))
     ui.add_child(button)
+    return button
+
+func _on_map_selection_button() -> void:
+    if not map_selection_ready:
+        await _roll_map_selection()
+        return
+    map_selection_overlay.visible = false
+    map_selection_ready = false
+    map_selection_button.text = "LOSOVAT MAPU"
+    _start_course()
+
+func _roll_map_selection() -> void:
+    map_selection_button.disabled = true
+    var names := ["BUMPER RUN", "DVEŘNÍ BLUDIŠTĚ", "SKÁKACÍ OSTROVY", "KLIČKOVANÁ CESTA"]
+    map_selection_label.text = "LOSOVÁNÍ MAPY..."
+    for step in range(18):
+        selected_map_index = randi_range(0, names.size() - 1)
+        map_selection_label.text = "🎲  " + names[selected_map_index]
+        await get_tree().create_timer(0.07 + float(step) * 0.012).timeout
+    selected_map_index = randi_range(0, names.size() - 1)
+    map_selection_label.text = "VYBRANÁ MAPA:\n" + names[selected_map_index]
+    map_selection_button.text = "POTVRDIT A HRÁT"
+    map_selection_button.disabled = false
+    map_selection_ready = true
+    _save_progress()
 
 func _start_course() -> void:
     if course_started:
         return
     course_started = true
     section_panel.visible = false
+    play_button_node.visible = false
+    for control in race_controls:
+        control.visible = true
     loading_overlay.visible = true
     loading_progress.value = 0
     loading_title.text = _t("READY")
@@ -1059,6 +1165,8 @@ func _on_finish(body: Node3D) -> void:
         status_label.text = "VÝHRA: " + stage_name + "  •  +0,50 XP a 50 Downpointů!"
         course_started = false
         section_panel.visible = true
+        for control in race_controls:
+            control.visible = false
         player.global_position = Vector3(0, 1, 3)
         _show_results()
         _save_progress()
@@ -1179,6 +1287,7 @@ func _show_results() -> void:
     lobby.pressed.connect(func():
         _show_section("DOWNY")
         status_label.text = "LOBBY"
+        play_button_node.visible = true
     )
 
 func _play_sfx(frequency: float) -> void:
