@@ -27,6 +27,7 @@ var stage_name := ""
 var loading_overlay: Control
 var loading_progress: ProgressBar
 var loading_title: Label
+var language_code := "cs"
 
 func _ready() -> void:
     _load_progress()
@@ -155,7 +156,7 @@ func _make_hud() -> void:
     _refresh_currency()
 
     status_label = Label.new()
-    status_label.text = "LOBBY  •  Pohyb: joystick  •  Skrčit: tlačítko  •  Skočit: tlačítko"
+    status_label.text = _t("LOBBY_STATUS")
     status_label.position = Vector2(24, 62)
     status_label.add_theme_font_size_override("font_size", 16)
     ui.add_child(status_label)
@@ -182,6 +183,7 @@ func _make_hud() -> void:
     _add_nav_button(nav, "DOWŇÁCI", "DOWŇÁCI")
     _add_nav_button(nav, "PASS", "PASS")
     _add_nav_button(nav, "SKINS", "SKINS")
+    _add_nav_button(nav, "⚙ " + _t("SETTINGS"), "SETTINGS")
 
     section_panel = PanelContainer.new()
     section_panel.position = Vector2(245, 145)
@@ -191,7 +193,7 @@ func _make_hud() -> void:
     _show_section("DOWNY")
 
     var play_button := Button.new()
-    play_button.text = "HRÁT!"
+    play_button.text = _t("PLAY")
     play_button.position = Vector2(850, 560)
     play_button.custom_minimum_size = Vector2(300, 90)
     play_button.add_theme_font_size_override("font_size", 34)
@@ -309,6 +311,21 @@ func _make_hud() -> void:
 
 
 
+
+func _t(key: String) -> String:
+    var words := {
+        "cs": {"SETTINGS":"NASTAVENÍ","LANGUAGE_HINT":"Vyber jazyk hry:","PLAY":"HRÁT!","LOBBY_STATUS":"LOBBY  •  Pohyb: joystick  •  Skrčit: tlačítko  •  Skočit: tlačítko","LEVEL":"LEVEL","READY":"PŘIPRAV SE!","LOADING":"Načítání závodu...","DOWNY":"DOWNY","DOWŇÁCI":"DOWŇÁCI","PASS":"PASS","SKINS":"SKINS"},
+        "en": {"SETTINGS":"SETTINGS","LANGUAGE_HINT":"Choose the game language:","PLAY":"PLAY!","LOBBY_STATUS":"LOBBY  •  Move: joystick  •  Crouch: button  •  Jump: button","LEVEL":"LEVEL","READY":"GET READY!","LOADING":"Loading race...","DOWNY":"DOWNYS","DOWŇÁCI":"FRIENDS","PASS":"PASS","SKINS":"SKINS"},
+        "de": {"SETTINGS":"EINSTELLUNGEN","LANGUAGE_HINT":"Spiel sprache auswählen:","PLAY":"SPIELEN!","LOBBY_STATUS":"LOBBY  •  Bewegen: Joystick  •  Ducken: Taste  •  Springen: Taste","LEVEL":"LEVEL","READY":"MACH DICH BEREIT!","LOADING":"Rennen wird geladen...","DOWNY":"DOWNYS","DOWŇÁCI":"FREUNDE","PASS":"PASS","SKINS":"SKINS"},
+        "fr": {"SETTINGS":"PARAMÈTRES","LANGUAGE_HINT":"Choisis la langue du jeu :","PLAY":"JOUER !","LOBBY_STATUS":"LOBBY  •  Bouger : joystick  •  S'accroupir : bouton  •  Sauter : bouton","LEVEL":"NIVEAU","READY":"PRÉPARE-TOI !","LOADING":"Chargement de la course...","DOWNY":"DOWNYS","DOWŇÁCI":"AMIS","PASS":"PASS","SKINS":"SKINS"},
+        "it": {"SETTINGS":"IMPOSTAZIONI","LANGUAGE_HINT":"Scegli la lingua del gioco:","PLAY":"GIOCA!","LOBBY_STATUS":"LOBBY  •  Muovi: joystick  •  Abbassati: pulsante  •  Salta: pulsante","LEVEL":"LIVELLO","READY":"PREPARATI!","LOADING":"Caricamento gara...","DOWNY":"DOWNY","DOWŇÁCI":"AMICI","PASS":"PASS","SKINS":"SKIN"},
+        "es": {"SETTINGS":"AJUSTES","LANGUAGE_HINT":"Elige el idioma del juego:","PLAY":"¡JUGAR!","LOBBY_STATUS":"LOBBY  •  Mover: joystick  •  Agacharse: botón  •  Saltar: botón","LEVEL":"NIVEL","READY":"¡PREPÁRATE!","LOADING":"Cargando carrera...","DOWNY":"DOWNYS","DOWŇÁCI":"AMIGOS","PASS":"PASE","SKINS":"ASPECTOS"},
+        "ja": {"SETTINGS":"設定","LANGUAGE_HINT":"ゲームの言語を選択：","PLAY":"プレイ！","LOBBY_STATUS":"ロビー  •  移動：ジョイスティック  •  しゃがむ：ボタン  •  ジャンプ：ボタン","LEVEL":"レベル","READY":"準備して！","LOADING":"レースを読み込み中...","DOWNY":"ダウニー","DOWŇÁCI":"フレンド","PASS":"パス","SKINS":"スキン"},
+        "uk": {"SETTINGS":"НАЛАШТУВАННЯ","LANGUAGE_HINT":"Вибери мову гри:","PLAY":"ГРАТИ!","LOBBY_STATUS":"ЛОБІ  •  Рух: джойстик  •  Присісти: кнопка  •  Стрибок: кнопка","LEVEL":"РІВЕНЬ","READY":"ПРИГОТУЙСЯ!","LOADING":"Завантаження гонки...","DOWNY":"ДАУНІ","DOWŇÁCI":"ДРУЗІ","PASS":"ПАС","SKINS":"СКІНИ"},
+        "ru": {"SETTINGS":"НАСТРОЙКИ","LANGUAGE_HINT":"Выбери язык игры:","PLAY":"ИГРАТЬ!","LOBBY_STATUS":"ЛОББИ  •  Движение: джойстик  •  Присесть: кнопка  •  Прыжок: кнопка","LEVEL":"УРОВЕНЬ","READY":"ПРИГОТОВЬСЯ!","LOADING":"Загрузка гонки...","DOWNY":"ДАУНИ","DOWŇÁCI":"ДРУЗЬЯ","PASS":"ПАСС","SKINS":"СКИНЫ"}
+    }
+    return str(words.get(language_code, words["cs"]).get(key, key))
+
 func _add_nav_button(parent: VBoxContainer, caption: String, section: String) -> void:
     var button := Button.new()
     button.text = caption
@@ -327,11 +344,28 @@ func _show_section(section: String) -> void:
     section_content = panel_box
 
     var heading := Label.new()
-    heading.text = section
+    heading.text = _t(section)
     heading.add_theme_font_size_override("font_size", 28)
     panel_box.add_child(heading)
 
     match section:
+        "SETTINGS":
+            _add_info(panel_box, _t("LANGUAGE_HINT"))
+            var language_picker := OptionButton.new()
+            language_picker.custom_minimum_size = Vector2(360, 52)
+            var language_names := ["Čeština", "English", "Deutsch", "Français", "Italiano", "Español", "日本語", "Українська", "Русский"]
+            var language_codes := ["cs", "en", "de", "fr", "it", "es", "ja", "uk", "ru"]
+            for language_name in language_names:
+                language_picker.add_item(language_name)
+            language_picker.select(maxi(0, language_codes.find(language_code)))
+            panel_box.add_child(language_picker)
+            language_picker.item_selected.connect(func(index: int):
+                language_code = language_codes[index]
+                _save_progress()
+                _show_section("SETTINGS")
+                _refresh_xp()
+                status_label.text = _t("LOBBY_STATUS")
+            )
         "DOWNY":
             _add_info(panel_box, "Vyber si svého Downyho. Zatím je připravený základní avatar.")
             _add_info(panel_box, "V dalších verzích přidáme další postavy a jejich vzhledy.")
@@ -430,7 +464,7 @@ func _refresh_currency() -> void:
 
 func _refresh_xp() -> void:
     if xp_label != null:
-        xp_label.text = "LEVEL %d   •   XP %.2f / 1.00" % [level, xp_progress]
+        xp_label.text = _t("LEVEL") + " %d   •   XP %.2f / 1.00" % [level, xp_progress]
     if xp_bar != null:
         xp_bar.value = xp_progress
 
@@ -468,6 +502,7 @@ func _save_progress() -> void:
     config.set_value("player", "downpoints", downpoints)
     config.set_value("player", "level", level)
     config.set_value("player", "xp_progress", xp_progress)
+    config.set_value("settings", "language", language_code)
     config.set_value("pass", "claimed", claimed_pass_rewards)
     config.set_value("pass", "skin_unlocked", pass_skin_unlocked)
     config.save("user://down_test_progress.cfg")
@@ -481,6 +516,7 @@ func _load_progress() -> void:
     downpoints = int(config.get_value("player", "downpoints", downpoints))
     level = int(config.get_value("player", "level", level))
     xp_progress = float(config.get_value("player", "xp_progress", xp_progress))
+    language_code = str(config.get_value("settings", "language", language_code))
     var saved_claims: Array = config.get_value("pass", "claimed", [])
     claimed_pass_rewards = saved_claims
     pass_skin_unlocked = bool(config.get_value("pass", "skin_unlocked", false))
@@ -508,8 +544,8 @@ func _start_course() -> void:
     section_panel.visible = false
     loading_overlay.visible = true
     loading_progress.value = 0
-    loading_title.text = "PŘIPRAV SE!"
-    status_label.text = "Načítání závodu..."
+    loading_title.text = _t("READY")
+    status_label.text = _t("LOADING")
     for step in range(10):
         await get_tree().create_timer(0.18).timeout
         loading_progress.value = (step + 1) * 10
