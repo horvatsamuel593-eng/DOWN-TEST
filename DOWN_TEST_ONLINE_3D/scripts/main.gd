@@ -38,6 +38,7 @@ var daily_claim_date := ""
 var master_volume := 0.8
 var music_volume := 0.65
 var sound_muted := false
+var shop_owned: Array = []
 
 func _ready() -> void:
     _load_progress()
@@ -235,6 +236,7 @@ func _make_hud() -> void:
     _add_nav_button(nav, "DOWŇÁCI", "DOWŇÁCI")
     _add_nav_button(nav, "PASS", "PASS")
     _add_nav_button(nav, "SKINS", "SKINS")
+    _add_nav_button(nav, "OBCHOD", "SHOP")
     _add_nav_button(nav, "DENNÍ ODMĚNA", "DAILY")
     _add_nav_button(nav, "MAPY", "MAPS")
     _add_nav_button(nav, "PROFIL", "PROFILE")
@@ -407,6 +409,57 @@ func _show_section(section: String) -> void:
     panel_box.add_child(heading)
 
     match section:
+        "SHOP":
+            _add_info(panel_box, "COINY = běžné doplňky  •  GEMY = vzácnější doplňky")
+            _add_info(panel_box, "Skiny se tady nekupují. Skiny jsou pouze za Downpointy.")
+            var shop_items := [
+                {"id":"emote_wave","name":"Emot: Mávnutí","currency":"coins","cost":5000},
+                {"id":"victory_pose","name":"Vítězná póza","currency":"coins","cost":10000},
+                {"id":"fall_effect","name":"Efekt pádu: hvězdičky","currency":"coins","cost":15000},
+                {"id":"rare_emote","name":"Vzácný emot","currency":"gems","cost":50},
+                {"id":"downy_aura","name":"Aura kolem Downyho","currency":"gems","cost":100},
+                {"id":"pass_bonus","name":"Bonusová stránka PASSU","currency":"gems","cost":150}
+            ]
+            var shop_scroll := ScrollContainer.new()
+            shop_scroll.custom_minimum_size = Vector2(480, 250)
+            shop_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+            panel_box.add_child(shop_scroll)
+            var shop_list := VBoxContainer.new()
+            shop_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            shop_scroll.add_child(shop_list)
+            for item in shop_items:
+                var shop_row := HBoxContainer.new()
+                shop_list.add_child(shop_row)
+                var item_label := Label.new()
+                var cost_text := "%d coinů" % int(item.cost) if item.currency == "coins" else "%d gemů" % int(item.cost)
+                item_label.text = str(item.name) + "  •  " + cost_text
+                item_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+                item_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+                shop_row.add_child(item_label)
+                var buy_button := Button.new()
+                buy_button.text = "VLASTNÍŠ" if shop_owned.has(item.id) else "KOUPIT"
+                buy_button.disabled = shop_owned.has(item.id)
+                shop_row.add_child(buy_button)
+                buy_button.pressed.connect(func():
+                    if shop_owned.has(item.id):
+                        return
+                    if item.currency == "coins":
+                        if coins < int(item.cost):
+                            item_label.text = str(item.name) + "  •  Nemáš dost coinů"
+                            return
+                        coins -= int(item.cost)
+                    else:
+                        if gems < int(item.cost):
+                            item_label.text = str(item.name) + "  •  Nemáš dost gemů"
+                            return
+                        gems -= int(item.cost)
+                    shop_owned.append(item.id)
+                    buy_button.text = "VLASTNÍŠ"
+                    buy_button.disabled = true
+                    item_label.text = str(item.name) + "  •  ZAKOUPENO"
+                    _refresh_currency()
+                    _save_progress()
+                )
         "SETTINGS":
             _add_info(panel_box, _t("LANGUAGE_HINT"))
             _add_info(panel_box, "HLAVNÍ HLASITOST")
@@ -681,6 +734,7 @@ func _save_progress() -> void:
     config.set_value("daily", "claim_date", daily_claim_date)
     config.set_value("pass", "claimed", claimed_pass_rewards)
     config.set_value("pass", "skin_unlocked", pass_skin_unlocked)
+    config.set_value("shop", "owned", shop_owned)
     config.save("user://down_test_progress.cfg")
 
 func _load_progress() -> void:
@@ -703,6 +757,7 @@ func _load_progress() -> void:
     var saved_claims: Array = config.get_value("pass", "claimed", [])
     claimed_pass_rewards = saved_claims
     pass_skin_unlocked = bool(config.get_value("pass", "skin_unlocked", false))
+    shop_owned = config.get_value("shop", "owned", [])
 
 func _add_touch_button(ui: Control, caption: String, offset: Vector2, action: String) -> void:
     var button := Button.new()
