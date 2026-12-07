@@ -30,6 +30,7 @@ var loading_title: Label
 var language_code := "cs"
 var nav_button_nodes: Array = []
 var play_button_node: Button
+var lobby_music: AudioStreamPlayer
 
 func _ready() -> void:
     _load_progress()
@@ -39,6 +40,7 @@ func _ready() -> void:
     _make_player()
     _make_camera()
     _make_hud()
+    _make_lobby_music()
 
 func _setup_input() -> void:
     _add_key_action("move_forward", KEY_W)
@@ -58,6 +60,46 @@ func _add_key_action(action: String, key: Key) -> void:
     var event := InputEventKey.new()
     event.physical_keycode = key
     InputMap.action_add_event(action, event)
+
+
+func _make_lobby_music() -> void:
+    # Original procedurally generated arcade loop; no external copyrighted song.
+    var sample_rate := 22050
+    var seconds := 8.0
+    var sample_count := int(sample_rate * seconds)
+    var samples := PackedByteArray()
+    samples.resize(sample_count * 2)
+    var melody := [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46,
+        523.25, 659.25, 783.99, 987.77, 880.0, 783.99, 659.25, 587.33]
+    var beat_seconds := 0.5
+    for i in range(sample_count):
+        var time := float(i) / float(sample_rate)
+        var beat_index := int(time / beat_seconds)
+        var note_index := beat_index % melody.size()
+        var note_time := fposmod(time, beat_seconds)
+        var envelope := minf(1.0, note_time * 18.0) * (1.0 - 0.18 * note_time / beat_seconds)
+        var lead := sin(TAU * melody[note_index] * time) * 0.20
+        var bass_frequency := [130.81, 146.83, 164.81, 196.0][(beat_index / 4) % 4]
+        var bass := sin(TAU * bass_frequency * time) * 0.16
+        var kick := 0.0
+        if note_time < 0.12:
+            kick = sin(TAU * (70.0 - 35.0 * note_time / 0.12) * time) * (1.0 - note_time / 0.12) * 0.22
+        var value := clampf((lead + bass + kick) * envelope, -0.95, 0.95)
+        samples.encode_s16(i * 2, int(value * 32767.0))
+    var music_stream := AudioStreamWAV.new()
+    music_stream.format = AudioStreamWAV.FORMAT_16_BITS
+    music_stream.mix_rate = sample_rate
+    music_stream.stereo = false
+    music_stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+    music_stream.loop_begin = 0
+    music_stream.loop_end = sample_count
+    music_stream.data = samples
+    lobby_music = AudioStreamPlayer.new()
+    lobby_music.name = "OriginalLobbyMusic"
+    lobby_music.stream = music_stream
+    lobby_music.volume_db = -12.0
+    add_child(lobby_music)
+    lobby_music.play()
 
 func _make_world() -> void:
     var env := WorldEnvironment.new()
