@@ -60,6 +60,7 @@ var map_selection_label: Label
 var map_selection_button: Button
 var map_selection_ready := false
 var race_controls: Array = []
+var lobby_hud_nodes: Array = []
 
 func _ready() -> void:
     _load_progress()
@@ -222,12 +223,14 @@ func _make_hud() -> void:
     title.position = Vector2(24, 16)
     title.add_theme_font_size_override("font_size", 30)
     ui.add_child(title)
+    lobby_hud_nodes.append(title)
 
     currency_label = Label.new()
     currency_label.position = Vector2(760, 20)
     currency_label.size = Vector2(490, 38)
     currency_label.add_theme_font_size_override("font_size", 19)
     ui.add_child(currency_label)
+    lobby_hud_nodes.append(currency_label)
     _refresh_currency()
 
     status_label = Label.new()
@@ -235,18 +238,21 @@ func _make_hud() -> void:
     status_label.position = Vector2(24, 62)
     status_label.add_theme_font_size_override("font_size", 16)
     ui.add_child(status_label)
+    lobby_hud_nodes.append(status_label)
 
     xp_label = Label.new()
     xp_label.position = Vector2(24, 94)
     xp_label.size = Vector2(350, 28)
     xp_label.add_theme_font_size_override("font_size", 18)
     ui.add_child(xp_label)
+    lobby_hud_nodes.append(xp_label)
     xp_bar = ProgressBar.new()
     xp_bar.position = Vector2(24, 122)
     xp_bar.size = Vector2(300, 18)
     xp_bar.min_value = 0.0
     xp_bar.max_value = 1.0
     ui.add_child(xp_bar)
+    lobby_hud_nodes.append(xp_bar)
     _refresh_xp()
 
     var nav_scroll := ScrollContainer.new()
@@ -254,6 +260,7 @@ func _make_hud() -> void:
     nav_scroll.size = Vector2(205, 470)
     nav_scroll.custom_minimum_size = Vector2(205, 470)
     ui.add_child(nav_scroll)
+    lobby_hud_nodes.append(nav_scroll)
     var nav := VBoxContainer.new()
     nav.custom_minimum_size = Vector2(185, 0)
     nav.add_theme_constant_override("separation", 12)
@@ -274,6 +281,7 @@ func _make_hud() -> void:
     section_panel.custom_minimum_size = Vector2(540, 390)
     section_panel.size = Vector2(540, 390)
     ui.add_child(section_panel)
+    lobby_hud_nodes.append(section_panel)
     _show_section("DOWNY")
 
     var play_button := Button.new()
@@ -1086,7 +1094,8 @@ func _start_course() -> void:
     if course_started:
         return
     course_started = true
-    section_panel.visible = false
+    for node in lobby_hud_nodes:
+        node.visible = false
     play_button_node.visible = false
     for control in race_controls:
         control.visible = true
@@ -1164,6 +1173,8 @@ func _on_finish(body: Node3D) -> void:
         _refresh_currency()
         status_label.text = "VÝHRA: " + stage_name + "  •  +0,50 XP a 50 Downpointů!"
         course_started = false
+        for node in lobby_hud_nodes:
+            node.visible = true
         section_panel.visible = true
         for control in race_controls:
             control.visible = false
