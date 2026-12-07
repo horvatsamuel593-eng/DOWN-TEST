@@ -218,77 +218,135 @@ func _make_hud() -> void:
     ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     layer.add_child(ui)
 
+    var top_bar := PanelContainer.new()
+    top_bar.position = Vector2(18, 14)
+    top_bar.size = Vector2(1244, 76)
+    ui.add_child(top_bar)
+    lobby_hud_nodes.append(top_bar)
+    var top_row := HBoxContainer.new()
+    top_row.add_theme_constant_override("separation", 18)
+    top_bar.add_child(top_row)
+
+    var profile_box := VBoxContainer.new()
+    profile_box.custom_minimum_size = Vector2(300, 0)
+    top_row.add_child(profile_box)
     var title := Label.new()
-    title.text = "DOWN TEST: ONLINE"
-    title.position = Vector2(24, 16)
-    title.add_theme_font_size_override("font_size", 30)
-    ui.add_child(title)
-    lobby_hud_nodes.append(title)
+    title.text = "DOWN TEST"
+    title.add_theme_font_size_override("font_size", 25)
+    profile_box.add_child(title)
+    var profile_line := Label.new()
+    profile_line.text = player_name + "  •  " + selected_nameplate
+    profile_line.add_theme_font_size_override("font_size", 14)
+    profile_box.add_child(profile_line)
+
+    var progression_box := VBoxContainer.new()
+    progression_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    top_row.add_child(progression_box)
+    xp_label = Label.new()
+    xp_label.add_theme_font_size_override("font_size", 15)
+    progression_box.add_child(xp_label)
+    xp_bar = ProgressBar.new()
+    xp_bar.custom_minimum_size = Vector2(220, 18)
+    xp_bar.min_value = 0.0
+    xp_bar.max_value = 1.0
+    progression_box.add_child(xp_bar)
+    _refresh_xp()
 
     currency_label = Label.new()
-    currency_label.position = Vector2(760, 20)
-    currency_label.size = Vector2(490, 38)
+    currency_label.custom_minimum_size = Vector2(390, 40)
+    currency_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+    currency_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     currency_label.add_theme_font_size_override("font_size", 19)
-    ui.add_child(currency_label)
-    lobby_hud_nodes.append(currency_label)
+    top_row.add_child(currency_label)
     _refresh_currency()
 
     status_label = Label.new()
-    status_label.text = _t("LOBBY_STATUS")
-    status_label.position = Vector2(24, 62)
+    status_label.text = "LOBBY  •  VYBER SI, CO BUDEŠ HRÁT"
+    status_label.position = Vector2(270, 104)
+    status_label.size = Vector2(600, 28)
+    status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     status_label.add_theme_font_size_override("font_size", 16)
     ui.add_child(status_label)
     lobby_hud_nodes.append(status_label)
 
-    xp_label = Label.new()
-    xp_label.position = Vector2(24, 94)
-    xp_label.size = Vector2(350, 28)
-    xp_label.add_theme_font_size_override("font_size", 18)
-    ui.add_child(xp_label)
-    lobby_hud_nodes.append(xp_label)
-    xp_bar = ProgressBar.new()
-    xp_bar.position = Vector2(24, 122)
-    xp_bar.size = Vector2(300, 18)
-    xp_bar.min_value = 0.0
-    xp_bar.max_value = 1.0
-    ui.add_child(xp_bar)
-    lobby_hud_nodes.append(xp_bar)
-    _refresh_xp()
-
-    var nav_scroll := ScrollContainer.new()
-    nav_scroll.position = Vector2(24, 145)
-    nav_scroll.size = Vector2(205, 470)
-    nav_scroll.custom_minimum_size = Vector2(205, 470)
-    ui.add_child(nav_scroll)
-    lobby_hud_nodes.append(nav_scroll)
+    var nav_panel := PanelContainer.new()
+    nav_panel.position = Vector2(18, 112)
+    nav_panel.size = Vector2(205, 500)
+    ui.add_child(nav_panel)
+    lobby_hud_nodes.append(nav_panel)
     var nav := VBoxContainer.new()
-    nav.custom_minimum_size = Vector2(185, 0)
-    nav.add_theme_constant_override("separation", 12)
-    nav_scroll.add_child(nav)
-    _add_nav_button(nav, "DOWNY", "DOWNY")
-    _add_nav_button(nav, "DOWŇÁCI", "DOWŇÁCI")
+    nav.add_theme_constant_override("separation", 8)
+    nav_panel.add_child(nav)
+    _add_nav_button(nav, "POSTAVA", "DOWNY")
+    _add_nav_button(nav, "KAMARÁDI", "DOWŇÁCI")
     _add_nav_button(nav, "PASS", "PASS")
-    _add_nav_button(nav, "SKINS", "SKINS")
+    _add_nav_button(nav, "SKINY", "SKINS")
     _add_nav_button(nav, "OBCHOD", "SHOP")
-    _add_nav_button(nav, "DENNÍ ODMĚNA", "DAILY")
+    _add_nav_button(nav, "ODMĚNY", "DAILY")
     _add_nav_button(nav, "DALŠÍ", "MORE")
-    _add_nav_button(nav, "MAPY", "MAPS")
     _add_nav_button(nav, "PROFIL", "PROFILE")
-    _add_nav_button(nav, "⚙ " + _t("SETTINGS"), "SETTINGS")
+    _add_nav_button(nav, "NASTAVENÍ", "SETTINGS")
 
     section_panel = PanelContainer.new()
-    section_panel.position = Vector2(245, 145)
-    section_panel.custom_minimum_size = Vector2(540, 390)
-    section_panel.size = Vector2(540, 390)
+    section_panel.position = Vector2(245, 155)
+    section_panel.size = Vector2(560, 440)
+    section_panel.custom_minimum_size = Vector2(560, 440)
     ui.add_child(section_panel)
     lobby_hud_nodes.append(section_panel)
-    _show_section("DOWNY")
+    section_panel.visible = false
+
+    var section_close := Button.new()
+    section_close.text = "ZAVŘÍT  ✕"
+    section_close.position = Vector2(650, 164)
+    section_close.size = Vector2(140, 42)
+    section_close.pressed.connect(func():
+        section_panel.visible = false
+    )
+    ui.add_child(section_close)
+    lobby_hud_nodes.append(section_close)
+
+    var party_card := PanelContainer.new()
+    party_card.position = Vector2(245, 545)
+    party_card.size = Vector2(390, 92)
+    ui.add_child(party_card)
+    lobby_hud_nodes.append(party_card)
+    var party_row := HBoxContainer.new()
+    party_card.add_child(party_row)
+    var party_text := Label.new()
+    party_text.text = "TVOJE PARTA\n＋  Pozvi dowňáky do týmu"
+    party_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    party_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    party_text.add_theme_font_size_override("font_size", 17)
+    party_row.add_child(party_text)
+    var party_button := Button.new()
+    party_button.text = "POZVAT"
+    party_button.custom_minimum_size = Vector2(105, 54)
+    party_button.pressed.connect(_show_section.bind("DOWŇÁCI"))
+    party_row.add_child(party_button)
+
+    var mode_card := PanelContainer.new()
+    mode_card.position = Vector2(820, 520)
+    mode_card.size = Vector2(440, 116)
+    ui.add_child(mode_card)
+    lobby_hud_nodes.append(mode_card)
+    var mode_row := HBoxContainer.new()
+    mode_card.add_child(mode_row)
+    var mode_info := VBoxContainer.new()
+    mode_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    mode_row.add_child(mode_info)
+    var mode_title := Label.new()
+    mode_title.text = "ZÁVOD"
+    mode_title.add_theme_font_size_override("font_size", 25)
+    mode_info.add_child(mode_title)
+    var mode_subtitle := Label.new()
+    mode_subtitle.text = "Překážková aréna  •  mapa se vylosuje"
+    mode_subtitle.add_theme_font_size_override("font_size", 14)
+    mode_info.add_child(mode_subtitle)
 
     var play_button := Button.new()
-    play_button.text = _t("PLAY")
+    play_button.text = "HRÁT!"
     play_button_node = play_button
-    play_button.position = Vector2(850, 560)
-    play_button.custom_minimum_size = Vector2(300, 90)
+    play_button.custom_minimum_size = Vector2(170, 82)
     play_button.add_theme_font_size_override("font_size", 34)
     play_button.pressed.connect(func():
         section_panel.visible = false
@@ -299,7 +357,8 @@ func _make_hud() -> void:
         map_selection_label.text = "PŘIPRAVEN?"
         map_selection_overlay.visible = true
     )
-    ui.add_child(play_button)
+    mode_row.add_child(play_button)
+    lobby_hud_nodes.append(play_button)
 
     var joystick := Control.new()
     joystick.set_script(JOYSTICK_SCRIPT)
@@ -472,7 +531,7 @@ func _make_hud() -> void:
     selection_back.custom_minimum_size = Vector2(300, 52)
     selection_back.pressed.connect(func():
         map_selection_overlay.visible = false
-        section_panel.visible = true
+        section_panel.visible = false
         play_button_node.visible = true
     )
     selection_content.add_child(selection_back)
@@ -505,6 +564,8 @@ func _add_nav_button(parent: VBoxContainer, caption: String, section: String) ->
 
 func _show_section(section: String) -> void:
     current_section = section
+    if section_panel != null:
+        section_panel.visible = true
     if section_content != null and is_instance_valid(section_content):
         section_content.queue_free()
     var panel_box := VBoxContainer.new()
