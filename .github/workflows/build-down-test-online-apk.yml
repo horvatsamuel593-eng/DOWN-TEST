@@ -45,7 +45,7 @@ jobs:
           unzip -q Godot_v4.4.1-stable_linux.x86_64.zip
           chmod +x Godot_v4.4.1-stable_linux.x86_64
           mkdir -p "$HOME/.local/share/godot/export_templates/4.4.1.stable"
-          unzip -q Godot_v4.4.1-stable_export_templates.tpz -d "$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          unzip -q -j Godot_v4.4.1-stable_export_templates.tpz -d "$HOME/.local/share/godot/export_templates/4.4.1.stable"
 
       - name: Configure Godot Android paths
         run: |
