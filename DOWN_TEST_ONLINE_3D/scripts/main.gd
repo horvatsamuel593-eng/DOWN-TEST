@@ -596,7 +596,7 @@ func _show_section(section: String) -> void:
             skin.custom_minimum_size = Vector2(430, 52)
             panel_box.add_child(skin)
             var skin_status := Label.new()
-            skin_status.text = "Za dokončený závod získáš 100 Downpointů."
+            skin_status.text = "Za dokončený závod získáš 50 Downpointů."
             skin_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
             panel_box.add_child(skin_status)
             skin.pressed.connect(func():
@@ -605,7 +605,7 @@ func _show_section(section: String) -> void:
                     _refresh_currency()
                     skin_status.text = "Skin zakoupen!"
                 else:
-                    skin_status.text = "Ještě nemáš dost Downpointů. Za závod získáš 100."
+                    skin_status.text = "Ještě nemáš dost Downpointů. Za závod získáš 50."
             )
 
 func _add_info(parent: VBoxContainer, message: String) -> void:
@@ -785,11 +785,11 @@ func _begin_course() -> void:
 
 func _on_finish(body: Node3D) -> void:
     if body == player:
-        downpoints += 100
+        downpoints += 50
         wins += 1
         _add_win_xp()
         _refresh_currency()
-        status_label.text = "VÝHRA: " + stage_name + "  •  +0,50 XP a 100 Downpointů!"
+        status_label.text = "VÝHRA: " + stage_name + "  •  +0,50 XP a 50 Downpointů!"
         course_started = false
         section_panel.visible = true
         player.global_position = Vector3(0, 1, 3)
