@@ -1,0 +1,2662 @@
+{
+  "DOWN TEST": [
+    {
+      "title": "Jak moc posloucháš songu Jan Koller?",
+      "answers": [
+        {
+          "text": "Vždycky",
+          "value": 20
+        },
+        {
+          "text": "Občas",
+          "value": 15
+        },
+        {
+          "text": "Každý týden",
+          "value": 10
+        },
+        {
+          "text": "Vůbec neposlouchám",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Na jaké YouTubery se koukáš nebo koukal?",
+      "answers": [
+        {
+          "text": "Fizi",
+          "value": 20
+        },
+        {
+          "text": "Tary",
+          "value": 15
+        },
+        {
+          "text": "Porty",
+          "value": 10
+        },
+        {
+          "text": "Dodo",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Víš, co znamená, když ti někdo řekne, že jsi down?",
+      "answers": [
+        {
+          "text": "Vím na 100 %",
+          "value": 20
+        },
+        {
+          "text": "Asi jo",
+          "value": 15
+        },
+        {
+          "text": "Asi ne",
+          "value": 10
+        },
+        {
+          "text": "Vůbec nevím",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak často říkáš 67?",
+      "answers": [
+        {
+          "text": "Hodně často",
+          "value": 20
+        },
+        {
+          "text": "Občas",
+          "value": 15
+        },
+        {
+          "text": "Řekl jsem to jen párkrát",
+          "value": 10
+        },
+        {
+          "text": "Nikdy jsem to neřekl",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kolik si myslíš, že ti vyjde výsledek DOWN TESTU?",
+      "answers": [
+        {
+          "text": "Míň než 50",
+          "value": 20
+        },
+        {
+          "text": "Víc než 50",
+          "value": 15
+        },
+        {
+          "text": "Přesně 50",
+          "value": 10
+        },
+        {
+          "text": "Nevím",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co uděláš, když někdo řekne 67?",
+      "answers": [
+        {
+          "text": "Okamžitě to zopakuju",
+          "value": 20
+        },
+        {
+          "text": "Začnu se smát",
+          "value": 15
+        },
+        {
+          "text": "Jen se podívám",
+          "value": 10
+        },
+        {
+          "text": "Nevím, o čem mluví",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak často zapomínáš, co jsi chtěl říct?",
+      "answers": [
+        {
+          "text": "Pořád",
+          "value": 20
+        },
+        {
+          "text": "Docela často",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co uděláš, když ti někdo řekne sigma?",
+      "answers": [
+        {
+          "text": "Začnu dělat sigma pózu",
+          "value": 20
+        },
+        {
+          "text": "Řeknu skibidi",
+          "value": 15
+        },
+        {
+          "text": "Zasměju se",
+          "value": 10
+        },
+        {
+          "text": "Zeptám se, co to znamená",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak dlouho vydržíš bez mobilu?",
+      "answers": [
+        {
+          "text": "Ani minutu",
+          "value": 20
+        },
+        {
+          "text": "Pár hodin",
+          "value": 15
+        },
+        {
+          "text": "Celý den",
+          "value": 10
+        },
+        {
+          "text": "Klidně týden",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak moc jsi někdy mimo?",
+      "answers": [
+        {
+          "text": "Jsem úplně jiná galaxie",
+          "value": 20
+        },
+        {
+          "text": "Dost často",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Většinou jsem v obraze",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    }
+  ],
+  "AURA TEST": [
+    {
+      "title": "Co uděláš, když někdo začne dělat frajera?",
+      "answers": [
+        {
+          "text": "Zůstanu v klidu",
+          "value": 100
+        },
+        {
+          "text": "Zasměju se",
+          "value": 50
+        },
+        {
+          "text": "Začnu se předvádět taky",
+          "value": 0
+        },
+        {
+          "text": "Nechám se vyprovokovat",
+          "value": -100
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak se zachováš, když někdo potřebuje pomoc?",
+      "answers": [
+        {
+          "text": "Pomůžu mu okamžitě",
+          "value": 100
+        },
+        {
+          "text": "Nabídnu mu pomoc",
+          "value": 50
+        },
+        {
+          "text": "Počkám, jestli pomůže někdo jiný",
+          "value": 0
+        },
+        {
+          "text": "Budu ho ignorovat",
+          "value": -100
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co uděláš, když prohraješ hru?",
+      "answers": [
+        {
+          "text": "Pogratuluju soupeři",
+          "value": 100
+        },
+        {
+          "text": "Zkusím to znovu",
+          "value": 50
+        },
+        {
+          "text": "Trochu se naštvu",
+          "value": 0
+        },
+        {
+          "text": "Začnu se hádat",
+          "value": -100
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak se chováš k novým lidem?",
+      "answers": [
+        {
+          "text": "Přivítám je a zapojím do party",
+          "value": 100
+        },
+        {
+          "text": "Normálně se s nimi bavím",
+          "value": 50
+        },
+        {
+          "text": "Čekám, až začnou oni",
+          "value": 0
+        },
+        {
+          "text": "Dělám, že neexistují",
+          "value": -100
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co uděláš, když uděláš chybu?",
+      "answers": [
+        {
+          "text": "Přiznám ji a napravím",
+          "value": 100
+        },
+        {
+          "text": "Zasměju se tomu",
+          "value": 50
+        },
+        {
+          "text": "Snažím se to přejít",
+          "value": 0
+        },
+        {
+          "text": "Svedu to na někoho jiného",
+          "value": -100
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak reaguješ na kompliment?",
+      "answers": [
+        {
+          "text": "Poděkuju",
+          "value": 100
+        },
+        {
+          "text": "Poděkuju a pochválím taky",
+          "value": 50
+        },
+        {
+          "text": "Začnu se smát",
+          "value": 0
+        },
+        {
+          "text": "Řeknu, že to není pravda",
+          "value": -100
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co uděláš, když se tvoji kamarádi hádají?",
+      "answers": [
+        {
+          "text": "Pokusím se je usmířit",
+          "value": 100
+        },
+        {
+          "text": "Vyslechnu obě strany",
+          "value": 50
+        },
+        {
+          "text": "Radši odejdu",
+          "value": 0
+        },
+        {
+          "text": "Ještě přiliju olej do ohně",
+          "value": -100
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jaký máš přístup k novým výzvám?",
+      "answers": [
+        {
+          "text": "Jdu do toho bez strachu",
+          "value": 100
+        },
+        {
+          "text": "Nejdřív si to promyslím",
+          "value": 50
+        },
+        {
+          "text": "Moc se mi nechce",
+          "value": 0
+        },
+        {
+          "text": "Vzdám to předem",
+          "value": -100
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co uděláš, když někdo řekne špatný vtip?",
+      "answers": [
+        {
+          "text": "Zasměju se, abych ho podpořil",
+          "value": 100
+        },
+        {
+          "text": "Zkusím přidat vlastní vtip",
+          "value": 50
+        },
+        {
+          "text": "Jen se pousměju",
+          "value": 0
+        },
+        {
+          "text": "Začnu ho kritizovat",
+          "value": -100
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak by tě popsali tvoji kamarádi?",
+      "answers": [
+        {
+          "text": "Spolehlivý člověk",
+          "value": 100
+        },
+        {
+          "text": "Vtipálek",
+          "value": 50
+        },
+        {
+          "text": "Tichý člověk",
+          "value": 0
+        },
+        {
+          "text": "Chaotik",
+          "value": -100
+        }
+      ],
+      "imageAsset": null
+    }
+  ],
+  "GOONER TEST": [
+    {
+      "title": "Jak moc tě dokážou pohltit internetové memy?",
+      "answers": [
+        {
+          "text": "Úplně mě vtáhnou 💀",
+          "value": 20
+        },
+        {
+          "text": "Docela dost",
+          "value": 15
+        },
+        {
+          "text": "Jen občas",
+          "value": 10
+        },
+        {
+          "text": "Vůbec",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak dlouho vydržíš v „goon mode“ podle internetových memů?",
+      "answers": [
+        {
+          "text": "Jsem nezastavitelný",
+          "value": 20
+        },
+        {
+          "text": "Několik hodin",
+          "value": 15
+        },
+        {
+          "text": "Jen pár minut",
+          "value": 10
+        },
+        {
+          "text": "Ani nevím, co to je",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Proč nejčastěji chodíš na internet?",
+      "answers": [
+        {
+          "text": "Abych se odreagoval, když se nudím",
+          "value": 20
+        },
+        {
+          "text": "Kvůli videím a zábavě",
+          "value": 15
+        },
+        {
+          "text": "Vyhledávám si různé věci",
+          "value": 10
+        },
+        {
+          "text": "Nakupuju různé věci, třeba nábytek",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Dokážeš se od svého telefonu na chvíli odtrhnout?",
+      "answers": [
+        {
+          "text": "Bez problémů",
+          "value": 20
+        },
+        {
+          "text": "Většinou ano",
+          "value": 15
+        },
+        {
+          "text": "Moc ne",
+          "value": 10
+        },
+        {
+          "text": "Telefon je můj život",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak moc znáš gooning memy?",
+      "answers": [
+        {
+          "text": "Jsem expert",
+          "value": 20
+        },
+        {
+          "text": "Znám jich hodně",
+          "value": 15
+        },
+        {
+          "text": "Znám jen pár",
+          "value": 10
+        },
+        {
+          "text": "Vůbec nevím, o čem mluvíš",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak bys reagoval, kdyby někdo řekl „goon mode activated“?",
+      "answers": [
+        {
+          "text": "Okamžitě pochopím",
+          "value": 20
+        },
+        {
+          "text": "Začnu se smát",
+          "value": 15
+        },
+        {
+          "text": "Budu dělat, že nic",
+          "value": 10
+        },
+        {
+          "text": "Zeptám se, co to znamená",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak často používáš slovo gooning v konverzaci?",
+      "answers": [
+        {
+          "text": "Každý den",
+          "value": 20
+        },
+        {
+          "text": "Každý týden",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak dobře dokážeš ovládat svoje internetové návyky?",
+      "answers": [
+        {
+          "text": "Naprosto dokonale",
+          "value": 20
+        },
+        {
+          "text": "Docela dobře",
+          "value": 15
+        },
+        {
+          "text": "Někdy mám problém",
+          "value": 10
+        },
+        {
+          "text": "Internet mě ovládá",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak moc bereš gooning memy vážně?",
+      "answers": [
+        {
+          "text": "Vůbec, je to jen meme",
+          "value": 20
+        },
+        {
+          "text": "Trochu",
+          "value": 15
+        },
+        {
+          "text": "Docela dost",
+          "value": 10
+        },
+        {
+          "text": "Beru to až moc vážně",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jaký máš podle sebe gooner level?",
+      "answers": [
+        {
+          "text": "Level 1000",
+          "value": 20
+        },
+        {
+          "text": "Level 500",
+          "value": 15
+        },
+        {
+          "text": "Level 100",
+          "value": 10
+        },
+        {
+          "text": "Level 0",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    }
+  ],
+  "TROLL TEST": [
+    {
+      "title": "Jak často děláš kamarádům naschvály?",
+      "answers": [
+        {
+          "text": "Pořád",
+          "value": 20
+        },
+        {
+          "text": "Často",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak reaguješ, když se někdo nachytá na tvůj prank?",
+      "answers": [
+        {
+          "text": "Směju se jako blázen",
+          "value": 20
+        },
+        {
+          "text": "Zasměju se",
+          "value": 15
+        },
+        {
+          "text": "Řeknu mu pravdu",
+          "value": 10
+        },
+        {
+          "text": "Je mi to jedno",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jaký prank máš nejradši?",
+      "answers": [
+        {
+          "text": "Překvapení",
+          "value": 20
+        },
+        {
+          "text": "Falešné zprávy",
+          "value": 15
+        },
+        {
+          "text": "Vtipné zvuky",
+          "value": 10
+        },
+        {
+          "text": "Žádný",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Dokážeš udržet vážnou tvář?",
+      "answers": [
+        {
+          "text": "Nikdy",
+          "value": 20
+        },
+        {
+          "text": "Skoro nikdy",
+          "value": 15
+        },
+        {
+          "text": "Většinou ano",
+          "value": 10
+        },
+        {
+          "text": "Vždycky",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak často říkáš „to byl jen prank“?",
+      "answers": [
+        {
+          "text": "Každý den",
+          "value": 20
+        },
+        {
+          "text": "Často",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co uděláš, když někdo nachytá tebe?",
+      "answers": [
+        {
+          "text": "Vymyslím odvetu",
+          "value": 20
+        },
+        {
+          "text": "Zasměju se",
+          "value": 15
+        },
+        {
+          "text": "Trochu se naštvu",
+          "value": 10
+        },
+        {
+          "text": "Neřeším to",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jaký máš troll level?",
+      "answers": [
+        {
+          "text": "1000",
+          "value": 20
+        },
+        {
+          "text": "500",
+          "value": 15
+        },
+        {
+          "text": "100",
+          "value": 10
+        },
+        {
+          "text": "0",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak dlouho dokážeš někoho napínat?",
+      "answers": [
+        {
+          "text": "Celý den",
+          "value": 20
+        },
+        {
+          "text": "Několik hodin",
+          "value": 15
+        },
+        {
+          "text": "Pár minut",
+          "value": 10
+        },
+        {
+          "text": "Vůbec",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak reaguješ na špatný vtip?",
+      "answers": [
+        {
+          "text": "Udělám ještě horší",
+          "value": 20
+        },
+        {
+          "text": "Zasměju se",
+          "value": 15
+        },
+        {
+          "text": "Protočím oči",
+          "value": 10
+        },
+        {
+          "text": "Ignoruju ho",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jsi ve třídě známý jako troll?",
+      "answers": [
+        {
+          "text": "Totální legenda",
+          "value": 20
+        },
+        {
+          "text": "Docela jo",
+          "value": 15
+        },
+        {
+          "text": "Trochu",
+          "value": 10
+        },
+        {
+          "text": "Vůbec",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    }
+  ],
+  "GIGACHAD TEST": [
+    {
+      "title": "Jak moc si věříš?",
+      "answers": [
+        {
+          "text": "Maximálně",
+          "value": 20
+        },
+        {
+          "text": "Hodně",
+          "value": 15
+        },
+        {
+          "text": "Tak napůl",
+          "value": 10
+        },
+        {
+          "text": "Moc ne",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Pomůžeš kamarádovi, když potřebuje?",
+      "answers": [
+        {
+          "text": "Vždycky",
+          "value": 20
+        },
+        {
+          "text": "Většinou",
+          "value": 15
+        },
+        {
+          "text": "Někdy",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak reaguješ na prohru?",
+      "answers": [
+        {
+          "text": "Pogratuluju soupeři",
+          "value": 20
+        },
+        {
+          "text": "Zkusím to znovu",
+          "value": 15
+        },
+        {
+          "text": "Trochu se naštvu",
+          "value": 10
+        },
+        {
+          "text": "Vzdám to",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak moc jsi odvážný?",
+      "answers": [
+        {
+          "text": "Extrémně",
+          "value": 20
+        },
+        {
+          "text": "Hodně",
+          "value": 15
+        },
+        {
+          "text": "Normálně",
+          "value": 10
+        },
+        {
+          "text": "Spíš ne",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co uděláš, když tě někdo urazí?",
+      "answers": [
+        {
+          "text": "Zachovám klid",
+          "value": 20
+        },
+        {
+          "text": "Zasměju se",
+          "value": 15
+        },
+        {
+          "text": "Odpovím mu",
+          "value": 10
+        },
+        {
+          "text": "Naštvu se",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak často dodržíš slib?",
+      "answers": [
+        {
+          "text": "Vždycky",
+          "value": 20
+        },
+        {
+          "text": "Skoro vždycky",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Skoro nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jaký je tvůj GIGACHAD level?",
+      "answers": [
+        {
+          "text": "1000",
+          "value": 20
+        },
+        {
+          "text": "500",
+          "value": 15
+        },
+        {
+          "text": "100",
+          "value": 10
+        },
+        {
+          "text": "0",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Dokážeš přiznat chybu?",
+      "answers": [
+        {
+          "text": "Bez problémů",
+          "value": 20
+        },
+        {
+          "text": "Většinou ano",
+          "value": 15
+        },
+        {
+          "text": "Nerad",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak reaguješ na výzvy?",
+      "answers": [
+        {
+          "text": "Jdu do toho",
+          "value": 20
+        },
+        {
+          "text": "Nejdřív přemýšlím",
+          "value": 15
+        },
+        {
+          "text": "Moc se mi nechce",
+          "value": 10
+        },
+        {
+          "text": "Vzdám to",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak by tě popsali kamarádi?",
+      "answers": [
+        {
+          "text": "GIGACHAD",
+          "value": 20
+        },
+        {
+          "text": "Sigma",
+          "value": 15
+        },
+        {
+          "text": "Normální člověk",
+          "value": 10
+        },
+        {
+          "text": "NPC",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    }
+  ],
+  "BRAINROT TEST": [
+    {
+      "title": "Jak často používáš brainrot hlášky?",
+      "answers": [
+        {
+          "text": "Pořád",
+          "value": 20
+        },
+        {
+          "text": "Často",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Znáš význam slova Skibidi?",
+      "answers": [
+        {
+          "text": "Samozřejmě",
+          "value": 20
+        },
+        {
+          "text": "Asi ano",
+          "value": 15
+        },
+        {
+          "text": "Trochu",
+          "value": 10
+        },
+        {
+          "text": "Vůbec",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co uděláš, když někdo řekne 67?",
+      "answers": [
+        {
+          "text": "Okamžitě odpovím",
+          "value": 20
+        },
+        {
+          "text": "Začnu se smát",
+          "value": 15
+        },
+        {
+          "text": "Jen se podívám",
+          "value": 10
+        },
+        {
+          "text": "Nevím, co to znamená",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak často sleduješ brainrot videa?",
+      "answers": [
+        {
+          "text": "Každý den",
+          "value": 20
+        },
+        {
+          "text": "Několikrát týdně",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak dobře znáš internetové trendy?",
+      "answers": [
+        {
+          "text": "Jsem expert",
+          "value": 20
+        },
+        {
+          "text": "Znám jich hodně",
+          "value": 15
+        },
+        {
+          "text": "Znám pár",
+          "value": 10
+        },
+        {
+          "text": "Vůbec",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co znamená „rizz“?",
+      "answers": [
+        {
+          "text": "Umění zaujmout",
+          "value": 20
+        },
+        {
+          "text": "Druh jídla",
+          "value": 15
+        },
+        {
+          "text": "Název hry",
+          "value": 10
+        },
+        {
+          "text": "Nevím",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jaký brainrot meme je nejlepší?",
+      "answers": [
+        {
+          "text": "Skibidi",
+          "value": 20
+        },
+        {
+          "text": "67",
+          "value": 15
+        },
+        {
+          "text": "Sigma",
+          "value": 10
+        },
+        {
+          "text": "Jiný",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Dokážeš mluvit celý den jen v meme hláškách?",
+      "answers": [
+        {
+          "text": "Jasně",
+          "value": 20
+        },
+        {
+          "text": "Několik hodin",
+          "value": 15
+        },
+        {
+          "text": "Chvíli",
+          "value": 10
+        },
+        {
+          "text": "Ne",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak často posíláš brainrot kamarádům?",
+      "answers": [
+        {
+          "text": "Pořád",
+          "value": 20
+        },
+        {
+          "text": "Často",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jaký máš brainrot level?",
+      "answers": [
+        {
+          "text": "1000",
+          "value": 20
+        },
+        {
+          "text": "500",
+          "value": 15
+        },
+        {
+          "text": "100",
+          "value": 10
+        },
+        {
+          "text": "0",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    }
+  ],
+  "NPC TEST": [
+    {
+      "title": "Jak často děláš pořád to samé?",
+      "answers": [
+        {
+          "text": "Každý den",
+          "value": 20
+        },
+        {
+          "text": "Často",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co uděláš, když tě někdo pozdraví?",
+      "answers": [
+        {
+          "text": "Pozdravím zpátky",
+          "value": 20
+        },
+        {
+          "text": "Usměju se",
+          "value": 15
+        },
+        {
+          "text": "Jen se podívám",
+          "value": 10
+        },
+        {
+          "text": "Nevím, co dělat",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak často říkáš stejnou větu?",
+      "answers": [
+        {
+          "text": "Pořád",
+          "value": 20
+        },
+        {
+          "text": "Často",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak reaguješ na nečekanou situaci?",
+      "answers": [
+        {
+          "text": "Okamžitě ji vyřeším",
+          "value": 20
+        },
+        {
+          "text": "Chvíli přemýšlím",
+          "value": 15
+        },
+        {
+          "text": "Zmatkuju",
+          "value": 10
+        },
+        {
+          "text": "Zamrznu",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jaký máš herní NPC level?",
+      "answers": [
+        {
+          "text": "Boss NPC",
+          "value": 20
+        },
+        {
+          "text": "Vedlejší postava",
+          "value": 15
+        },
+        {
+          "text": "Obyčejné NPC",
+          "value": 10
+        },
+        {
+          "text": "Hlavní NPC",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak často se ztratíš ve vlastních myšlenkách?",
+      "answers": [
+        {
+          "text": "Pořád",
+          "value": 20
+        },
+        {
+          "text": "Často",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Dokážeš vymyslet vlastní hlášku?",
+      "answers": [
+        {
+          "text": "Pořád",
+          "value": 20
+        },
+        {
+          "text": "Často",
+          "value": 15
+        },
+        {
+          "text": "Někdy",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co děláš, když čekáš?",
+      "answers": [
+        {
+          "text": "Vymýšlím něco",
+          "value": 20
+        },
+        {
+          "text": "Kouknu na mobil",
+          "value": 15
+        },
+        {
+          "text": "Jen stojím",
+          "value": 10
+        },
+        {
+          "text": "Zapomenu, na co čekám",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak často se chováš jako postava z hry?",
+      "answers": [
+        {
+          "text": "Pořád",
+          "value": 20
+        },
+        {
+          "text": "Často",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jaký máš NPC level?",
+      "answers": [
+        {
+          "text": "1000",
+          "value": 20
+        },
+        {
+          "text": "500",
+          "value": 15
+        },
+        {
+          "text": "100",
+          "value": 10
+        },
+        {
+          "text": "0",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    }
+  ],
+  "SIGMA TEST": [
+    {
+      "title": "Jak moc jsi samostatný?",
+      "answers": [
+        {
+          "text": "Maximálně",
+          "value": 20
+        },
+        {
+          "text": "Hodně",
+          "value": 15
+        },
+        {
+          "text": "Tak napůl",
+          "value": 10
+        },
+        {
+          "text": "Vůbec",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Radši pracuješ sám, nebo v týmu?",
+      "answers": [
+        {
+          "text": "Sám",
+          "value": 20
+        },
+        {
+          "text": "Spíš sám",
+          "value": 15
+        },
+        {
+          "text": "Spíš v týmu",
+          "value": 10
+        },
+        {
+          "text": "V týmu",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak reaguješ na kritiku?",
+      "answers": [
+        {
+          "text": "Vezmu si z ní ponaučení",
+          "value": 20
+        },
+        {
+          "text": "Vyslechnu ji",
+          "value": 15
+        },
+        {
+          "text": "Moc ji neřeším",
+          "value": 10
+        },
+        {
+          "text": "Naštvu se",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak často dodržuješ svoje cíle?",
+      "answers": [
+        {
+          "text": "Vždycky",
+          "value": 20
+        },
+        {
+          "text": "Většinou",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co uděláš, když tě někdo podcení?",
+      "answers": [
+        {
+          "text": "Ukážu, co umím",
+          "value": 20
+        },
+        {
+          "text": "Neřeším to",
+          "value": 15
+        },
+        {
+          "text": "Zasměju se",
+          "value": 10
+        },
+        {
+          "text": "Naštvu se",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak moc jsi tajemný?",
+      "answers": [
+        {
+          "text": "Extrémně",
+          "value": 20
+        },
+        {
+          "text": "Docela dost",
+          "value": 15
+        },
+        {
+          "text": "Trochu",
+          "value": 10
+        },
+        {
+          "text": "Vůbec",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jaký je tvůj Sigma level?",
+      "answers": [
+        {
+          "text": "1000",
+          "value": 20
+        },
+        {
+          "text": "500",
+          "value": 15
+        },
+        {
+          "text": "100",
+          "value": 10
+        },
+        {
+          "text": "0",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Dokážeš zůstat v klidu pod tlakem?",
+      "answers": [
+        {
+          "text": "Vždycky",
+          "value": 20
+        },
+        {
+          "text": "Většinou",
+          "value": 15
+        },
+        {
+          "text": "Někdy",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak často jdeš vlastní cestou?",
+      "answers": [
+        {
+          "text": "Pořád",
+          "value": 20
+        },
+        {
+          "text": "Často",
+          "value": 15
+        },
+        {
+          "text": "Občas",
+          "value": 10
+        },
+        {
+          "text": "Nikdy",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Co je podle tebe největší Sigma vlastnost?",
+      "answers": [
+        {
+          "text": "Sebevědomí",
+          "value": 20
+        },
+        {
+          "text": "Samostatnost",
+          "value": 15
+        },
+        {
+          "text": "Klid",
+          "value": 10
+        },
+        {
+          "text": "Věrnost kamarádům",
+          "value": 5
+        }
+      ],
+      "imageAsset": null
+    }
+  ],
+  "FOOTBALL IQ TEST": [
+    {
+      "title": "1/5 – POZNEJ KLUB PODLE ZNAKU",
+      "answers": [
+        {
+          "text": "Metalist 1925 Charkov",
+          "value": 1
+        },
+        {
+          "text": "FK Jablonec",
+          "value": 0
+        },
+        {
+          "text": "FC Argeș",
+          "value": 0
+        },
+        {
+          "text": "Zimbru Kišiněv",
+          "value": 0
+        }
+      ],
+      "imageAsset": "metalist_logo"
+    },
+    {
+      "title": "2/5 – POZNEJ KLUB PODLE ZNAKU",
+      "answers": [
+        {
+          "text": "FC Saarbrücken",
+          "value": 0
+        },
+        {
+          "text": "SV Elversberg",
+          "value": 1
+        },
+        {
+          "text": "Wehen Wiesbaden",
+          "value": 0
+        },
+        {
+          "text": "Jahn Regensburg",
+          "value": 0
+        }
+      ],
+      "imageAsset": "elversberg_logo"
+    },
+    {
+      "title": "3/5 – POZNEJ KLUB PODLE ZNAKU",
+      "answers": [
+        {
+          "text": "Raith Rovers",
+          "value": 0
+        },
+        {
+          "text": "Dunfermline Athletic",
+          "value": 1
+        },
+        {
+          "text": "Greenock Morton",
+          "value": 0
+        },
+        {
+          "text": "Ayr United",
+          "value": 0
+        }
+      ],
+      "imageAsset": "dunfermline_logo"
+    },
+    {
+      "title": "4/5 – POZNEJ KLUB PODLE ZNAKU",
+      "answers": [
+        {
+          "text": "FC Voluntari",
+          "value": 0
+        },
+        {
+          "text": "FC Botoșani",
+          "value": 1
+        },
+        {
+          "text": "Petrolul Ploiești",
+          "value": 0
+        },
+        {
+          "text": "UTA Arad",
+          "value": 0
+        }
+      ],
+      "imageAsset": "botosani_logo"
+    },
+    {
+      "title": "5/5 – POZNEJ KLUB PODLE ZNAKU",
+      "answers": [
+        {
+          "text": "FC Vaduz",
+          "value": 1
+        },
+        {
+          "text": "FC Lugano",
+          "value": 0
+        },
+        {
+          "text": "FC Winterthur",
+          "value": 0
+        },
+        {
+          "text": "FC Sion",
+          "value": 0
+        }
+      ],
+      "imageAsset": "vaduz_logo"
+    },
+    {
+      "title": "Který klub vyhrál první ročník Poháru mistrů evropských zemí v roce 1956?",
+      "answers": [
+        {
+          "text": "AC Milan",
+          "value": 0
+        },
+        {
+          "text": "Real Madrid",
+          "value": 1
+        },
+        {
+          "text": "Benfica",
+          "value": 0
+        },
+        {
+          "text": "Stade de Reims",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo vstřelil hattrick ve finále MS 1966?",
+      "answers": [
+        {
+          "text": "Bobby Charlton",
+          "value": 0
+        },
+        {
+          "text": "Geoff Hurst",
+          "value": 1
+        },
+        {
+          "text": "Pelé",
+          "value": 0
+        },
+        {
+          "text": "Eusébio",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Která země vyhrála EURO 1992, přestože se původně nekvalifikovala?",
+      "answers": [
+        {
+          "text": "Švédsko",
+          "value": 0
+        },
+        {
+          "text": "Nizozemsko",
+          "value": 0
+        },
+        {
+          "text": "Dánsko",
+          "value": 1
+        },
+        {
+          "text": "Skotsko",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který klub porazil Barcelonu 4:0 ve finále Ligy mistrů 1994?",
+      "answers": [
+        {
+          "text": "Juventus",
+          "value": 0
+        },
+        {
+          "text": "AC Milan",
+          "value": 1
+        },
+        {
+          "text": "Ajax",
+          "value": 0
+        },
+        {
+          "text": "Manchester United",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo získal Zlatý míč v roce 1995?",
+      "answers": [
+        {
+          "text": "George Weah",
+          "value": 1
+        },
+        {
+          "text": "Ronaldo",
+          "value": 0
+        },
+        {
+          "text": "Jürgen Klinsmann",
+          "value": 0
+        },
+        {
+          "text": "Alan Shearer",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "11/15 – POZNEJ STADION",
+      "answers": [
+        {
+          "text": "Allianz Arena",
+          "value": 0
+        },
+        {
+          "text": "Signal Iduna Park",
+          "value": 1
+        },
+        {
+          "text": "Veltins-Arena",
+          "value": 0
+        },
+        {
+          "text": "Olympiastadion Berlin",
+          "value": 0
+        }
+      ],
+      "imageAsset": "signal_iduna_park"
+    },
+    {
+      "title": "12/15 – POZNEJ STADION",
+      "answers": [
+        {
+          "text": "Maracanã",
+          "value": 0
+        },
+        {
+          "text": "Estadio Azteca",
+          "value": 1
+        },
+        {
+          "text": "Monumental",
+          "value": 0
+        },
+        {
+          "text": "Wembley",
+          "value": 0
+        }
+      ],
+      "imageAsset": "estadio_azteca"
+    },
+    {
+      "title": "13/15 – POZNEJ STADION",
+      "answers": [
+        {
+          "text": "Anfield",
+          "value": 1
+        },
+        {
+          "text": "Stamford Bridge",
+          "value": 0
+        },
+        {
+          "text": "Emirates Stadium",
+          "value": 0
+        },
+        {
+          "text": "Old Trafford",
+          "value": 0
+        }
+      ],
+      "imageAsset": "anfield"
+    },
+    {
+      "title": "14/15 – POZNEJ STADION",
+      "answers": [
+        {
+          "text": "Stadio Olimpico",
+          "value": 0
+        },
+        {
+          "text": "San Siro",
+          "value": 1
+        },
+        {
+          "text": "Allianz Stadium",
+          "value": 0
+        },
+        {
+          "text": "Diego Armando Maradona Stadium",
+          "value": 0
+        }
+      ],
+      "imageAsset": "san_siro"
+    },
+    {
+      "title": "15/15 – POZNEJ STADION",
+      "answers": [
+        {
+          "text": "Estádio do Dragão",
+          "value": 0
+        },
+        {
+          "text": "José Alvalade",
+          "value": 0
+        },
+        {
+          "text": "Estádio da Luz",
+          "value": 1
+        },
+        {
+          "text": "Santiago Bernabéu",
+          "value": 0
+        }
+      ],
+      "imageAsset": "estadio_da_luz"
+    },
+    {
+      "title": "16/20 – POZNEJ HRÁČE",
+      "answers": [
+        {
+          "text": "Andrea Pirlo",
+          "value": 1
+        },
+        {
+          "text": "Xabi Alonso",
+          "value": 0
+        },
+        {
+          "text": "Gennaro Gattuso",
+          "value": 0
+        },
+        {
+          "text": "Andrea Barzagli",
+          "value": 0
+        }
+      ],
+      "imageAsset": "pirlo"
+    },
+    {
+      "title": "17/20 – POZNEJ HRÁČE",
+      "answers": [
+        {
+          "text": "Didier Drogba",
+          "value": 0
+        },
+        {
+          "text": "Samuel Eto'o",
+          "value": 1
+        },
+        {
+          "text": "Emmanuel Adebayor",
+          "value": 0
+        },
+        {
+          "text": "Nicolas Anelka",
+          "value": 0
+        }
+      ],
+      "imageAsset": "etoo"
+    },
+    {
+      "title": "18/20 – POZNEJ HRÁČE",
+      "answers": [
+        {
+          "text": "Thierry Henry",
+          "value": 0
+        },
+        {
+          "text": "Dennis Bergkamp",
+          "value": 1
+        },
+        {
+          "text": "Robin van Persie",
+          "value": 0
+        },
+        {
+          "text": "Patrick Vieira",
+          "value": 0
+        }
+      ],
+      "imageAsset": "bergkamp"
+    },
+    {
+      "title": "19/20 – POZNEJ HRÁČE",
+      "answers": [
+        {
+          "text": "Edgar Davids",
+          "value": 0
+        },
+        {
+          "text": "Clarence Seedorf",
+          "value": 1
+        },
+        {
+          "text": "Patrick Vieira",
+          "value": 0
+        },
+        {
+          "text": "Claude Makélélé",
+          "value": 0
+        }
+      ],
+      "imageAsset": "seedorf"
+    },
+    {
+      "title": "20/20 – POZNEJ HRÁČE",
+      "answers": [
+        {
+          "text": "Carlos Tevez",
+          "value": 0
+        },
+        {
+          "text": "Sergio Agüero",
+          "value": 1
+        },
+        {
+          "text": "Gonzalo Higuaín",
+          "value": 0
+        },
+        {
+          "text": "Radamel Falcao",
+          "value": 0
+        }
+      ],
+      "imageAsset": "aguero"
+    }
+  ],
+  "BARÇA IQ TEST": [
+    {
+      "title": "Kdo vstřelil vítězný gól Barcelony ve finále Ligy mistrů 2006?",
+      "answers": [
+        {
+          "text": "Juliano Belletti",
+          "value": 1
+        },
+        {
+          "text": "Samuel Eto'o",
+          "value": 0
+        },
+        {
+          "text": "Ronaldinho",
+          "value": 0
+        },
+        {
+          "text": "Deco",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který tým Barcelona porazila ve finále Ligy mistrů 2009?",
+      "answers": [
+        {
+          "text": "Manchester United",
+          "value": 1
+        },
+        {
+          "text": "Chelsea",
+          "value": 0
+        },
+        {
+          "text": "Arsenal",
+          "value": 0
+        },
+        {
+          "text": "Liverpool",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo trénoval Barcelonu při zisku šesti trofejí v roce 2009?",
+      "answers": [
+        {
+          "text": "Pep Guardiola",
+          "value": 1
+        },
+        {
+          "text": "Frank Rijkaard",
+          "value": 0
+        },
+        {
+          "text": "Luis Enrique",
+          "value": 0
+        },
+        {
+          "text": "Tito Vilanova",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo vstřelil gól Barcelony v semifinále proti Chelsea v roce 2009?",
+      "answers": [
+        {
+          "text": "Andrés Iniesta",
+          "value": 1
+        },
+        {
+          "text": "Xavi",
+          "value": 0
+        },
+        {
+          "text": "Lionel Messi",
+          "value": 0
+        },
+        {
+          "text": "Thierry Henry",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak se přezdívalo slavnému týmu Barcelony z počátku 90. let?",
+      "answers": [
+        {
+          "text": "Dream Team",
+          "value": 1
+        },
+        {
+          "text": "Golden Team",
+          "value": 0
+        },
+        {
+          "text": "Magic Team",
+          "value": 0
+        },
+        {
+          "text": "Super Team",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "6. Kdo byl kapitánem Barcelony při finále Ligy mistrů 2011?",
+      "answers": [
+        {
+          "text": "Carles Puyol",
+          "value": 1
+        },
+        {
+          "text": "Gerard Piqué",
+          "value": 0
+        },
+        {
+          "text": "Víctor Valdés",
+          "value": 0
+        },
+        {
+          "text": "Xavi",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "7. Kteří dva hráči Barcelony skórovali ve finále Ligy mistrů 2015?",
+      "answers": [
+        {
+          "text": "Luis Suárez a Neymar",
+          "value": 1
+        },
+        {
+          "text": "Messi a Neymar",
+          "value": 0
+        },
+        {
+          "text": "Pedro a Messi",
+          "value": 0
+        },
+        {
+          "text": "Iniesta a Suárez",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "8. Který nizozemský útočník přišel do Barcelony z AC Milán v roce 1998?",
+      "answers": [
+        {
+          "text": "Patrick Kluivert",
+          "value": 1
+        },
+        {
+          "text": "Marc Overmars",
+          "value": 0
+        },
+        {
+          "text": "Frank de Boer",
+          "value": 0
+        },
+        {
+          "text": "Ronald de Boer",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "9. Který brankář byl dlouho jedničkou Barcelony v éře Xaviho a Iniesty?",
+      "answers": [
+        {
+          "text": "Víctor Valdés",
+          "value": 1
+        },
+        {
+          "text": "José Manuel Pinto",
+          "value": 0
+        },
+        {
+          "text": "Claudio Bravo",
+          "value": 0
+        },
+        {
+          "text": "Marc-André ter Stegen",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "10. Který hráč Barcelony měl přezdívku „El Guaje“?",
+      "answers": [
+        {
+          "text": "David Villa",
+          "value": 1
+        },
+        {
+          "text": "Pedro",
+          "value": 0
+        },
+        {
+          "text": "Luis Suárez",
+          "value": 0
+        },
+        {
+          "text": "Samuel Eto'o",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo trénoval Barcelonu při vítězství 6:1 nad PSG v roce 2017?",
+      "answers": [
+        {
+          "text": "Luis Enrique",
+          "value": 1
+        },
+        {
+          "text": "Pep Guardiola",
+          "value": 0
+        },
+        {
+          "text": "Ernesto Valverde",
+          "value": 0
+        },
+        {
+          "text": "Ronald Koeman",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo vstřelil vítězný gól Barcelony ve finále Evropského poháru 1992?",
+      "answers": [
+        {
+          "text": "Ronald Koeman",
+          "value": 1
+        },
+        {
+          "text": "Hristo Stoichkov",
+          "value": 0
+        },
+        {
+          "text": "Michael Laudrup",
+          "value": 0
+        },
+        {
+          "text": "Pep Guardiola",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který z těchto hráčů patřil do útočného tria MSN?",
+      "answers": [
+        {
+          "text": "Neymar",
+          "value": 1
+        },
+        {
+          "text": "David Villa",
+          "value": 0
+        },
+        {
+          "text": "Pedro",
+          "value": 0
+        },
+        {
+          "text": "Alexis Sánchez",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který hráč Barcelony získal Zlatý míč v roce 1999?",
+      "answers": [
+        {
+          "text": "Rivaldo",
+          "value": 1
+        },
+        {
+          "text": "Ronaldinho",
+          "value": 0
+        },
+        {
+          "text": "Luis Figo",
+          "value": 0
+        },
+        {
+          "text": "Patrick Kluivert",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který tým Barcelona porazila ve finále Ligy mistrů 2011?",
+      "answers": [
+        {
+          "text": "Manchester United",
+          "value": 1
+        },
+        {
+          "text": "Bayern Mnichov",
+          "value": 0
+        },
+        {
+          "text": "Chelsea",
+          "value": 0
+        },
+        {
+          "text": "Arsenal",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Na kterém stadionu Barcelona získala svůj první Evropský pohár v roce 1992?",
+      "answers": [
+        {
+          "text": "Wembley",
+          "value": 1
+        },
+        {
+          "text": "San Siro",
+          "value": 0
+        },
+        {
+          "text": "Stade de France",
+          "value": 0
+        },
+        {
+          "text": "Old Trafford",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo vstřelil třetí gól Barcelony ve finále Ligy mistrů 2011?",
+      "answers": [
+        {
+          "text": "David Villa",
+          "value": 1
+        },
+        {
+          "text": "Pedro",
+          "value": 0
+        },
+        {
+          "text": "Lionel Messi",
+          "value": 0
+        },
+        {
+          "text": "Xavi",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo trénoval Barcelonu při zisku treble v roce 2015?",
+      "answers": [
+        {
+          "text": "Luis Enrique",
+          "value": 1
+        },
+        {
+          "text": "Pep Guardiola",
+          "value": 0
+        },
+        {
+          "text": "Tito Vilanova",
+          "value": 0
+        },
+        {
+          "text": "Frank Rijkaard",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který hráč Barcelony vstřelil dva góly při comebacku 6:1 proti PSG v roce 2017?",
+      "answers": [
+        {
+          "text": "Neymar",
+          "value": 1
+        },
+        {
+          "text": "Luis Suárez",
+          "value": 0
+        },
+        {
+          "text": "Lionel Messi",
+          "value": 0
+        },
+        {
+          "text": "Sergi Roberto",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo je historicky nejlepším střelcem Barcelony?",
+      "answers": [
+        {
+          "text": "Lionel Messi",
+          "value": 1
+        },
+        {
+          "text": "César Rodríguez",
+          "value": 0
+        },
+        {
+          "text": "Luis Suárez",
+          "value": 0
+        },
+        {
+          "text": "Ronaldinho",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    }
+  ]
+}
