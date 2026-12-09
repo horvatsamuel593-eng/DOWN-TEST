@@ -60,7 +60,8 @@ struct FullContentView: View {
             Text("Vyber si svůj test!").font(.title3)
             ScrollView {
                 VStack(spacing: 10) {
-                    ForEach(0..<modes.count, id: \.self) { i in\n                        let item = modes[i]
+                    ForEach(0..<modes.count, id: \.self) { i in
+                        let item = modes[i]
                         Button { mode = item.1; screen = item.1 == "FOOTBALL PASS" ? "pass" : "choice" } label: {
                             Text("\(item.0) \(item.1)").font(.headline).frame(maxWidth: .infinity).padding()
                                 .background(purple).clipShape(RoundedRectangle(cornerRadius: 13))
