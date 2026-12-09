@@ -4,7 +4,7 @@ import SwiftUI
 struct DownTestApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            FullContentView()
         }
     }
 }
