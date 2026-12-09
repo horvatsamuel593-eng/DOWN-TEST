@@ -245,19 +245,15 @@ struct DownButtonStyle: ButtonStyle {
 struct CameraPreview: UIViewRepresentable {
     func makeUIView(context: Context) -> UIView {
         let view = UIView()
-        let session = AVCaptureSession()
-        session.sessionPreset = .high
-        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .front),
-              let input = try? AVCaptureDeviceInput(device: device),
-              session.canAddInput(input) else { return view }
-        session.addInput(input)
-        let layer = AVCaptureVideoPreviewLayer(session: session)
-        layer.videoGravity = .resizeAspectFill
-        layer.frame = view.bounds
-        view.layer.addSublayer(layer)
-        context.coordinator.session = session
-        context.coordinator.layer = layer
-        DispatchQueue.global(qos: .userInitiated).async { session.startRunning() }
+        context.coordinator.hostView = view
+        let status = AVCaptureDevice.authorizationStatus(for: .video)
+        if status == .authorized {
+            context.coordinator.configure()
+        } else if status == .notDetermined {
+            AVCaptureDevice.requestAccess(for: .video) { granted in
+                if granted { DispatchQueue.main.async { context.coordinator.configure() } }
+            }
+        }
         return view
     }
     func updateUIView(_ uiView: UIView, context: Context) {
@@ -265,8 +261,25 @@ struct CameraPreview: UIViewRepresentable {
     }
     func makeCoordinator() -> Coordinator { Coordinator() }
     class Coordinator {
+        weak var hostView: UIView?
         var session: AVCaptureSession?
         var layer: AVCaptureVideoPreviewLayer?
+        func configure() {
+            guard session == nil,
+                  let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .front),
+                  let input = try? AVCaptureDeviceInput(device: device) else { return }
+            let capture = AVCaptureSession()
+            capture.sessionPreset = .high
+            guard capture.canAddInput(input) else { return }
+            capture.addInput(input)
+            let preview = AVCaptureVideoPreviewLayer(session: capture)
+            preview.videoGravity = .resizeAspectFill
+            preview.frame = hostView?.bounds ?? .zero
+            hostView?.layer.addSublayer(preview)
+            session = capture
+            layer = preview
+            DispatchQueue.global(qos: .userInitiated).async { capture.startRunning() }
+        }
         deinit { session?.stopRunning() }
     }
 }
