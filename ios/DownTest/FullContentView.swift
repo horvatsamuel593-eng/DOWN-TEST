@@ -203,14 +203,19 @@ struct FullContentView: View {
     private func choose(_ answer: QuizAnswer) {
         if mode == "FOOTBALL IQ TEST" || mode == "BARÇA IQ TEST" {
             if answer.value == 1 { score += 1 }
+            else if mode == "FOOTBALL IQ TEST" {
+                lives -= 1
+                if lives <= 0 { finishQuiz(); return }
+            }
         } else { score += answer.value }
         if index + 1 < questions.count { index += 1 }
-        else {
-            let percent = mode == "FOOTBALL IQ TEST" || mode == "BARÇA IQ TEST" ? Int(Double(score) / Double(questions.count) * 100) : score
-            history.append("\(mode): \(score) • \(percent)%")
-            saveHistory()
-            screen = "result"
-        }
+        else { finishQuiz() }
+    }
+    private func finishQuiz() {
+        let percent = mode == "FOOTBALL IQ TEST" || mode == "BARÇA IQ TEST" ? Int(Double(score) / Double(questions.count) * 100) : score
+        history.append("\(mode): \(score) • \(percent)%")
+        saveHistory()
+        screen = "result"
     }
     private func runScan() {
         scanning = true
