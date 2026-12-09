@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import AVFoundation
 
 struct QuizAnswer: Codable, Identifiable {
@@ -64,7 +65,7 @@ struct ContentView: View {
             Text("Vyber si svůj test!").font(.title3)
             ScrollView {
                 VStack(spacing: 10) {
-                    ForEach(modes, id: \.1) { item in
+                    ForEach(0..<modes.count, id: \.self) { i in\n                        let item = modes[i]
                         Button { mode = item.1; screen = item.1 == "FOOTBALL PASS" ? "pass" : "choice" } label: {
                             Text("\(item.0) \(item.1)").font(.headline).frame(maxWidth: .infinity).padding()
                                 .background(purple).clipShape(RoundedRectangle(cornerRadius: 13))
