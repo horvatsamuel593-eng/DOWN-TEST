@@ -16,9 +16,9 @@ struct QuizQuestion: Codable, Identifiable {
 typealias QuizBank = [String: [QuizQuestion]]
 
 struct FullContentView: View {
-    private let purple = Color(red: 145/255, green: 70/255, blue: 1)
-    private let gold = Color(red: 1, green: 210/255, blue: 50/255)
-    private let background = Color(red: 18/255, green: 12/255, blue: 30/255)
+    private let purple = Color(red: 145.0/255.0, green: 70.0/255.0, blue: 1.0)
+    private let gold = Color(red: 1.0, green: 210.0/255.0, blue: 50.0/255.0)
+    private let background = Color(red: 18.0/255.0, green: 12.0/255.0, blue: 30.0/255.0)
     @State private var bank: QuizBank = [:]
     @State private var screen = "menu"
     @State private var mode = "DOWN TEST"
@@ -30,6 +30,7 @@ struct FullContentView: View {
     @State private var scanning = false
     @State private var lives = 3
     @State private var showCamera = false
+    @State private var noticeMessage: String?
 
     private let modes = [("💀","DOWN TEST"),("✨","AURA TEST"),("😎","GOONER TEST"),("🤡","TROLL TEST"),("🗿","GIGACHAD TEST"),("🧠","BRAINROT TEST"),("🤖","NPC TEST"),("🐺","SIGMA TEST"),("⚽","FOOTBALL PASS")]
 
@@ -52,6 +53,11 @@ struct FullContentView: View {
         }
         .preferredColorScheme(.dark)
         .onAppear(perform: loadQuestions)
+        .alert("DOWN TEST", isPresented: Binding(get: { noticeMessage != nil }, set: { if !$0 { noticeMessage = nil } })) {
+            Button("OK", role: .cancel) { noticeMessage = nil }
+        } message: {
+            Text(noticeMessage ?? "")
+        }
     }
 
     private var menu: some View {
@@ -144,6 +150,8 @@ struct FullContentView: View {
         VStack(spacing: 12) {
             title("📷 \(mode)", size: 27)
             Text("Připrav se na skenování!")
+            Text("SCAN je zatím pouze ukázková funkce – výsledek není skutečná AI analýza.")
+                .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
             CameraPreview()
                 .clipShape(RoundedRectangle(cornerRadius: 16))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -156,7 +164,7 @@ struct FullContentView: View {
 
     private var scanResult: some View {
         VStack(spacing: 16) {
-            title("📊 VÝSLEDEK SCANU", size: 28)
+            title("📊 DEMO VÝSLEDEK SCANU", size: 28)
             Text(mode == "AURA TEST" ? "\(scanScore) / 1000" : "\(scanScore) %")
                 .font(.system(size: 40, weight: .heavy)).foregroundStyle(gold)
             Text(scanDescription).font(.title3.bold()).multilineTextAlignment(.center)
@@ -167,17 +175,22 @@ struct FullContentView: View {
 
     private var resultValue: String {
         if mode == "BARÇA IQ TEST" || mode == "FOOTBALL IQ TEST" {
-            return "\(score) / \(questions.count)  •  \(Int(Double(score) / Double(max(questions.count,1)) * 100)) %"
+            return "\(score) / \(questions.count)  •  \(normalizedPercent) %"
         }
-        return "\(score) %"
+        if mode == "AURA TEST" { return "\(score) aura" }
+        return "\(normalizedPercent) %"
     }
     private var resultDescription: String {
         switch mode {
-        case "DOWN TEST": return score >= 75 ? "Tohle je pořádný DOWN! 💀" : score >= 50 ? "Docela slušný DOWN!" : score >= 25 ? "Trochu DOWN." : "Nízký DOWN level."
+        case "DOWN TEST": return normalizedPercent >= 75 ? "Tohle je pořádný DOWN! 💀" : normalizedPercent >= 50 ? "Docela slušný DOWN!" : normalizedPercent >= 25 ? "Trochu DOWN." : "Nízký DOWN level."
         case "AURA TEST": return score >= 700 ? "Obrovská aura! 🔥" : score >= 300 ? "Dobrá aura! 😎" : score >= 0 ? "Neutrální aura." : "Aura dneska pokulhává. 😅"
-        case "BARÇA IQ TEST", "FOOTBALL IQ TEST": return score >= questions.count * 3 / 4 ? "Fotbalový expert! ⚽" : "Zkus to znovu a zlepši skóre!"
+        case "BARÇA IQ TEST", "FOOTBALL IQ TEST": return normalizedPercent >= 75 ? "Fotbalový expert! ⚽" : "Zkus to znovu a zlepši skóre!"
         default: return "Test \(mode) dokončen!"
         }
+    }
+    private var normalizedPercent: Int {
+        guard !questions.isEmpty else { return 0 }
+        return min(100, max(0, Int((Double(score) / Double(questions.count * 20) * 100).rounded())))
     }
     private var scanDescription: String {
         if mode == "AURA TEST" { return scanScore >= 700 ? "Obrovská aura! 🔥" : scanScore >= 300 ? "Dobrá aura! 😎" : scanScore >= 0 ? "Neutrální aura." : "Aura je dneska na dovolené. 💀" }
@@ -213,7 +226,7 @@ struct FullContentView: View {
         else { finishQuiz() }
     }
     private func finishQuiz() {
-        let percent = mode == "FOOTBALL IQ TEST" || mode == "BARÇA IQ TEST" ? Int(Double(score) / Double(questions.count) * 100) : score
+        let percent = mode == "FOOTBALL IQ TEST" || mode == "BARÇA IQ TEST" ? normalizedPercent : (mode == "AURA TEST" ? score : normalizedPercent)
         history.append("\(mode): \(score) • \(percent)%")
         saveHistory()
         screen = "result"
@@ -229,8 +242,8 @@ struct FullContentView: View {
         }
     }
     private func saveHistory() { UserDefaults.standard.set(history, forKey: "downTestHistory") }
-    private func notice(_ message: String) { // lightweight in-app notice
-        print(message)
+    private func notice(_ message: String) {
+        noticeMessage = message
     }
 }
 
