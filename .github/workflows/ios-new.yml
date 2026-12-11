@@ -1,0 +1,40 @@
+name: Build DOWN TEST iOS NEW
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios_new/**'
+
+jobs:
+  build-ios-new:
+    name: Build DOWN TEST iOS – new workspace
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios_new
+        run: xcodegen generate --spec project.yml
+
+      - name: Build iOS Simulator app
+        working-directory: ios_new
+        run: |
+          xcodebuild \
+            -project DOWN_TEST_NEW.xcodeproj \
+            -scheme DOWN_TEST_NEW \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Upload iOS Simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: DOWN-TEST-iOS-New-Simulator
+          path: ios_new/build/Build/Products/Debug-iphonesimulator/DOWN_TEST_NEW.app
