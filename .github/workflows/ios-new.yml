@@ -5,11 +5,17 @@ on:
   push:
     paths:
       - 'ios_new/**'
+      - '.github/workflows/ios-new.yml'
+
+concurrency:
+  group: down-test-ios-new-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build-ios-new:
     name: Build DOWN TEST iOS – new workspace
-    runs-on: macos-14
+    runs-on: macos-15
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -29,6 +35,7 @@ jobs:
             -project DOWN_TEST_NEW.xcodeproj \
             -scheme DOWN_TEST_NEW \
             -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
             -configuration Debug \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO
@@ -38,3 +45,4 @@ jobs:
         with:
           name: DOWN-TEST-iOS-New-Simulator
           path: ios_new/build/Build/Products/Debug-iphonesimulator/DOWN_TEST_NEW.app
+          if-no-files-found: error

@@ -190,7 +190,9 @@ struct FullContentView: View {
     }
     private var normalizedPercent: Int {
         guard !questions.isEmpty else { return 0 }
-        return min(100, max(0, Int((Double(score) / Double(questions.count * 20) * 100).rounded())))
+        let isFootballQuiz = mode == "FOOTBALL IQ TEST" || mode == "BARÇA IQ TEST"
+        let maximumScore = isFootballQuiz ? questions.count : questions.count * 20
+        return min(100, max(0, Int((Double(score) / Double(maximumScore) * 100).rounded())))
     }
     private var scanDescription: String {
         if mode == "AURA TEST" { return scanScore >= 700 ? "Obrovská aura! 🔥" : scanScore >= 300 ? "Dobrá aura! 😎" : scanScore >= 0 ? "Neutrální aura." : "Aura je dneska na dovolené. 💀" }

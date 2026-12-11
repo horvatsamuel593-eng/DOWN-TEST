@@ -10,9 +10,11 @@ targets:
     type: application
     platform: iOS
     sources:
-      - DownTest
-    resources:
-      - DownTest/Resources/questions.json
+      - path: DownTest
+        excludes:
+          - Resources/**
+      - path: DownTest/Resources
+        buildPhase: resources
     info:
       path: DownTest/Info.plist
     settings:
