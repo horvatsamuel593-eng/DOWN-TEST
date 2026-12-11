@@ -1,0 +1,1 @@
+Novy oddeleny workspace pro iOS buildy DOWN TEST. Puvodni ios/ a Android projekt zustavaji beze zmeny.
