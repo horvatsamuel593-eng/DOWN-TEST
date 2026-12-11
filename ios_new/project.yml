@@ -1,0 +1,21 @@
+name: DOWN_TEST_NEW
+
+options:
+  bundleIdPrefix: cz.downtest
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  DOWN_TEST_NEW:
+    type: application
+    platform: iOS
+    sources:
+      - DownTest
+    resources:
+      - DownTest/Resources/questions.json
+    info:
+      path: DownTest/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cz.downtest.app.new
+        SWIFT_VERSION: "5.0"
