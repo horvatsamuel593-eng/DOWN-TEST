@@ -1,0 +1,29 @@
+BARÇA IQ TEST — PHOTO CREDITS
+
+The following photographs are downloaded during the Android build and bundled in the APK.
+
+Camp Nou exterior
+File: CampNouExterior.JPG
+Source: https://commons.wikimedia.org/wiki/File:CampNouExterior.JPG
+License: Public domain (released by the photographer).
+
+Estadi Olímpic Lluís Companys
+File: Estadi olimpic lluis companys.jpg
+Author: Jvhertum
+Source: https://commons.wikimedia.org/wiki/File:Estadi_olimpic_lluis_companys.jpg
+License: Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0).
+
+Estadi Johan Cruyff
+File: Estadi Johan Cruyff.jpg
+Author: Wilnel José Verdú Guerrero
+Source: https://commons.wikimedia.org/wiki/File:Estadi_Johan_Cruyff.jpg
+License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0).
+
+BARÇA player photographs already used by the quiz:
+Rivaldo — https://commons.wikimedia.org/wiki/File:Rivaldo.jpg (CC BY 3.0 Brazil).
+Patrick Kluivert — https://commons.wikimedia.org/wiki/File:Patrick_Kluivert_portrait.jpg (CC BY-SA 3.0 / GFDL).
+Deco — https://commons.wikimedia.org/wiki/File:Deco_21dec2006.jpg (CC BY-SA 2.5 Spain).
+Éric Abidal — https://commons.wikimedia.org/wiki/File:Abidal_Barcelona.jpg (CC BY 2.0).
+David Villa — https://commons.wikimedia.org/wiki/File:David_Villa_Welcome_(cropped).jpg (CC BY 2.0).
+
+These credits are provided for attribution and license information. The photographs remain the property of their respective authors and are used under the licenses stated above.
