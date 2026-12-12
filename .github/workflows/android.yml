@@ -93,6 +93,12 @@ jobs:
           download_image bergkamp.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Bergkamp.jpg"
           download_image seedorf.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/C-Seedorf.jpg"
           download_image aguero.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Sergio_Ag%C3%BCero.jpg"
+          # BARÇA IQ TEST player photographs (downloaded at build time and bundled in the APK).
+          download_image barca_rivaldo_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Rivaldo.jpg"
+          download_image barca_kluivert_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Patrick_Kluivert_portrait.jpg"
+          download_image barca_deco_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Deco_21dec2006.jpg"
+          download_image barca_abidal_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Abidal_Barcelona.jpg"
+          download_image barca_villa_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/David_Villa_Welcome_%28cropped%29.jpg"
           echo "Image-download step completed; missing files will be skipped.";
 
       - name: Unpack Android project
