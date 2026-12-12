@@ -55,6 +55,7 @@ class MainActivity : AppCompatActivity() {
     private var questionType = "DOWN TEST"
     private var questionIndex = 0
     private var footballLives = 3
+    private var pendingQuizRestart = "FOOTBALL IQ TEST"
     private val footballMistakesOnQuestion = mutableSetOf<Int>()
     private var randomizedQuestions = listOf<Question>()
     private val selectedAnswers = mutableMapOf<Int, Int>()
@@ -152,7 +153,7 @@ class MainActivity : AppCompatActivity() {
                     override fun onError(utteranceId: String?) {}
                     override fun onDone(utteranceId: String?) {
                         if (utteranceId == "football_game_over") {
-                            runOnUiThread { startQuestions("FOOTBALL IQ TEST", playIntro = false) }
+                            runOnUiThread { startQuestions(pendingQuizRestart, playIntro = false) }
                         }
                     }
                 })
@@ -628,6 +629,9 @@ class MainActivity : AppCompatActivity() {
         Question("Který hráč Barcelony je na obrázku?", listOf("Deco" to 1, "Xavi" to 0, "Andrés Iniesta" to 0, "Rafael Márquez" to 0), imageAsset = "barca_deco_photo"),
         Question("Který hráč Barcelony je na obrázku?", listOf("Éric Abidal" to 1, "Carles Puyol" to 0, "Gerard Piqué" to 0, "Dani Alves" to 0), imageAsset = "barca_abidal_photo"),
         Question("Který hráč Barcelony je na obrázku?", listOf("David Villa" to 1, "Pedro" to 0, "Bojan Krkić" to 0, "Luis Suárez" to 0), imageAsset = "barca_villa_photo"),
+        Question("Na kterém stadionu hraje Barcelona své domácí zápasy?", listOf("Spotify Camp Nou" to 1, "Estadi Olímpic Lluís Companys" to 0, "Estadi Johan Cruyff" to 0, "Santiago Bernabéu" to 0), imageAsset = "barca_camp_nou"),
+        Question("Kde Barcelona hrála domácí zápasy během rekonstrukce Camp Nou v letech 2023 až 2025?", listOf("Estadi Olímpic Lluís Companys" to 1, "Spotify Camp Nou" to 0, "Estadi Johan Cruyff" to 0, "Camp de Les Corts" to 0), imageAsset = "barca_olimpic"),
+        Question("Jak se jmenuje stadion v tréninkovém areálu Joan Gamper?", listOf("Estadi Johan Cruyff" to 1, "Spotify Camp Nou" to 0, "Estadi Olímpic Lluís Companys" to 0, "Wembley" to 0), imageAsset = "barca_johan_cruyff"),
         Question("6. Kdo byl kapitánem Barcelony při finále Ligy mistrů 2011?", listOf("Carles Puyol" to 1, "Gerard Piqué" to 0, "Víctor Valdés" to 0, "Xavi" to 0)),
         Question("7. Kteří dva hráči Barcelony skórovali ve finále Ligy mistrů 2015?", listOf("Luis Suárez a Neymar" to 1, "Messi a Neymar" to 0, "Pedro a Messi" to 0, "Iniesta a Suárez" to 0)),
         Question("8. Který nizozemský útočník přišel do Barcelony z AC Milán v roce 1998?", listOf("Patrick Kluivert" to 1, "Marc Overmars" to 0, "Frank de Boer" to 0, "Ronald de Boer" to 0)),
@@ -681,10 +685,33 @@ class MainActivity : AppCompatActivity() {
             page.setBackgroundColor(Color.rgb(48, 51, 57))
         }
 
-        page.addView(
-            label(if (questionType == "BARÇA IQ TEST") "❤️💙 BARÇA IQ TEST" else if (isFootball) "⚽ FOOTBALL PASS" else "💀 $questionType – OTÁZKY", 25f, if (isFootball) white else purple, true),
-            params()
-        )
+        if (isFootball) {
+            val header = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            val title = label(
+                if (questionType == "BARÇA IQ TEST") "❤️💙 BARÇA IQ TEST" else "⚽ FOOTBALL PASS",
+                23f,
+                white,
+                true
+            )
+            val menuButton = makeButton("⬅ MENU").apply {
+                textSize = 12f
+                minWidth = 0
+                minimumWidth = 0
+                setPadding(dp(8), 0, dp(8), 0)
+                setOnClickListener { showFootballPassScreen() }
+            }
+            header.addView(title, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            header.addView(menuButton, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44)))
+            page.addView(header, params())
+        } else {
+            page.addView(
+                label("💀 $questionType – OTÁZKY", 25f, purple, true),
+                params()
+            )
+        }
         page.addView(
             label("Otázka ${questionIndex + 1} / ${randomizedQuestions.size}", 16f, gold, true),
             params()
@@ -743,8 +770,9 @@ class MainActivity : AppCompatActivity() {
                         footballLives = (footballLives - 1).coerceAtLeast(0)
                         if (footballLives <= 0) {
                             Toast.makeText(this, "Došly ti životy! Test začíná znovu.", Toast.LENGTH_LONG).show()
+                            pendingQuizRestart = questionType
                             tts?.speak("Došly ti životy. Test začíná znovu.", TextToSpeech.QUEUE_FLUSH, null, "football_game_over")
-                            if (tts == null) startQuestions("FOOTBALL IQ TEST", playIntro = false)
+                            if (tts == null) startQuestions(questionType, playIntro = false)
                             return@setOnClickListener
                         }
                         playRandomClip(6..10)
@@ -884,16 +912,17 @@ class MainActivity : AppCompatActivity() {
 
     private fun showFootballIqResult(score: Int) {
         val page = root()
-        val percentage = (score * 5).coerceIn(0, 100)
-        history.add("$questionType: $score / 20")
+        val totalQuestions = randomizedQuestions.size
+        val percentage = (score * 100 / totalQuestions.coerceAtLeast(1)).coerceIn(0, 100)
+        history.add("$questionType: $score / $totalQuestions")
         page.addView(label(if (questionType == "BARÇA IQ TEST") "❤️💙 BARÇA IQ TEST" else "⚽ FOOTBALL IQ TEST", 28f, gold, true), params())
-        page.addView(label("$score / 20 správně", 25f, white, true), params())
+        page.addView(label("$score / $totalQuestions správně", 25f, white, true), params())
         page.addView(label("$percentage %", 42f, gold, true), params())
         val rank = when {
-            score >= 18 -> "FOTBALOVÝ GENIUS 🏆"
-            score >= 15 -> "SVĚTOVÁ TŘÍDA 🔥"
-            score >= 11 -> "VELMI DOBRÉ ZNALOSTI ⚽"
-            score >= 7 -> "SOLIDNÍ FANOUŠEK"
+            percentage >= 90 -> "FOTBALOVÝ GENIUS 🏆"
+            percentage >= 75 -> "SVĚTOVÁ TŘÍDA 🔥"
+            percentage >= 55 -> "VELMI DOBRÉ ZNALOSTI ⚽"
+            percentage >= 35 -> "SOLIDNÍ FANOUŠEK"
             else -> "JEŠTĚ JE CO STUDOVAT"
         }
         page.addView(label(rank, 20f, white, true), params())
