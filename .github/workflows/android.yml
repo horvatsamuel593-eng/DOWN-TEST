@@ -99,7 +99,15 @@ jobs:
           download_image barca_deco_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Deco_21dec2006.jpg"
           download_image barca_abidal_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Abidal_Barcelona.jpg"
           download_image barca_villa_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/David_Villa_Welcome_%28cropped%29.jpg"
-          echo "Image-download step completed; missing files will be skipped.";
+          # BARÇA IQ TEST stadium photographs.
+          download_image barca_camp_nou.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/CampNouExterior.JPG"
+          download_image barca_olimpic.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Estadi_olimpic_lluis_companys.jpg"
+          download_image barca_johan_cruyff.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Estadi_Johan_Cruyff.jpg"
+          # These images are referenced directly by the Barça quiz, so fail the build if any are missing.
+          for required in barca_rivaldo_photo.jpg barca_kluivert_photo.jpg barca_deco_photo.jpg barca_abidal_photo.jpg barca_villa_photo.jpg barca_camp_nou.jpg barca_olimpic.jpg barca_johan_cruyff.jpg; do
+            test -s "app/src/main/res/drawable/$required" || { echo "Required Barça quiz image missing: $required"; exit 1; }
+          done
+          echo "All required Barça player and stadium photos are ready for the APK.";
 
       - name: Unpack Android project
         run: |
@@ -135,6 +143,12 @@ jobs:
             mkdir -p "$PROJECT_DIR/app/src/main/res/drawable"
             cp app/src/main/res/drawable/* "$PROJECT_DIR/app/src/main/res/drawable/"
             echo "Copied football quiz images into build project."
+          fi
+
+          if [ -d app/src/main/assets ]; then
+            mkdir -p "$PROJECT_DIR/app/src/main/assets"
+            cp app/src/main/assets/* "$PROJECT_DIR/app/src/main/assets/"
+            echo "Copied photo attribution credits into build project."
           fi
 
           echo "$PROJECT_DIR" > project_path.txt
