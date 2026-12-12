@@ -623,11 +623,11 @@ class MainActivity : AppCompatActivity() {
     )
 
     private fun barcaIqQuestions(): List<Question> = listOf(
-        Question("Kdo vstřelil vítězný gól Barcelony ve finále Ligy mistrů 2006?", listOf("Juliano Belletti" to 1, "Samuel Eto'o" to 0, "Ronaldinho" to 0, "Deco" to 0)),
-        Question("Který tým Barcelona porazila ve finále Ligy mistrů 2009?", listOf("Manchester United" to 1, "Chelsea" to 0, "Arsenal" to 0, "Liverpool" to 0)),
-        Question("Kdo trénoval Barcelonu při zisku šesti trofejí v roce 2009?", listOf("Pep Guardiola" to 1, "Frank Rijkaard" to 0, "Luis Enrique" to 0, "Tito Vilanova" to 0)),
-        Question("Kdo vstřelil gól Barcelony v semifinále proti Chelsea v roce 2009?", listOf("Andrés Iniesta" to 1, "Xavi" to 0, "Lionel Messi" to 0, "Thierry Henry" to 0)),
-        Question("Jak se přezdívalo slavnému týmu Barcelony z počátku 90. let?", listOf("Dream Team" to 1, "Golden Team" to 0, "Magic Team" to 0, "Super Team" to 0)),
+        Question("Který hráč Barcelony je na obrázku?", listOf("Rivaldo" to 1, "Ronaldinho" to 0, "Samuel Eto'o" to 0, "Patrick Kluivert" to 0), imageAsset = "barca_rivaldo"),
+        Question("Který hráč Barcelony je na obrázku?", listOf("Patrick Kluivert" to 1, "Thierry Henry" to 0, "David Villa" to 0, "Luis Suárez" to 0), imageAsset = "barca_kluivert"),
+        Question("Který hráč Barcelony je na obrázku?", listOf("Deco" to 1, "Xavi" to 0, "Andrés Iniesta" to 0, "Rafael Márquez" to 0), imageAsset = "barca_deco"),
+        Question("Který hráč Barcelony je na obrázku?", listOf("Éric Abidal" to 1, "Carles Puyol" to 0, "Gerard Piqué" to 0, "Dani Alves" to 0), imageAsset = "barca_abidal"),
+        Question("Který hráč Barcelony je na obrázku?", listOf("David Villa" to 1, "Pedro" to 0, "Bojan Krkić" to 0, "Luis Suárez" to 0), imageAsset = "barca_villa"),
         Question("6. Kdo byl kapitánem Barcelony při finále Ligy mistrů 2011?", listOf("Carles Puyol" to 1, "Gerard Piqué" to 0, "Víctor Valdés" to 0, "Xavi" to 0)),
         Question("7. Kteří dva hráči Barcelony skórovali ve finále Ligy mistrů 2015?", listOf("Luis Suárez a Neymar" to 1, "Messi a Neymar" to 0, "Pedro a Messi" to 0, "Iniesta a Suárez" to 0)),
         Question("8. Který nizozemský útočník přišel do Barcelony z AC Milán v roce 1998?", listOf("Patrick Kluivert" to 1, "Marc Overmars" to 0, "Frank de Boer" to 0, "Ronald de Boer" to 0)),
