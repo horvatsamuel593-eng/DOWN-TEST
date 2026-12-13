@@ -579,8 +579,8 @@ class MainActivity : AppCompatActivity() {
 
         val iqButton = makeButton("⚽ FOOTBALL IQ TEST – NÁHLED")
         val barcaButton = makeButton("❤️💙 BARÇA IQ TEST")
-        val madridButton = makeButton("🤍 MADRID TEST 🔒")
-        val czechButton = makeButton("🇨🇿 CZECH FOOTBALL IQ 🔒")
+        val madridButton = makeButton("🤍 REAL MADRID IQ TEST")
+        val czechButton = makeButton("🇨🇿 CZECH FOOTBALL IQ TEST")
         val backButton = makeButton("⬅ ZPĚT")
 
         page.addView(iqButton, params())
@@ -591,14 +591,47 @@ class MainActivity : AppCompatActivity() {
 
         iqButton.setOnClickListener { startQuestions("FOOTBALL IQ TEST") }
         barcaButton.setOnClickListener { startQuestions("BARÇA IQ TEST") }
-        listOf(madridButton, czechButton).forEach { button ->
-            button.setOnClickListener {
-                Toast.makeText(this, "Tento test bude doplněn později.", Toast.LENGTH_SHORT).show()
-            }
-        }
+        madridButton.setOnClickListener { startQuestions("REAL MADRID IQ TEST") }
+        czechButton.setOnClickListener { startQuestions("CZECH FOOTBALL IQ TEST") }
         backButton.setOnClickListener { showMenu() }
         setContentView(page)
     }
+
+    private fun realMadridIqQuestions(): List<Question> = listOf(
+        Question("Který rok je považován za rok založení Realu Madrid?", listOf("1902" to 1, "1899" to 0, "1910" to 0, "1920" to 0)),
+        Question("Jak se jmenuje domácí stadion Realu Madrid?", listOf("Santiago Bernabéu" to 1, "Metropolitano" to 0, "Camp Nou" to 0, "Mestalla" to 0)),
+        Question("Který hráč je známý přezdívkou CR7?", listOf("Cristiano Ronaldo" to 1, "Karim Benzema" to 0, "Raúl" to 0, "Kaká" to 0)),
+        Question("Který trenér vedl Real Madrid při třech po sobě jdoucích triumfech v Lize mistrů v letech 2016–2018?", listOf("Zinédine Zidane" to 1, "Carlo Ancelotti" to 0, "José Mourinho" to 0, "Vicente del Bosque" to 0)),
+        Question("Jakou barvu má tradiční domácí dres Realu Madrid?", listOf("Bílou" to 1, "Červenou" to 0, "Modrou" to 0, "Černou" to 0)),
+        Question("Proti kterému týmu vyhrál Real Madrid finále Ligy mistrů 2022?", listOf("Liverpool" to 1, "Manchester City" to 0, "Chelsea" to 0, "Bayern Mnichov" to 0)),
+        Question("Který brankář chytal za Real Madrid ve finále Ligy mistrů 2022?", listOf("Thibaut Courtois" to 1, "Iker Casillas" to 0, "Keylor Navas" to 0, "David de Gea" to 0)),
+        Question("Který z těchto hráčů je odchovancem Realu Madrid známým jako Raúl?", listOf("Raúl González" to 1, "Raúl Albiol" to 0, "Raúl García" to 0, "Raúl Jiménez" to 0)),
+        Question("Z jaké země pochází Luka Modrić?", listOf("Chorvatsko" to 1, "Srbsko" to 0, "Slovinsko" to 0, "Bosna a Hercegovina" to 0)),
+        Question("Který brazilský útočník hrál za Real Madrid a měl přezdívku O Fenômeno?", listOf("Ronaldo Nazário" to 1, "Ronaldinho" to 0, "Romário" to 0, "Rivaldo" to 0)),
+        Question("Jak se jmenuje městský rival Realu Madrid?", listOf("Atlético Madrid" to 1, "Sevilla FC" to 0, "Valencia CF" to 0, "Getafe CF" to 0)),
+        Question("Který hráč nosil v Realu Madrid slavné číslo 7 před Cristianem Ronaldem?", listOf("Raúl" to 1, "Sergio Ramos" to 0, "Toni Kroos" to 0, "Marcelo" to 0)),
+        Question("Kdo vstřelil vítězný gól Realu Madrid ve finále Ligy mistrů 2014?", listOf("Gareth Bale" to 1, "Karim Benzema" to 0, "Cristiano Ronaldo" to 0, "Ángel Di María" to 0)),
+        Question("Který francouzský záložník vyhrál s Realem Madrid Ligu mistrů jako hráč i trenér?", listOf("Zinédine Zidane" to 1, "Claude Makélélé" to 0, "Patrick Vieira" to 0, "Franck Ribéry" to 0)),
+        Question("Jak se jmenuje klubové tréninkové centrum Realu Madrid?", list.of("Ciudad Real Madrid" to 1, "La Masia" to 0, "Cobham" to 0, "Carrington" to 0))
+    )
+
+    private fun czechFootballIqQuestions(): List<Question> = listOf(
+        Question("V jakém roce získalo Československo titul mistrů Evropy?", listOf("1976" to 1, "1980" to 0, "1996" to 0, "1968" to 0)),
+        Question("Kdo proměnil rozhodující penaltu ve finále EURO 1976?", listOf("Antonín Panenka" to 1, "Zdeněk Nehoda" to 0, "Ivo Viktor" to 0, "Marián Masný" to 0)),
+        Question("Proti kterému týmu hrálo Česko finále EURO 1996?", listOf("Německo" to 1, "Francie" to 0, "Itálie" to 0, "Anglie" to 0)),
+        Question("Kdo vstřelil vítězný gól ve finále EURO 1996?", listOf("Oliver Bierhoff" to 1, "Patrik Berger" to 0, "Karel Poborský" to 0, "Pavel Nedvěd" to 0)),
+        Question("Který český brankář získal Zlatý míč v roce 2003?", listOf("Pavel Nedvěd" to 0, "Petr Čech" to 0, "Žádný – Zlatý míč získal Pavel Nedvěd" to 1, "Tomáš Rosický" to 0)),
+        Question("Který český klub hraje domácí zápasy na stadionu Letná?", listOf("Sparta Praha" to 1, "Slavia Praha" to 0, "Baník Ostrava" to 0, "Viktoria Plzeň" to 0)),
+        Question("Jak se jmenuje stadion Slavie Praha v Edenu?", listOf("Fortuna Arena" to 1, "epet ARENA" to 0, "Doosan Arena" to 0, "Andrův stadion" to 0)),
+        Question("Který český klub získal v roce 2012 český mistrovský titul poprvé?", listOf("Slovan Liberec" to 0, "Viktoria Plzeň" to 1, "Sparta Praha" to 0, "Slavia Praha" to 0)),
+        Question("Který český fotbalista získal Zlatý míč v roce 2003?", listOf("Pavel Nedvěd" to 1, "Tomáš Rosický" to 0, "Jan Koller" to 0, "Milan Baroš" to 0)),
+        Question("Jakou přezdívku má česká fotbalová reprezentace?", list.of("Lvíčata" to 0, "Národní tým" to 0, "Český lev" to 1, "Klokani" to 0)),
+        Question("Který český útočník vyhrál Zlatou kopačku na EURO 2004?", listOf("Milan Baroš" to 1, "Jan Koller" to 0, "Vratislav Lokvenc" to 0, "Tomáš Rosický" to 0)),
+        Question("Který český hráč je známý přezdívkou 'Grande Paolo'?", listOf("Pavel Nedvěd" to 1, "Pavel Kuka" to 0, "Pavel Horváth" to 0, "Pavel Srníček" to 0)),
+        Question("Který klub pochází z Ostravy?", listOf("Baník Ostrava" to 1, "Sigma Olomouc" to 0, "FK Teplice" to 0, "Dukla Praha" to 0)),
+        Question("Který český brankář chytal dlouhá léta za Chelsea?", listOf("Petr Čech" to 1, "Tomáš Vaclík" to 0, "Jaroslav Drobný" to 0, "Jiří Pavlenka" to 0)),
+        Question("Který český tým došel do semifinále EURO 2004?", listOf("Česká republika" to 1, "Slovensko" to 0, "Polsko" to 0, "Rakousko" to 0))
+    )
 
     private fun footballIqQuestions(): List<Question> = listOf(
         Question("1/5 – POZNEJ KLUB PODLE ZNAKU", listOf("Metalist 1925 Charkov" to 1, "FK Jablonec" to 0, "FC Argeș" to 0, "Zimbru Kišiněv" to 0), imageAsset = "metalist_logo"),
@@ -668,6 +701,8 @@ class MainActivity : AppCompatActivity() {
                 "SIGMA TEST" -> sigmaQuestions()
                 "FOOTBALL IQ TEST" -> footballIqQuestions()
                 "BARÇA IQ TEST" -> barcaIqQuestions()
+                "REAL MADRID IQ TEST" -> realMadridIqQuestions()
+                "CZECH FOOTBALL IQ TEST" -> czechFootballIqQuestions()
                 else -> downQuestions()
             }
         ).map { question ->
