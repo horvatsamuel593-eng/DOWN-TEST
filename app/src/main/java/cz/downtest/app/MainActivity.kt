@@ -670,7 +670,10 @@ class MainActivity : AppCompatActivity() {
                 "BARÇA IQ TEST" -> barcaIqQuestions()
                 else -> downQuestions()
             }
-        ).shuffled()
+        ).map { question ->
+            // Promíchej možnosti u každé otázky; správná odpověď zůstává označená hodnotou 1.
+            question.copy(answers = question.answers.shuffled())
+        }.shuffled()
 
         showQuestion()
         if (name == "FOOTBALL IQ TEST" && playIntro) playClip(14)
