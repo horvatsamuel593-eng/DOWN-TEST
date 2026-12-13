@@ -612,7 +612,7 @@ class MainActivity : AppCompatActivity() {
         Question("Který hráč nosil v Realu Madrid slavné číslo 7 před Cristianem Ronaldem?", listOf("Raúl" to 1, "Sergio Ramos" to 0, "Toni Kroos" to 0, "Marcelo" to 0)),
         Question("Kdo vstřelil vítězný gól Realu Madrid ve finále Ligy mistrů 2014?", listOf("Gareth Bale" to 1, "Karim Benzema" to 0, "Cristiano Ronaldo" to 0, "Ángel Di María" to 0)),
         Question("Který francouzský záložník vyhrál s Realem Madrid Ligu mistrů jako hráč i trenér?", listOf("Zinédine Zidane" to 1, "Claude Makélélé" to 0, "Patrick Vieira" to 0, "Franck Ribéry" to 0)),
-        Question("Jak se jmenuje klubové tréninkové centrum Realu Madrid?", list.of("Ciudad Real Madrid" to 1, "La Masia" to 0, "Cobham" to 0, "Carrington" to 0))
+        Question("Jak se jmenuje klubové tréninkové centrum Realu Madrid?", listOf("Ciudad Real Madrid" to 1, "La Masia" to 0, "Cobham" to 0, "Carrington" to 0))
     )
 
     private fun czechFootballIqQuestions(): List<Question> = listOf(
@@ -620,12 +620,12 @@ class MainActivity : AppCompatActivity() {
         Question("Kdo proměnil rozhodující penaltu ve finále EURO 1976?", listOf("Antonín Panenka" to 1, "Zdeněk Nehoda" to 0, "Ivo Viktor" to 0, "Marián Masný" to 0)),
         Question("Proti kterému týmu hrálo Česko finále EURO 1996?", listOf("Německo" to 1, "Francie" to 0, "Itálie" to 0, "Anglie" to 0)),
         Question("Kdo vstřelil vítězný gól ve finále EURO 1996?", listOf("Oliver Bierhoff" to 1, "Patrik Berger" to 0, "Karel Poborský" to 0, "Pavel Nedvěd" to 0)),
-        Question("Který český brankář získal Zlatý míč v roce 2003?", listOf("Pavel Nedvěd" to 0, "Petr Čech" to 0, "Žádný – Zlatý míč získal Pavel Nedvěd" to 1, "Tomáš Rosický" to 0)),
+        Question("Kdo byl kapitánem českého týmu na EURO 1996?", listOf("Miroslav Kadlec" to 1, "Pavel Nedvěd" to 0, "Karel Poborský" to 0, "Patrik Berger" to 0)),
         Question("Který český klub hraje domácí zápasy na stadionu Letná?", listOf("Sparta Praha" to 1, "Slavia Praha" to 0, "Baník Ostrava" to 0, "Viktoria Plzeň" to 0)),
         Question("Jak se jmenuje stadion Slavie Praha v Edenu?", listOf("Fortuna Arena" to 1, "epet ARENA" to 0, "Doosan Arena" to 0, "Andrův stadion" to 0)),
-        Question("Který český klub získal v roce 2012 český mistrovský titul poprvé?", listOf("Slovan Liberec" to 0, "Viktoria Plzeň" to 1, "Sparta Praha" to 0, "Slavia Praha" to 0)),
+        Question("Který klub získal svůj první český ligový titul v sezoně 2010/11?", listOf("Slovan Liberec" to 0, "Viktoria Plzeň" to 1, "Sparta Praha" to 0, "Slavia Praha" to 0)),
         Question("Který český fotbalista získal Zlatý míč v roce 2003?", listOf("Pavel Nedvěd" to 1, "Tomáš Rosický" to 0, "Jan Koller" to 0, "Milan Baroš" to 0)),
-        Question("Jakou přezdívku má česká fotbalová reprezentace?", list.of("Lvíčata" to 0, "Národní tým" to 0, "Český lev" to 1, "Klokani" to 0)),
+        Question("Který český klub hraje domácí zápasy v Doosan Areně?", listOf("Viktoria Plzeň" to 1, "Baník Ostrava" to 0, "Sigma Olomouc" to 0, "FK Teplice" to 0)),
         Question("Který český útočník vyhrál Zlatou kopačku na EURO 2004?", listOf("Milan Baroš" to 1, "Jan Koller" to 0, "Vratislav Lokvenc" to 0, "Tomáš Rosický" to 0)),
         Question("Který český hráč je známý přezdívkou 'Grande Paolo'?", listOf("Pavel Nedvěd" to 1, "Pavel Kuka" to 0, "Pavel Horváth" to 0, "Pavel Srníček" to 0)),
         Question("Který klub pochází z Ostravy?", listOf("Baník Ostrava" to 1, "Sigma Olomouc" to 0, "FK Teplice" to 0, "Dukla Praha" to 0)),
