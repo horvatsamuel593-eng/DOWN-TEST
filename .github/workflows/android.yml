@@ -103,11 +103,19 @@ jobs:
           download_image barca_camp_nou.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/CampNouExterior.JPG"
           download_image barca_olimpic.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Estadi_olimpic_lluis_companys.jpg"
           download_image barca_johan_cruyff.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Estadi_Johan_Cruyff.jpg"
-          # These images are referenced directly by the Barça quiz, so fail the build if any are missing.
-          for required in barca_rivaldo_photo.jpg barca_kluivert_photo.jpg barca_deco_photo.jpg barca_abidal_photo.jpg barca_villa_photo.jpg barca_camp_nou.jpg barca_olimpic.jpg barca_johan_cruyff.jpg; do
+          # Real Madrid quiz photographs.
+          download_image madrid_bernabeu_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Santiago_Bernabeu_Stadium.jpg"
+          download_image madrid_ronaldo_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_Madrid.jpg"
+          download_image madrid_modric_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Luka_Modri%C4%87_Real_Madrid.jpg"
+          # Czech football quiz photographs.
+          download_image czech_nedved_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Pavel_Nedv%C4%9Bd.jpg"
+          download_image czech_cech_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Petr_Cech_National.JPG"
+          download_image czech_team_2006_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Closeup_Czech_Republic_versus_Ghana_at_2006_World_Cup.jpg"
+          # These photos are referenced directly by the Madrid and Czech quizzes, so fail the build if any are missing.
+          for required in barca_rivaldo_photo.jpg barca_kluivert_photo.jpg barca_deco_photo.jpg barca_abidal_photo.jpg barca_villa_photo.jpg barca_camp_nou.jpg barca_olimpic.jpg barca_johan_cruyff.jpg madrid_bernabeu_photo.jpg madrid_ronaldo_photo.jpg madrid_modric_photo.jpg czech_nedved_photo.jpg czech_cech_photo.jpg czech_team_2006_photo.jpg; do
             test -s "app/src/main/res/drawable/$required" || { echo "Required Barça quiz image missing: $required"; exit 1; }
           done
-          echo "All required Barça player and stadium photos are ready for the APK.";
+          echo "All required Barça, Real Madrid and Czech football photos are ready for the APK.";
 
       - name: Unpack Android project
         run: |
