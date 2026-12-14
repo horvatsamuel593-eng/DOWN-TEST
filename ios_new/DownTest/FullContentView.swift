@@ -150,12 +150,6 @@ struct FullContentView: View {
                     Text(feedback).font(.headline).foregroundStyle(gold).padding(.top, 8)
                 }
             }
-            if !isFootball {
-                Button(index == questions.count - 1 ? "VYHODNOTIT" : "DALŠÍ") {
-                    if index < questions.count - 1 { index += 1; selectedAnswer = nil }
-                    else { finishQuiz() }
-                }.buttonStyle(DownButtonStyle(color: .white))
-            }
         }.padding()
     }
 
