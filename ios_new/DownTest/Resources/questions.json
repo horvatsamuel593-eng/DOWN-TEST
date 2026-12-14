@@ -2215,6 +2215,72 @@
         }
       ],
       "imageAsset": "aguero"
+    },
+    {
+      "title": "Který klub vyhrál první ročník Premier League v sezoně 1992/93?",
+      "answers": [
+        {
+          "text": "Manchester United",
+          "value": 1
+        },
+        {
+          "text": "Arsenal",
+          "value": 0
+        },
+        {
+          "text": "Blackburn Rovers",
+          "value": 0
+        },
+        {
+          "text": "Liverpool",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Která země vyhrála mistrovství světa v roce 2010?",
+      "answers": [
+        {
+          "text": "Španělsko",
+          "value": 1
+        },
+        {
+          "text": "Nizozemsko",
+          "value": 0
+        },
+        {
+          "text": "Německo",
+          "value": 0
+        },
+        {
+          "text": "Brazílie",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo je známý přezdívkou El Fenómeno?",
+      "answers": [
+        {
+          "text": "Ronaldo Nazário",
+          "value": 1
+        },
+        {
+          "text": "Ronaldinho",
+          "value": 0
+        },
+        {
+          "text": "Kaká",
+          "value": 0
+        },
+        {
+          "text": "Rivaldo",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
     }
   ],
   "BARÇA IQ TEST": [
@@ -2653,6 +2719,1088 @@
         },
         {
           "text": "Ronaldinho",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který hráč Barcelony nosil přezdívku Tarzan?",
+      "answers": [
+        {
+          "text": "Carles Puyol",
+          "value": 1
+        },
+        {
+          "text": "Gerard Piqué",
+          "value": 0
+        },
+        {
+          "text": "Javier Mascherano",
+          "value": 0
+        },
+        {
+          "text": "Rafael Márquez",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který hráč Barcelony získal Zlatý míč v roce 2005?",
+      "answers": [
+        {
+          "text": "Ronaldinho",
+          "value": 1
+        },
+        {
+          "text": "Lionel Messi",
+          "value": 0
+        },
+        {
+          "text": "Samuel Eto'o",
+          "value": 0
+        },
+        {
+          "text": "Deco",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který stadion byl domácím hřištěm Barcelony před Camp Nou?",
+      "answers": [
+        {
+          "text": "Les Corts",
+          "value": 1
+        },
+        {
+          "text": "Montjuïc",
+          "value": 0
+        },
+        {
+          "text": "Mestalla",
+          "value": 0
+        },
+        {
+          "text": "La Romareda",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    }
+  ],
+  "REAL MADRID IQ TEST": [
+    {
+      "title": "Který rok je považován za rok založení Realu Madrid?",
+      "answers": [
+        {
+          "text": "1902",
+          "value": 1
+        },
+        {
+          "text": "1899",
+          "value": 0
+        },
+        {
+          "text": "1910",
+          "value": 0
+        },
+        {
+          "text": "1920",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak se jmenuje domácí stadion Realu Madrid?",
+      "answers": [
+        {
+          "text": "Santiago Bernabéu",
+          "value": 1
+        },
+        {
+          "text": "Metropolitano",
+          "value": 0
+        },
+        {
+          "text": "Camp Nou",
+          "value": 0
+        },
+        {
+          "text": "Mestalla",
+          "value": 0
+        }
+      ],
+      "imageAsset": "madrid_bernabeu_photo"
+    },
+    {
+      "title": "Který hráč je známý přezdívkou CR7?",
+      "answers": [
+        {
+          "text": "Cristiano Ronaldo",
+          "value": 1
+        },
+        {
+          "text": "Karim Benzema",
+          "value": 0
+        },
+        {
+          "text": "Raúl",
+          "value": 0
+        },
+        {
+          "text": "Kaká",
+          "value": 0
+        }
+      ],
+      "imageAsset": "madrid_ronaldo_photo"
+    },
+    {
+      "title": "Který trenér vedl Real Madrid při třech po sobě jdoucích triumfech v Lize mistrů v letech 2016–2018?",
+      "answers": [
+        {
+          "text": "Zinédine Zidane",
+          "value": 1
+        },
+        {
+          "text": "Carlo Ancelotti",
+          "value": 0
+        },
+        {
+          "text": "José Mourinho",
+          "value": 0
+        },
+        {
+          "text": "Vicente del Bosque",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jakou barvu má tradiční domácí dres Realu Madrid?",
+      "answers": [
+        {
+          "text": "Bílou",
+          "value": 1
+        },
+        {
+          "text": "Červenou",
+          "value": 0
+        },
+        {
+          "text": "Modrou",
+          "value": 0
+        },
+        {
+          "text": "Černou",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Proti kterému týmu vyhrál Real Madrid finále Ligy mistrů 2022?",
+      "answers": [
+        {
+          "text": "Liverpool",
+          "value": 1
+        },
+        {
+          "text": "Manchester City",
+          "value": 0
+        },
+        {
+          "text": "Chelsea",
+          "value": 0
+        },
+        {
+          "text": "Bayern Mnichov",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který brankář chytal za Real Madrid ve finále Ligy mistrů 2022?",
+      "answers": [
+        {
+          "text": "Thibaut Courtois",
+          "value": 1
+        },
+        {
+          "text": "Iker Casillas",
+          "value": 0
+        },
+        {
+          "text": "Keylor Navas",
+          "value": 0
+        },
+        {
+          "text": "David de Gea",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který z těchto hráčů je odchovancem Realu Madrid známým jako Raúl?",
+      "answers": [
+        {
+          "text": "Raúl González",
+          "value": 1
+        },
+        {
+          "text": "Raúl Albiol",
+          "value": 0
+        },
+        {
+          "text": "Raúl García",
+          "value": 0
+        },
+        {
+          "text": "Raúl Jiménez",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Z jaké země pochází Luka Modrić?",
+      "answers": [
+        {
+          "text": "Chorvatsko",
+          "value": 1
+        },
+        {
+          "text": "Srbsko",
+          "value": 0
+        },
+        {
+          "text": "Slovinsko",
+          "value": 0
+        },
+        {
+          "text": "Bosna a Hercegovina",
+          "value": 0
+        }
+      ],
+      "imageAsset": "madrid_modric_photo"
+    },
+    {
+      "title": "Který brazilský útočník hrál za Real Madrid a měl přezdívku O Fenômeno?",
+      "answers": [
+        {
+          "text": "Ronaldo Nazário",
+          "value": 1
+        },
+        {
+          "text": "Ronaldinho",
+          "value": 0
+        },
+        {
+          "text": "Romário",
+          "value": 0
+        },
+        {
+          "text": "Rivaldo",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak se jmenuje městský rival Realu Madrid?",
+      "answers": [
+        {
+          "text": "Atlético Madrid",
+          "value": 1
+        },
+        {
+          "text": "Sevilla FC",
+          "value": 0
+        },
+        {
+          "text": "Valencia CF",
+          "value": 0
+        },
+        {
+          "text": "Getafe CF",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který hráč nosil v Realu Madrid slavné číslo 7 před Cristianem Ronaldem?",
+      "answers": [
+        {
+          "text": "Raúl",
+          "value": 1
+        },
+        {
+          "text": "Sergio Ramos",
+          "value": 0
+        },
+        {
+          "text": "Toni Kroos",
+          "value": 0
+        },
+        {
+          "text": "Marcelo",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo vstřelil vítězný gól Realu Madrid ve finále Ligy mistrů 2014?",
+      "answers": [
+        {
+          "text": "Gareth Bale",
+          "value": 1
+        },
+        {
+          "text": "Karim Benzema",
+          "value": 0
+        },
+        {
+          "text": "Cristiano Ronaldo",
+          "value": 0
+        },
+        {
+          "text": "Ángel Di María",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který francouzský záložník vyhrál s Realem Madrid Ligu mistrů jako hráč i trenér?",
+      "answers": [
+        {
+          "text": "Zinédine Zidane",
+          "value": 1
+        },
+        {
+          "text": "Claude Makélélé",
+          "value": 0
+        },
+        {
+          "text": "Patrick Vieira",
+          "value": 0
+        },
+        {
+          "text": "Franck Ribéry",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak se jmenuje klubové tréninkové centrum Realu Madrid?",
+      "answers": [
+        {
+          "text": "Ciudad Real Madrid",
+          "value": 1
+        },
+        {
+          "text": "La Masia",
+          "value": 0
+        },
+        {
+          "text": "Cobham",
+          "value": 0
+        },
+        {
+          "text": "Carrington",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který hráč vstřelil vítězný gól ve finále Ligy mistrů 2002?",
+      "answers": [
+        {
+          "text": "Zinédine Zidane",
+          "value": 1
+        },
+        {
+          "text": "Raúl",
+          "value": 0
+        },
+        {
+          "text": "Ronaldo Nazário",
+          "value": 0
+        },
+        {
+          "text": "Steve McManaman",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který brankář je klubovou legendou Realu Madrid a nosil přezdívku San Iker?",
+      "answers": [
+        {
+          "text": "Iker Casillas",
+          "value": 1
+        },
+        {
+          "text": "Thibaut Courtois",
+          "value": 0
+        },
+        {
+          "text": "Keylor Navas",
+          "value": 0
+        },
+        {
+          "text": "Bodo Illgner",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který hráč přestoupil do Realu Madrid z Tottenhamu v roce 2013?",
+      "answers": [
+        {
+          "text": "Gareth Bale",
+          "value": 1
+        },
+        {
+          "text": "Luka Modrić",
+          "value": 0
+        },
+        {
+          "text": "Mesut Özil",
+          "value": 0
+        },
+        {
+          "text": "Ángel Di María",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak se jmenuje slavná mládežnická akademie Realu Madrid?",
+      "answers": [
+        {
+          "text": "La Fábrica",
+          "value": 1
+        },
+        {
+          "text": "La Masia",
+          "value": 0
+        },
+        {
+          "text": "Clairefontaine",
+          "value": 0
+        },
+        {
+          "text": "De Toekomst",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který hráč nosil číslo 4 a působil dlouhá léta jako kapitán Realu Madrid?",
+      "answers": [
+        {
+          "text": "Sergio Ramos",
+          "value": 1
+        },
+        {
+          "text": "Marcelo",
+          "value": 0
+        },
+        {
+          "text": "Toni Kroos",
+          "value": 0
+        },
+        {
+          "text": "Casemiro",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který klub porazil Real Madrid ve finále Ligy mistrů 2000?",
+      "answers": [
+        {
+          "text": "Valencia",
+          "value": 1
+        },
+        {
+          "text": "Bayer Leverkusen",
+          "value": 0
+        },
+        {
+          "text": "Juventus",
+          "value": 0
+        },
+        {
+          "text": "Bayern Mnichov",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který italský trenér dovedl Real Madrid k triumfům v Lize mistrů v letech 2014, 2022 a 2024?",
+      "answers": [
+        {
+          "text": "Carlo Ancelotti",
+          "value": 1
+        },
+        {
+          "text": "Fabio Capello",
+          "value": 0
+        },
+        {
+          "text": "Arrigo Sacchi",
+          "value": 0
+        },
+        {
+          "text": "Massimiliano Allegri",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který hráč Realu Madrid vstřelil hattrick ve finále Ligy mistrů 2018?",
+      "answers": [
+        {
+          "text": "Žádný hráč Realu Madrid",
+          "value": 1
+        },
+        {
+          "text": "Cristiano Ronaldo",
+          "value": 0
+        },
+        {
+          "text": "Karim Benzema",
+          "value": 0
+        },
+        {
+          "text": "Gareth Bale",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    }
+  ],
+  "CZECH FOOTBALL IQ TEST": [
+    {
+      "title": "V jakém roce získalo Československo titul mistrů Evropy?",
+      "answers": [
+        {
+          "text": "1976",
+          "value": 1
+        },
+        {
+          "text": "1980",
+          "value": 0
+        },
+        {
+          "text": "1996",
+          "value": 0
+        },
+        {
+          "text": "1968",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo proměnil rozhodující penaltu ve finále EURO 1976?",
+      "answers": [
+        {
+          "text": "Antonín Panenka",
+          "value": 1
+        },
+        {
+          "text": "Zdeněk Nehoda",
+          "value": 0
+        },
+        {
+          "text": "Ivo Viktor",
+          "value": 0
+        },
+        {
+          "text": "Marián Masný",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Proti kterému týmu hrálo Česko finále EURO 1996?",
+      "answers": [
+        {
+          "text": "Německo",
+          "value": 1
+        },
+        {
+          "text": "Francie",
+          "value": 0
+        },
+        {
+          "text": "Itálie",
+          "value": 0
+        },
+        {
+          "text": "Anglie",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo vstřelil vítězný gól ve finále EURO 1996?",
+      "answers": [
+        {
+          "text": "Oliver Bierhoff",
+          "value": 1
+        },
+        {
+          "text": "Patrik Berger",
+          "value": 0
+        },
+        {
+          "text": "Karel Poborský",
+          "value": 0
+        },
+        {
+          "text": "Pavel Nedvěd",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Kdo byl kapitánem českého týmu na EURO 1996?",
+      "answers": [
+        {
+          "text": "Miroslav Kadlec",
+          "value": 1
+        },
+        {
+          "text": "Pavel Nedvěd",
+          "value": 0
+        },
+        {
+          "text": "Karel Poborský",
+          "value": 0
+        },
+        {
+          "text": "Patrik Berger",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který český klub hraje domácí zápasy na stadionu Letná?",
+      "answers": [
+        {
+          "text": "Sparta Praha",
+          "value": 1
+        },
+        {
+          "text": "Slavia Praha",
+          "value": 0
+        },
+        {
+          "text": "Baník Ostrava",
+          "value": 0
+        },
+        {
+          "text": "Viktoria Plzeň",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak se jmenuje stadion Slavie Praha v Edenu?",
+      "answers": [
+        {
+          "text": "Fortuna Arena",
+          "value": 1
+        },
+        {
+          "text": "epet ARENA",
+          "value": 0
+        },
+        {
+          "text": "Doosan Arena",
+          "value": 0
+        },
+        {
+          "text": "Andrův stadion",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který klub získal svůj první český ligový titul v sezoně 2010/11?",
+      "answers": [
+        {
+          "text": "Slovan Liberec",
+          "value": 0
+        },
+        {
+          "text": "Viktoria Plzeň",
+          "value": 1
+        },
+        {
+          "text": "Sparta Praha",
+          "value": 0
+        },
+        {
+          "text": "Slavia Praha",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který český fotbalista získal Zlatý míč v roce 2003?",
+      "answers": [
+        {
+          "text": "Pavel Nedvěd",
+          "value": 1
+        },
+        {
+          "text": "Tomáš Rosický",
+          "value": 0
+        },
+        {
+          "text": "Jan Koller",
+          "value": 0
+        },
+        {
+          "text": "Milan Baroš",
+          "value": 0
+        }
+      ],
+      "imageAsset": "czech_nedved_photo"
+    },
+    {
+      "title": "Který český klub hraje domácí zápasy v Doosan Areně?",
+      "answers": [
+        {
+          "text": "Viktoria Plzeň",
+          "value": 1
+        },
+        {
+          "text": "Baník Ostrava",
+          "value": 0
+        },
+        {
+          "text": "Sigma Olomouc",
+          "value": 0
+        },
+        {
+          "text": "FK Teplice",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který český útočník vyhrál Zlatou kopačku na EURO 2004?",
+      "answers": [
+        {
+          "text": "Milan Baroš",
+          "value": 1
+        },
+        {
+          "text": "Jan Koller",
+          "value": 0
+        },
+        {
+          "text": "Vratislav Lokvenc",
+          "value": 0
+        },
+        {
+          "text": "Tomáš Rosický",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který český hráč je známý přezdívkou Grande Paolo?",
+      "answers": [
+        {
+          "text": "Pavel Nedvěd",
+          "value": 1
+        },
+        {
+          "text": "Pavel Kuka",
+          "value": 0
+        },
+        {
+          "text": "Pavel Horváth",
+          "value": 0
+        },
+        {
+          "text": "Pavel Srníček",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který klub pochází z Ostravy?",
+      "answers": [
+        {
+          "text": "Baník Ostrava",
+          "value": 1
+        },
+        {
+          "text": "Sigma Olomouc",
+          "value": 0
+        },
+        {
+          "text": "FK Teplice",
+          "value": 0
+        },
+        {
+          "text": "Dukla Praha",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který český brankář chytal dlouhá léta za Chelsea?",
+      "answers": [
+        {
+          "text": "Petr Čech",
+          "value": 1
+        },
+        {
+          "text": "Tomáš Vaclík",
+          "value": 0
+        },
+        {
+          "text": "Jaroslav Drobný",
+          "value": 0
+        },
+        {
+          "text": "Jiří Pavlenka",
+          "value": 0
+        }
+      ],
+      "imageAsset": "czech_cech_photo"
+    },
+    {
+      "title": "Který český tým došel do semifinále EURO 2004?",
+      "answers": [
+        {
+          "text": "Česká republika",
+          "value": 1
+        },
+        {
+          "text": "Slovensko",
+          "value": 0
+        },
+        {
+          "text": "Polsko",
+          "value": 0
+        },
+        {
+          "text": "Rakousko",
+          "value": 0
+        }
+      ],
+      "imageAsset": "czech_team_2006_photo"
+    },
+    {
+      "title": "Kdo vstřelil vítězný gól Česka proti Nizozemsku na EURO 2004?",
+      "answers": [
+        {
+          "text": "Vladimír Šmicer",
+          "value": 1
+        },
+        {
+          "text": "Milan Baroš",
+          "value": 0
+        },
+        {
+          "text": "Jan Koller",
+          "value": 0
+        },
+        {
+          "text": "Pavel Nedvěd",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který český klub vyhrál Pohár UEFA v roce 1980 jako součást československého fotbalu?",
+      "answers": [
+        {
+          "text": "Žádný český klub",
+          "value": 1
+        },
+        {
+          "text": "Sparta Praha",
+          "value": 0
+        },
+        {
+          "text": "Slavia Praha",
+          "value": 0
+        },
+        {
+          "text": "Baník Ostrava",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který český fotbalista působil v Arsenalu a Borussii Dortmund?",
+      "answers": [
+        {
+          "text": "Tomáš Rosický",
+          "value": 1
+        },
+        {
+          "text": "Pavel Nedvěd",
+          "value": 0
+        },
+        {
+          "text": "Milan Baroš",
+          "value": 0
+        },
+        {
+          "text": "Jan Koller",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Jak se jmenuje nejvyšší česká fotbalová soutěž?",
+      "answers": [
+        {
+          "text": "Chance Liga",
+          "value": 1
+        },
+        {
+          "text": "Národní liga",
+          "value": 0
+        },
+        {
+          "text": "Český pohár",
+          "value": 0
+        },
+        {
+          "text": "Superpohár",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který klub hraje domácí zápasy na stadionu Andrův stadion?",
+      "answers": [
+        {
+          "text": "Sigma Olomouc",
+          "value": 1
+        },
+        {
+          "text": "Baník Ostrava",
+          "value": 0
+        },
+        {
+          "text": "Slovan Liberec",
+          "value": 0
+        },
+        {
+          "text": "FK Teplice",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který český útočník hrál za Borussii Dortmund a měřil téměř dva metry?",
+      "answers": [
+        {
+          "text": "Jan Koller",
+          "value": 1
+        },
+        {
+          "text": "Milan Baroš",
+          "value": 0
+        },
+        {
+          "text": "Vratislav Lokvenc",
+          "value": 0
+        },
+        {
+          "text": "Libor Sionko",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který český hráč vstřelil vítězný gól ve finále EURO 1976?",
+      "answers": [
+        {
+          "text": "Antonín Panenka",
+          "value": 0
+        },
+        {
+          "text": "Zdeněk Nehoda",
+          "value": 0
+        },
+        {
+          "text": "Ve finále rozhodl penaltový rozstřel",
+          "value": 1
+        },
+        {
+          "text": "Ivo Viktor",
+          "value": 0
+        }
+      ],
+      "imageAsset": null
+    },
+    {
+      "title": "Který český klub vyhrál Pohár vítězů pohárů v roce 1969?",
+      "answers": [
+        {
+          "text": "Slovan Bratislava",
+          "value": 1
+        },
+        {
+          "text": "Sparta Praha",
+          "value": 0
+        },
+        {
+          "text": "Dukla Praha",
+          "value": 0
+        },
+        {
+          "text": "Baník Ostrava",
           "value": 0
         }
       ],
