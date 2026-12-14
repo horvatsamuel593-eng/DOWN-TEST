@@ -612,7 +612,14 @@ class MainActivity : AppCompatActivity() {
         Question("Který hráč nosil v Realu Madrid slavné číslo 7 před Cristianem Ronaldem?", listOf("Raúl" to 1, "Sergio Ramos" to 0, "Toni Kroos" to 0, "Marcelo" to 0)),
         Question("Kdo vstřelil vítězný gól Realu Madrid ve finále Ligy mistrů 2014?", listOf("Gareth Bale" to 1, "Karim Benzema" to 0, "Cristiano Ronaldo" to 0, "Ángel Di María" to 0)),
         Question("Který francouzský záložník vyhrál s Realem Madrid Ligu mistrů jako hráč i trenér?", listOf("Zinédine Zidane" to 1, "Claude Makélélé" to 0, "Patrick Vieira" to 0, "Franck Ribéry" to 0)),
-        Question("Jak se jmenuje klubové tréninkové centrum Realu Madrid?", listOf("Ciudad Real Madrid" to 1, "La Masia" to 0, "Cobham" to 0, "Carrington" to 0))
+        Question("Jak se jmenuje klubové tréninkové centrum Realu Madrid?", listOf("Ciudad Real Madrid" to 1, "La Masia" to 0, "Cobham" to 0, "Carrington" to 0)),
+        Question("Který hráč vstřelil vítězný gól ve finále Ligy mistrů 2002?", listOf("Zinédine Zidane" to 1, "Raúl" to 0, "Ronaldo Nazário" to 0, "Steve McManaman" to 0)),
+        Question("Který brankář je klubovou legendou Realu Madrid a nosil přezdívku San Iker?", listOf("Iker Casillas" to 1, "Thibaut Courtois" to 0, "Keylor Navas" to 0, "Bodo Illgner" to 0)),
+        Question("Který hráč přestoupil do Realu Madrid z Tottenhamu v roce 2013?", listOf("Gareth Bale" to 1, "Luka Modrić" to 0, "Mesut Özil" to 0, "Ángel Di María" to 0)),
+        Question("Jak se jmenuje slavná mládežnická akademie Realu Madrid?", listOf("La Fábrica" to 1, "La Masia" to 0, "Clairefontaine" to 0, "De Toekomst" to 0)),
+        Question("Který hráč nosil číslo 4 a působil dlouhá léta jako kapitán Realu Madrid?", listOf("Sergio Ramos" to 1, "Marcelo" to 0, "Toni Kroos" to 0, "Casemiro" to 0)),
+        Question("Který klub porazil Real Madrid ve finále Ligy mistrů 2000?", listOf("Valencia" to 1, "Bayer Leverkusen" to 0, "Juventus" to 0, "Bayern Mnichov" to 0)),
+        Question("Který italský trenér dovedl Real Madrid k triumfům v Lize mistrů v letech 2014, 2022 a 2024?", listOf("Carlo Ancelotti" to 1, "Fabio Capello" to 0, "Arrigo Sacchi" to 0, "Massimiliano Allegri" to 0))
     )
 
     private fun czechFootballIqQuestions(): List<Question> = listOf(
@@ -630,7 +637,14 @@ class MainActivity : AppCompatActivity() {
         Question("Který český hráč je známý přezdívkou 'Grande Paolo'?", listOf("Pavel Nedvěd" to 1, "Pavel Kuka" to 0, "Pavel Horváth" to 0, "Pavel Srníček" to 0)),
         Question("Který klub pochází z Ostravy?", listOf("Baník Ostrava" to 1, "Sigma Olomouc" to 0, "FK Teplice" to 0, "Dukla Praha" to 0)),
         Question("Který český brankář chytal dlouhá léta za Chelsea?", listOf("Petr Čech" to 1, "Tomáš Vaclík" to 0, "Jaroslav Drobný" to 0, "Jiří Pavlenka" to 0)),
-        Question("Který český tým došel do semifinále EURO 2004?", listOf("Česká republika" to 1, "Slovensko" to 0, "Polsko" to 0, "Rakousko" to 0))
+        Question("Který český tým došel do semifinále EURO 2004?", listOf("Česká republika" to 1, "Slovensko" to 0, "Polsko" to 0, "Rakousko" to 0)),
+        Question("Kdo vstřelil vítězný gól Česka proti Nizozemsku na EURO 2004?", listOf("Vladimír Šmicer" to 1, "Milan Baroš" to 0, "Jan Koller" to 0, "Pavel Nedvěd" to 0)),
+        Question("Který český klub vyhrál Pohár UEFA v roce 1980 jako součást československého fotbalu?", listOf("Žádný český klub" to 1, "Sparta Praha" to 0, "Slavia Praha" to 0, "Baník Ostrava" to 0)),
+        Question("Který český fotbalista působil v Arsenalu a Borussii Dortmund?", listOf("Tomáš Rosický" to 1, "Pavel Nedvěd" to 0, "Milan Baroš" to 0, "Jan Koller" to 0)),
+        Question("Jak se jmenuje nejvyšší česká fotbalová soutěž?", listOf("Chance Liga" to 1, "Národní liga" to 0, "Český pohár" to 0, "Superpohár" to 0)),
+        Question("Který klub hraje domácí zápasy na stadionu Andrův stadion?", listOf("Sigma Olomouc" to 1, "Baník Ostrava" to 0, "Slovan Liberec" to 0, "FK Teplice" to 0)),
+        Question("Který český útočník hrál za Borussii Dortmund a měřil téměř dva metry?", listOf("Jan Koller" to 1, "Milan Baroš" to 0, "Vratislav Lokvenc" to 0, "Libor Sionko" to 0)),
+        Question("Který český hráč vstřelil vítězný gól ve finále EURO 1976?", listOf("Antonín Panenka" to 0, "Zdeněk Nehoda" to 0, "Ve finále rozhodl penaltový rozstřel" to 1, "Ivo Viktor" to 0))
     )
 
     private fun footballIqQuestions(): List<Question> = listOf(
@@ -716,7 +730,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showQuestion() {
         val question = randomizedQuestions[questionIndex]
-        val isFootball = questionType == "FOOTBALL IQ TEST" || questionType == "BARÇA IQ TEST"
+        val isFootball = questionType in setOf("FOOTBALL IQ TEST", "BARÇA IQ TEST", "REAL MADRID IQ TEST", "CZECH FOOTBALL IQ TEST")
         val page = root()
 
         if (isFootball) {
@@ -889,7 +903,7 @@ class MainActivity : AppCompatActivity() {
             "AURA TEST" -> showAuraResult(score)
             "GOONER TEST" -> showGoonerResult(score)
             "TROLL TEST", "GIGACHAD TEST", "BRAINROT TEST", "NPC TEST", "SIGMA TEST" -> showPremiumModeResult(score)
-            "FOOTBALL IQ TEST", "BARÇA IQ TEST" -> showFootballIqResult(score)
+            "FOOTBALL IQ TEST", "BARÇA IQ TEST", "REAL MADRID IQ TEST", "CZECH FOOTBALL IQ TEST" -> showFootballIqResult(score)
             else -> showDownResult(score)
         }
     }
@@ -953,7 +967,7 @@ class MainActivity : AppCompatActivity() {
         val totalQuestions = randomizedQuestions.size
         val percentage = (score * 100 / totalQuestions.coerceAtLeast(1)).coerceIn(0, 100)
         history.add("$questionType: $score / $totalQuestions")
-        page.addView(label(if (questionType == "BARÇA IQ TEST") "❤️💙 BARÇA IQ TEST" else "⚽ FOOTBALL IQ TEST", 28f, gold, true), params())
+        page.addView(label(when (questionType) { "BARÇA IQ TEST" -> "❤️💙 BARÇA IQ TEST"; "REAL MADRID IQ TEST" -> "🤍 REAL MADRID IQ TEST"; "CZECH FOOTBALL IQ TEST" -> "🇨🇿 CZECH FOOTBALL IQ TEST"; else -> "⚽ FOOTBALL IQ TEST" }, 28f, gold, true), params())
         page.addView(label("$score / $totalQuestions správně", 25f, white, true), params())
         page.addView(label("$percentage %", 42f, gold, true), params())
         val rank = when {
@@ -964,7 +978,7 @@ class MainActivity : AppCompatActivity() {
             else -> "JEŠTĚ JE CO STUDOVAT"
         }
         page.addView(label(rank, 20f, white, true), params())
-        page.addView(label(if (questionType == "BARÇA IQ TEST") "BARÇA FAN TEST" else "Nákup passu zatím není aktivní.", 14f, white), params())
+        page.addView(label(when (questionType) { "BARÇA IQ TEST" -> "BARÇA FAN TEST"; "REAL MADRID IQ TEST" -> "REAL MADRID FAN TEST"; "CZECH FOOTBALL IQ TEST" -> "CZECH FOOTBALL FAN TEST"; else -> "Nákup passu zatím není aktivní." }, 14f, white), params())
         val againButton = makeButton("🔄 ZKUSIT ZNOVU")
         val passButton = makeButton("⬅ ZPĚT NA FOOTBALL PASS")
         page.addView(againButton, params())
