@@ -152,8 +152,10 @@ class MainActivity : AppCompatActivity() {
                     override fun onStart(utteranceId: String?) {}
                     override fun onError(utteranceId: String?) {}
                     override fun onDone(utteranceId: String?) {
-                        if (utteranceId == "football_game_over") {
-                            runOnUiThread { startQuestions(pendingQuizRestart, playIntro = false) }
+                        if (utteranceId == "football_game_over" && pendingQuizRestart.isNotBlank() && questionType == pendingQuizRestart) {
+                            val quizToRestart = pendingQuizRestart
+                            pendingQuizRestart = ""
+                            runOnUiThread { startQuestions(quizToRestart, playIntro = false) }
                         }
                     }
                 })
@@ -571,6 +573,15 @@ class MainActivity : AppCompatActivity() {
     )
 
 
+    private fun returnToFootballPass() {
+        pendingQuizRestart = ""
+        questionType = "FOOTBALL PASS"
+        tts?.stop()
+        audioPlayer?.release()
+        audioPlayer = null
+        showFootballPassScreen()
+    }
+
     private fun showFootballPassScreen() {
         val page = root()
         page.addView(label("⚽ FOOTBALL PASS", 30f, gold, true), params())
@@ -599,14 +610,14 @@ class MainActivity : AppCompatActivity() {
 
     private fun realMadridIqQuestions(): List<Question> = listOf(
         Question("Který rok je považován za rok založení Realu Madrid?", listOf("1902" to 1, "1899" to 0, "1910" to 0, "1920" to 0)),
-        Question("Jak se jmenuje domácí stadion Realu Madrid?", listOf("Santiago Bernabéu" to 1, "Metropolitano" to 0, "Camp Nou" to 0, "Mestalla" to 0)),
-        Question("Který hráč je známý přezdívkou CR7?", listOf("Cristiano Ronaldo" to 1, "Karim Benzema" to 0, "Raúl" to 0, "Kaká" to 0)),
+        Question("Jak se jmenuje domácí stadion Realu Madrid?", listOf("Santiago Bernabéu" to 1, "Metropolitano" to 0, "Camp Nou" to 0, "Mestalla" to 0), imageAsset = "madrid_bernabeu_photo"),
+        Question("Který hráč je známý přezdívkou CR7?", listOf("Cristiano Ronaldo" to 1, "Karim Benzema" to 0, "Raúl" to 0, "Kaká" to 0), imageAsset = "madrid_ronaldo_photo"),
         Question("Který trenér vedl Real Madrid při třech po sobě jdoucích triumfech v Lize mistrů v letech 2016–2018?", listOf("Zinédine Zidane" to 1, "Carlo Ancelotti" to 0, "José Mourinho" to 0, "Vicente del Bosque" to 0)),
         Question("Jakou barvu má tradiční domácí dres Realu Madrid?", listOf("Bílou" to 1, "Červenou" to 0, "Modrou" to 0, "Černou" to 0)),
         Question("Proti kterému týmu vyhrál Real Madrid finále Ligy mistrů 2022?", listOf("Liverpool" to 1, "Manchester City" to 0, "Chelsea" to 0, "Bayern Mnichov" to 0)),
         Question("Který brankář chytal za Real Madrid ve finále Ligy mistrů 2022?", listOf("Thibaut Courtois" to 1, "Iker Casillas" to 0, "Keylor Navas" to 0, "David de Gea" to 0)),
         Question("Který z těchto hráčů je odchovancem Realu Madrid známým jako Raúl?", listOf("Raúl González" to 1, "Raúl Albiol" to 0, "Raúl García" to 0, "Raúl Jiménez" to 0)),
-        Question("Z jaké země pochází Luka Modrić?", listOf("Chorvatsko" to 1, "Srbsko" to 0, "Slovinsko" to 0, "Bosna a Hercegovina" to 0)),
+        Question("Z jaké země pochází Luka Modrić?", listOf("Chorvatsko" to 1, "Srbsko" to 0, "Slovinsko" to 0, "Bosna a Hercegovina" to 0), imageAsset = "madrid_modric_photo"),
         Question("Který brazilský útočník hrál za Real Madrid a měl přezdívku O Fenômeno?", listOf("Ronaldo Nazário" to 1, "Ronaldinho" to 0, "Romário" to 0, "Rivaldo" to 0)),
         Question("Jak se jmenuje městský rival Realu Madrid?", listOf("Atlético Madrid" to 1, "Sevilla FC" to 0, "Valencia CF" to 0, "Getafe CF" to 0)),
         Question("Který hráč nosil v Realu Madrid slavné číslo 7 před Cristianem Ronaldem?", listOf("Raúl" to 1, "Sergio Ramos" to 0, "Toni Kroos" to 0, "Marcelo" to 0)),
@@ -632,20 +643,20 @@ class MainActivity : AppCompatActivity() {
         Question("Který český klub hraje domácí zápasy na stadionu Letná?", listOf("Sparta Praha" to 1, "Slavia Praha" to 0, "Baník Ostrava" to 0, "Viktoria Plzeň" to 0)),
         Question("Jak se jmenuje stadion Slavie Praha v Edenu?", listOf("Fortuna Arena" to 1, "epet ARENA" to 0, "Doosan Arena" to 0, "Andrův stadion" to 0)),
         Question("Který klub získal svůj první český ligový titul v sezoně 2010/11?", listOf("Slovan Liberec" to 0, "Viktoria Plzeň" to 1, "Sparta Praha" to 0, "Slavia Praha" to 0)),
-        Question("Který český fotbalista získal Zlatý míč v roce 2003?", listOf("Pavel Nedvěd" to 1, "Tomáš Rosický" to 0, "Jan Koller" to 0, "Milan Baroš" to 0)),
+        Question("Který český fotbalista získal Zlatý míč v roce 2003?", listOf("Pavel Nedvěd" to 1, "Tomáš Rosický" to 0, "Jan Koller" to 0, "Milan Baroš" to 0), imageAsset = "czech_nedved_photo"),
         Question("Který český klub hraje domácí zápasy v Doosan Areně?", listOf("Viktoria Plzeň" to 1, "Baník Ostrava" to 0, "Sigma Olomouc" to 0, "FK Teplice" to 0)),
         Question("Který český útočník vyhrál Zlatou kopačku na EURO 2004?", listOf("Milan Baroš" to 1, "Jan Koller" to 0, "Vratislav Lokvenc" to 0, "Tomáš Rosický" to 0)),
         Question("Který český hráč je známý přezdívkou 'Grande Paolo'?", listOf("Pavel Nedvěd" to 1, "Pavel Kuka" to 0, "Pavel Horváth" to 0, "Pavel Srníček" to 0)),
         Question("Který klub pochází z Ostravy?", listOf("Baník Ostrava" to 1, "Sigma Olomouc" to 0, "FK Teplice" to 0, "Dukla Praha" to 0)),
-        Question("Který český brankář chytal dlouhá léta za Chelsea?", listOf("Petr Čech" to 1, "Tomáš Vaclík" to 0, "Jaroslav Drobný" to 0, "Jiří Pavlenka" to 0)),
-        Question("Který český tým došel do semifinále EURO 2004?", listOf("Česká republika" to 1, "Slovensko" to 0, "Polsko" to 0, "Rakousko" to 0)),
+        Question("Který český brankář chytal dlouhá léta za Chelsea?", listOf("Petr Čech" to 1, "Tomáš Vaclík" to 0, "Jaroslav Drobný" to 0, "Jiří Pavlenka" to 0), imageAsset = "czech_cech_photo"),
+        Question("Který český tým došel do semifinále EURO 2004?", listOf("Česká republika" to 1, "Slovensko" to 0, "Polsko" to 0, "Rakousko" to 0), imageAsset = "czech_team_2006_photo"),
         Question("Kdo vstřelil vítězný gól Česka proti Nizozemsku na EURO 2004?", listOf("Vladimír Šmicer" to 1, "Milan Baroš" to 0, "Jan Koller" to 0, "Pavel Nedvěd" to 0)),
         Question("Který český klub vyhrál Pohár UEFA v roce 1980 jako součást československého fotbalu?", listOf("Žádný český klub" to 1, "Sparta Praha" to 0, "Slavia Praha" to 0, "Baník Ostrava" to 0)),
         Question("Který český fotbalista působil v Arsenalu a Borussii Dortmund?", listOf("Tomáš Rosický" to 1, "Pavel Nedvěd" to 0, "Milan Baroš" to 0, "Jan Koller" to 0)),
         Question("Jak se jmenuje nejvyšší česká fotbalová soutěž?", listOf("Chance Liga" to 1, "Národní liga" to 0, "Český pohár" to 0, "Superpohár" to 0)),
         Question("Který klub hraje domácí zápasy na stadionu Andrův stadion?", listOf("Sigma Olomouc" to 1, "Baník Ostrava" to 0, "Slovan Liberec" to 0, "FK Teplice" to 0)),
         Question("Který český útočník hrál za Borussii Dortmund a měřil téměř dva metry?", listOf("Jan Koller" to 1, "Milan Baroš" to 0, "Vratislav Lokvenc" to 0, "Libor Sionko" to 0)),
-        Question("Který český hráč vstřelil vítězný gól ve finále EURO 1976?", listOf("Antonín Panenka" to 0, "Zdeněk Nehoda" to 0, "Ve finále rozhodl penaltový rozstřel" to 1, "Ivo Viktor" to 0)),
+        Question("Který český hráč vstřelil vítězný gól ve finále EURO 1976?", listOf("Antonín Panenka" to 0, "Zdeněk Nehoda" to 0, "Ve finále rozhodl penaltový rozstřel" to 1, "Ivo Viktor" to 0), imageAsset = "czech_team_2006_photo"),
         Question("Který český klub vyhrál Pohár vítězů pohárů v roce 1969?", listOf("Slovan Bratislava" to 1, "Sparta Praha" to 0, "Dukla Praha" to 0, "Baník Ostrava" to 0))
     )
 
@@ -755,7 +766,7 @@ class MainActivity : AppCompatActivity() {
                 minWidth = 0
                 minimumWidth = 0
                 setPadding(dp(8), 0, dp(8), 0)
-                setOnClickListener { showFootballPassScreen() }
+                setOnClickListener { returnToFootballPass() }
             }
             header.addView(title, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             header.addView(menuButton, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44)))
