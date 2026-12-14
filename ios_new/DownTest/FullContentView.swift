@@ -29,6 +29,10 @@ struct FullContentView: View {
     @State private var scanScore = 0
     @State private var scanning = false
     @State private var lives = 3
+    @State private var wrongQuestions: Set<Int> = []
+    @State private var selectedAnswer: String? = nil
+    @State private var feedback = ""
+    @State private var speech = AVSpeechSynthesizer()
     @State private var showCamera = false
     @State private var noticeMessage: String?
 
@@ -91,37 +95,67 @@ struct FullContentView: View {
     }
 
     private var pass: some View {
-        VStack(spacing: 12) {
-            title("⚽ FOOTBALL PASS", size: 29).foregroundStyle(gold)
-            Text("4 fotbalové testy • plánovaná cena 30 Kč")
-            Text("Nákup zatím není aktivní. Vyzkoušej náhled fotbalových testů.")
-                .multilineTextAlignment(.center)
-            Button("⚽ FOOTBALL IQ TEST – NÁHLED") { startQuiz("FOOTBALL IQ TEST") }.buttonStyle(DownButtonStyle(color: purple))
-            Button("❤️💙 BARÇA IQ TEST") { startQuiz("BARÇA IQ TEST") }.buttonStyle(DownButtonStyle(color: purple))
-            Button("🤍 MADRID TEST 🔒") { notice("Tento test bude doplněn později.") }.buttonStyle(DownButtonStyle(color: purple))
-            Button("🇨🇿 CZECH FOOTBALL IQ 🔒") { notice("Tento test bude doplněn později.") }.buttonStyle(DownButtonStyle(color: purple))
-            Button("⬅ ZPĚT") { screen = "menu" }.buttonStyle(DownButtonStyle(color: .gray))
-            Spacer()
-        }.padding()
+        ScrollView {
+            VStack(spacing: 14) {
+                title("⚽ FOOTBALL PASS", size: 29).foregroundStyle(gold)
+                Text("4 FOTBALOVÉ TESTY").font(.headline).foregroundStyle(gold)
+                Text("Vyber si fotbalový test. Každý má vlastní otázky, 3 životy a automatický postup.")
+                    .multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.8))
+                Button("⚽ FOOTBALL IQ TEST") { startQuiz("FOOTBALL IQ TEST") }.buttonStyle(DownButtonStyle(color: purple))
+                Button("❤️💙 BARÇA IQ TEST") { startQuiz("BARÇA IQ TEST") }.buttonStyle(DownButtonStyle(color: purple))
+                Button("🤍 REAL MADRID IQ TEST") { startQuiz("REAL MADRID IQ TEST") }.buttonStyle(DownButtonStyle(color: purple))
+                Button("🇨🇿 CZECH FOOTBALL IQ TEST") { startQuiz("CZECH FOOTBALL IQ TEST") }.buttonStyle(DownButtonStyle(color: purple))
+                Text("Nákup Football Passu zatím není aktivní.").font(.footnote).foregroundStyle(.secondary)
+                Button("⬅ ZPĚT DO MENU") { screen = "menu" }.buttonStyle(DownButtonStyle(color: .gray))
+            }.padding()
+        }
     }
 
     private var quiz: some View {
-        VStack(spacing: 15) {
-            title(mode, size: 27)
-            Text("OTÁZKA \(index + 1) / \(questions.count)").foregroundStyle(gold).font(.headline)
+        let isFootball = isFootballMode
+        return VStack(spacing: 12) {
+            HStack {
+                title(mode, size: 23)
+                Spacer(minLength: 8)
+                Button("⬅ MENU") { screen = isFootball ? "pass" : "menu" }
+                    .font(.caption.bold()).foregroundStyle(.white)
+                    .padding(9).background(Color.gray.opacity(0.45)).clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+            Text("OTÁZKA \\(index + 1) / \\(questions.count)").foregroundStyle(gold).font(.headline)
             ProgressView(value: Double(index + 1), total: Double(max(questions.count,1))).tint(purple)
+            if isFootball {
+                Text("❤️ ŽIVOTY: \\(lives) / 3").font(.headline).foregroundStyle(lives == 1 ? .red : gold)
+            }
             ScrollView {
                 Text(questions[index].title).font(.title2.bold()).multilineTextAlignment(.center).padding(.vertical, 16)
                 if let asset = questions[index].imageAsset, UIImage(named: asset) != nil {
-                    Image(asset).resizable().scaledToFit().frame(maxHeight: 180)
+                    Image(asset).resizable().scaledToFit().frame(maxHeight: 190)
                 }
                 VStack(spacing: 10) {
                     ForEach(questions[index].answers) { answer in
-                        Button(answer.text) { choose(answer) }.buttonStyle(DownButtonStyle(color: purple))
+                        Button {
+                            choose(answer)
+                        } label: {
+                            HStack {
+                                Text(answer.text)
+                                Spacer()
+                                if selectedAnswer == answer.id { Image(systemName: answer.value == 1 ? "checkmark.circle.fill" : "xmark.circle.fill") }
+                            }
+                        }
+                        .buttonStyle(DownButtonStyle(color: selectedAnswer == answer.id ? (answer.value == 1 ? .green : .red) : purple))
+                        .disabled(selectedAnswer != nil)
                     }
                 }
+                if !feedback.isEmpty {
+                    Text(feedback).font(.headline).foregroundStyle(gold).padding(.top, 8)
+                }
             }
-            Button("⬅ MENU") { screen = "menu" }.buttonStyle(DownButtonStyle(color: .gray))
+            if !isFootball {
+                Button(index == questions.count - 1 ? "VYHODNOTIT" : "DALŠÍ") {
+                    if index < questions.count - 1 { index += 1; selectedAnswer = nil }
+                    else { finishQuiz() }
+                }.buttonStyle(DownButtonStyle(color: .white))
+            }
         }.padding()
     }
 
@@ -131,7 +165,7 @@ struct FullContentView: View {
             Text(resultValue).font(.system(size: 44, weight: .heavy)).foregroundStyle(gold)
             Text(resultDescription).font(.title3.bold()).multilineTextAlignment(.center)
             Button("🔄 ZKUSIT ZNOVU") { startQuiz(mode) }.buttonStyle(DownButtonStyle(color: purple))
-            Button("🏠 HLAVNÍ MENU") { screen = "menu" }.buttonStyle(DownButtonStyle(color: purple))
+            Button(isFootballMode ? "⬅ ZPĚT NA FOOTBALL PASS" : "🏠 HLAVNÍ MENU") { screen = isFootballMode ? "pass" : "menu" }.buttonStyle(DownButtonStyle(color: purple))
         }.padding()
     }
 
@@ -173,8 +207,11 @@ struct FullContentView: View {
         }.padding()
     }
 
+    private var isFootballMode: Bool {
+        ["FOOTBALL IQ TEST", "BARÇA IQ TEST", "REAL MADRID IQ TEST", "CZECH FOOTBALL IQ TEST"].contains(mode)
+    }
     private var resultValue: String {
-        if mode == "BARÇA IQ TEST" || mode == "FOOTBALL IQ TEST" {
+        if isFootballMode {
             return "\(score) / \(questions.count)  •  \(normalizedPercent) %"
         }
         if mode == "AURA TEST" { return "\(score) aura" }
@@ -184,14 +221,13 @@ struct FullContentView: View {
         switch mode {
         case "DOWN TEST": return normalizedPercent >= 75 ? "Tohle je pořádný DOWN! 💀" : normalizedPercent >= 50 ? "Docela slušný DOWN!" : normalizedPercent >= 25 ? "Trochu DOWN." : "Nízký DOWN level."
         case "AURA TEST": return score >= 700 ? "Obrovská aura! 🔥" : score >= 300 ? "Dobrá aura! 😎" : score >= 0 ? "Neutrální aura." : "Aura dneska pokulhává. 😅"
-        case "BARÇA IQ TEST", "FOOTBALL IQ TEST": return normalizedPercent >= 75 ? "Fotbalový expert! ⚽" : "Zkus to znovu a zlepši skóre!"
+        case "BARÇA IQ TEST", "FOOTBALL IQ TEST", "REAL MADRID IQ TEST", "CZECH FOOTBALL IQ TEST": return normalizedPercent >= 75 ? "Fotbalový expert! ⚽" : "Zkus to znovu a zlepši skóre!"
         default: return "Test \(mode) dokončen!"
         }
     }
     private var normalizedPercent: Int {
         guard !questions.isEmpty else { return 0 }
-        let isFootballQuiz = mode == "FOOTBALL IQ TEST" || mode == "BARÇA IQ TEST"
-        let maximumScore = isFootballQuiz ? questions.count : questions.count * 20
+        let maximumScore = isFootballMode ? questions.count : questions.count * 20
         return min(100, max(0, Int((Double(score) / Double(maximumScore) * 100).rounded())))
     }
     private var scanDescription: String {
@@ -211,24 +247,73 @@ struct FullContentView: View {
     }
     private func startQuiz(_ name: String) {
         mode = name
-        questions = (bank[name] ?? []).shuffled()
+        questions = (bank[name] ?? []).map { question in
+            var shuffled = question
+            shuffled.answers.shuffle()
+            return shuffled
+        }.shuffled()
         index = 0; score = 0; lives = 3
+        wrongQuestions = []
+        selectedAnswer = nil
+        feedback = ""
         guard !questions.isEmpty else { notice("Otázky se nepodařilo načíst."); return }
         screen = "quiz"
     }
     private func choose(_ answer: QuizAnswer) {
-        if mode == "FOOTBALL IQ TEST" || mode == "BARÇA IQ TEST" {
-            if answer.value == 1 { score += 1 }
-            else if mode == "FOOTBALL IQ TEST" {
-                lives -= 1
-                if lives <= 0 { finishQuiz(); return }
+        guard selectedAnswer == nil else { return }
+        if isFootballMode {
+            selectedAnswer = answer.id
+            if answer.value == 1 {
+                score += 1
+                feedback = "SPRÁVNĚ! ⚽"
+                speak("Správně!")
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.65) { advanceFootballQuestion() }
+            } else {
+                if !wrongQuestions.contains(index) {
+                    wrongQuestions.insert(index)
+                    lives = max(0, lives - 1)
+                }
+                feedback = "ŠPATNĚ! Zkus další odpověď."
+                speak("Špatně!")
+                if lives <= 0 {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { finishQuiz() }
+                } else {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.75) {
+                        selectedAnswer = nil
+                        feedback = ""
+                    }
+                }
             }
-        } else { score += answer.value }
-        if index + 1 < questions.count { index += 1 }
-        else { finishQuiz() }
+            return
+        }
+        score += answer.value
+        selectedAnswer = answer.id
+        if index + 1 < questions.count {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { index += 1; selectedAnswer = nil }
+        } else {
+            finishQuiz()
+        }
     }
+    private func advanceFootballQuestion() {
+        guard screen == "quiz" else { return }
+        if index + 1 < questions.count {
+            index += 1
+            selectedAnswer = nil
+            feedback = ""
+        } else {
+            finishQuiz()
+        }
+    }
+    private func speak(_ phrase: String) {
+        speech.stopSpeaking(at: .immediate)
+        let utterance = AVSpeechUtterance(string: phrase)
+        utterance.voice = AVSpeechSynthesisVoice(language: "cs-CZ")
+        utterance.rate = 0.48
+        speech.speak(utterance)
+    }
+
     private func finishQuiz() {
-        let percent = mode == "FOOTBALL IQ TEST" || mode == "BARÇA IQ TEST" ? normalizedPercent : (mode == "AURA TEST" ? score : normalizedPercent)
+        let percent = isFootballMode ? normalizedPercent : (mode == "AURA TEST" ? score : normalizedPercent)
         history.append("\(mode): \(score) • \(percent)%")
         saveHistory()
         screen = "result"
