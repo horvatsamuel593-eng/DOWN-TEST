@@ -619,7 +619,8 @@ class MainActivity : AppCompatActivity() {
         Question("Jak se jmenuje slavná mládežnická akademie Realu Madrid?", listOf("La Fábrica" to 1, "La Masia" to 0, "Clairefontaine" to 0, "De Toekomst" to 0)),
         Question("Který hráč nosil číslo 4 a působil dlouhá léta jako kapitán Realu Madrid?", listOf("Sergio Ramos" to 1, "Marcelo" to 0, "Toni Kroos" to 0, "Casemiro" to 0)),
         Question("Který klub porazil Real Madrid ve finále Ligy mistrů 2000?", listOf("Valencia" to 1, "Bayer Leverkusen" to 0, "Juventus" to 0, "Bayern Mnichov" to 0)),
-        Question("Který italský trenér dovedl Real Madrid k triumfům v Lize mistrů v letech 2014, 2022 a 2024?", listOf("Carlo Ancelotti" to 1, "Fabio Capello" to 0, "Arrigo Sacchi" to 0, "Massimiliano Allegri" to 0))
+        Question("Který italský trenér dovedl Real Madrid k triumfům v Lize mistrů v letech 2014, 2022 a 2024?", listOf("Carlo Ancelotti" to 1, "Fabio Capello" to 0, "Arrigo Sacchi" to 0, "Massimiliano Allegri" to 0)),
+        Question("Který hráč Realu Madrid vstřelil hattrick ve finále Ligy mistrů 2018?", listOf("Žádný hráč Realu Madrid" to 1, "Cristiano Ronaldo" to 0, "Karim Benzema" to 0, "Gareth Bale" to 0))
     )
 
     private fun czechFootballIqQuestions(): List<Question> = listOf(
@@ -644,7 +645,8 @@ class MainActivity : AppCompatActivity() {
         Question("Jak se jmenuje nejvyšší česká fotbalová soutěž?", listOf("Chance Liga" to 1, "Národní liga" to 0, "Český pohár" to 0, "Superpohár" to 0)),
         Question("Který klub hraje domácí zápasy na stadionu Andrův stadion?", listOf("Sigma Olomouc" to 1, "Baník Ostrava" to 0, "Slovan Liberec" to 0, "FK Teplice" to 0)),
         Question("Který český útočník hrál za Borussii Dortmund a měřil téměř dva metry?", listOf("Jan Koller" to 1, "Milan Baroš" to 0, "Vratislav Lokvenc" to 0, "Libor Sionko" to 0)),
-        Question("Který český hráč vstřelil vítězný gól ve finále EURO 1976?", listOf("Antonín Panenka" to 0, "Zdeněk Nehoda" to 0, "Ve finále rozhodl penaltový rozstřel" to 1, "Ivo Viktor" to 0))
+        Question("Který český hráč vstřelil vítězný gól ve finále EURO 1976?", listOf("Antonín Panenka" to 0, "Zdeněk Nehoda" to 0, "Ve finále rozhodl penaltový rozstřel" to 1, "Ivo Viktor" to 0)),
+        Question("Který český klub vyhrál Pohár vítězů pohárů v roce 1969?", listOf("Slovan Bratislava" to 1, "Sparta Praha" to 0, "Dukla Praha" to 0, "Baník Ostrava" to 0))
     )
 
     private fun footballIqQuestions(): List<Question> = listOf(
