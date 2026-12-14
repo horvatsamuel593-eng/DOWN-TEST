@@ -21,6 +21,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Download football quiz photos
+        run: |
+          set -euo pipefail
+          mkdir -p ios_new/DownTest/Resources
+          download_image() {
+            local name="$1"
+            local url="$2"
+            curl -L --fail --silent --show-error "$url" -o "ios_new/DownTest/Resources/$name"
+            test -s "ios_new/DownTest/Resources/$name"
+          }
+          download_image madrid_bernabeu_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Santiago_Bernabeu_Stadium.jpg"
+          download_image madrid_ronaldo_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_Madrid.jpg"
+          download_image madrid_modric_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Luka_Modri%C4%87_Real_Madrid.jpg"
+          download_image czech_nedved_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Pavel_Nedv%C4%9Bd.jpg"
+          download_image czech_cech_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Petr_Cech_National.JPG"
+          download_image czech_team_2006_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Closeup_Czech_Republic_versus_Ghana_at_2006_World_Cup.jpg"
+          echo "All iOS quiz photos downloaded."
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
