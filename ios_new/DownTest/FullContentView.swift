@@ -267,15 +267,12 @@ struct FullContentView: View {
                     wrongQuestions.insert(index)
                     lives = max(0, lives - 1)
                 }
-                feedback = "ŠPATNĚ! Zkus další odpověď."
+                feedback = "ŠPATNĚ! Další otázka..."
                 speak("Špatně!")
                 if lives <= 0 {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { finishQuiz() }
                 } else {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.75) {
-                        selectedAnswer = nil
-                        feedback = ""
-                    }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.75) { advanceFootballQuestion() }
                 }
             }
             return
