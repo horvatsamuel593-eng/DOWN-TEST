@@ -256,14 +256,23 @@ struct FullContentView: View {
         if name == "FOOTBALL IQ TEST" { playClip(14) }
     }
     private func playClip(_ number: Int) {
-        guard let url = Bundle.main.url(forResource: String(format: "cast_%02d", number), withExtension: "mp3") else { return }
+        let filename = String(format: "cast_%02d", number)
+        guard let url = Bundle.main.url(forResource: filename, withExtension: "mp3") else {
+            print("Zvukový soubor nebyl nalezen: \\(filename).mp3")
+            return
+        }
         do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback, mode: .default, options: [])
+            try session.setActive(true)
             audioPlayer?.stop()
             audioPlayer = try AVAudioPlayer(contentsOf: url)
+            audioPlayer?.volume = 1.0
             audioPlayer?.prepareToPlay()
-            audioPlayer?.play()
+            let started = audioPlayer?.play() ?? false
+            print("Přehrávání \\(filename): \\(started)")
         } catch {
-            print("Nepodařilo se přehrát zvuk: \\(error)")
+            print("Nepodařilo se přehrát zvuk \\(filename): \\(error)")
         }
     }
 
