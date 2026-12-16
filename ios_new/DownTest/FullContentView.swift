@@ -33,6 +33,7 @@ struct FullContentView: View {
     @State private var selectedAnswer: String? = nil
     @State private var feedback = ""
     @State private var speech = AVSpeechSynthesizer()
+    @State private var audioPlayer: AVAudioPlayer?
     @State private var showCamera = false
     @State private var noticeMessage: String?
 
@@ -253,22 +254,34 @@ struct FullContentView: View {
         guard !questions.isEmpty else { notice("Otázky se nepodařilo načíst."); return }
         screen = "quiz"
     }
+    private func playClip(_ number: Int) {
+        guard let url = Bundle.main.url(forResource: String(format: "cast_%02d", number), withExtension: "mp3") else { return }
+        do {
+            audioPlayer?.stop()
+            audioPlayer = try AVAudioPlayer(contentsOf: url)
+            audioPlayer?.prepareToPlay()
+            audioPlayer?.play()
+        } catch {
+            print("Nepodařilo se přehrát zvuk: \\(error)")
+        }
+    }
+
     private func choose(_ answer: QuizAnswer) {
         guard selectedAnswer == nil else { return }
         if isFootballMode {
             selectedAnswer = answer.id
             if answer.value == 1 {
                 score += 1
-                feedback = ["GÓÓÓL! Tohle byla fotbalová paráda! ⚽🔥", "Správně! Máš to v malíku. 🧠", "Přesně tak! Komentátor už křičí góóól! 🎙️", "Trefa! Tvoje fotbalové IQ jede! 💪"].randomElement()!
-                speak("Správně!")
+                feedback = "Správně! ⚽"
+                playClip(Int.random(in: 1...5))
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.65) { advanceFootballQuestion() }
             } else {
                 if !wrongQuestions.contains(index) {
                     wrongQuestions.insert(index)
                     lives = max(0, lives - 1)
                 }
-                feedback = ["Vedle! To by gólman chytil i poslepu. 😅", "Ajaj, tohle nebylo ono. Zkus další! 🤦", "Špatně! VAR to tentokrát nezachrání. 📺", "Tohle utekl míč do autu. Pokračujeme! ⚽"].randomElement()!
-                speak("Špatně!")
+                feedback = "Špatně! ⚽"
+                playClip(Int.random(in: 6...13))
                 if lives <= 0 {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { finishQuiz() }
                 } else {
