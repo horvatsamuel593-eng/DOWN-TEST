@@ -259,7 +259,7 @@ struct FullContentView: View {
             selectedAnswer = answer.id
             if answer.value == 1 {
                 score += 1
-                feedback = "SPRÁVNĚ! ⚽"
+                feedback = ["GÓÓÓL! Tohle byla fotbalová paráda! ⚽🔥", "Správně! Máš to v malíku. 🧠", "Přesně tak! Komentátor už křičí góóól! 🎙️", "Trefa! Tvoje fotbalové IQ jede! 💪"].randomElement()!
                 speak("Správně!")
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.65) { advanceFootballQuestion() }
             } else {
@@ -267,7 +267,7 @@ struct FullContentView: View {
                     wrongQuestions.insert(index)
                     lives = max(0, lives - 1)
                 }
-                feedback = "ŠPATNĚ! Další otázka..."
+                feedback = ["Vedle! To by gólman chytil i poslepu. 😅", "Ajaj, tohle nebylo ono. Zkus další! 🤦", "Špatně! VAR to tentokrát nezachrání. 📺", "Tohle utekl míč do autu. Pokračujeme! ⚽"].randomElement()!
                 speak("Špatně!")
                 if lives <= 0 {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { finishQuiz() }
