@@ -68,6 +68,18 @@ jobs:
           path: ios_new/build/Build/Products/Debug-iphonesimulator/DOWN_TEST_NEW.app
           if-no-files-found: error
 
+      - name: Package iOS Simulator app for browser testing
+        run: |
+          cd ios_new/build/Build/Products/Debug-iphonesimulator
+          /usr/bin/zip -qr "$GITHUB_WORKSPACE/DOWN-TEST-iOS-Simulator.zip" DOWN_TEST_NEW.app
+
+      - name: Upload browser-test package
+        uses: actions/upload-artifact@v4
+        with:
+          name: DOWN-TEST-iOS-Simulator-ZIP
+          path: DOWN-TEST-iOS-Simulator.zip
+          if-no-files-found: error
+
       - name: Build iPhone device app (unsigned)
         working-directory: ios_new
         run: |
