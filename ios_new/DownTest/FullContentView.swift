@@ -253,6 +253,7 @@ struct FullContentView: View {
         feedback = ""
         guard !questions.isEmpty else { notice("Otázky se nepodařilo načíst."); return }
         screen = "quiz"
+        if name == "FOOTBALL IQ TEST" { playClip(14) }
     }
     private func playClip(_ number: Int) {
         guard let url = Bundle.main.url(forResource: String(format: "cast_%02d", number), withExtension: "mp3") else { return }
