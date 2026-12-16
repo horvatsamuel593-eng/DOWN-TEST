@@ -33,7 +33,6 @@ struct FullContentView: View {
     @State private var selectedAnswer: String? = nil
     @State private var feedback = ""
     @State private var speech = AVSpeechSynthesizer()
-    @State private var audioPlayer: AVAudioPlayer?
     @State private var showCamera = false
     @State private var noticeMessage: String?
 
@@ -253,60 +252,6 @@ struct FullContentView: View {
         feedback = ""
         guard !questions.isEmpty else { notice("Otázky se nepodařilo načíst."); return }
         screen = "quiz"
-        if name == "FOOTBALL IQ TEST" { playClip(14) }
-    }
-    private func playClip(_ number: Int) {
-        let filename = String(format: "cast_%02d", number)
-        guard let url = Bundle.main.url(forResource: filename, withExtension: "mp3") else {
-            print("Zvukový soubor nebyl nalezen: \\(filename).mp3")
-            return
-        }
-        do {
-            let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playback, mode: .default, options: [])
-            try session.setActive(true)
-            audioPlayer?.stop()
-            audioPlayer = try AVAudioPlayer(contentsOf: url)
-            audioPlayer?.volume = 1.0
-            audioPlayer?.prepareToPlay()
-            let started = audioPlayer?.play() ?? false
-            print("Přehrávání \\(filename): \\(started)")
-        } catch {
-            print("Nepodařilo se přehrát zvuk \\(filename): \\(error)")
-        }
-    }
-
-    private func choose(_ answer: QuizAnswer) {
-        guard selectedAnswer == nil else { return }
-        if isFootballMode {
-            selectedAnswer = answer.id
-            if answer.value == 1 {
-                score += 1
-                feedback = "Správně! ⚽"
-                playClip(Int.random(in: 1...5))
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.65) { advanceFootballQuestion() }
-            } else {
-                if !wrongQuestions.contains(index) {
-                    wrongQuestions.insert(index)
-                    lives = max(0, lives - 1)
-                }
-                feedback = "Špatně! ⚽"
-                playClip(Int.random(in: 6...13))
-                if lives <= 0 {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { finishQuiz() }
-                } else {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.75) { advanceFootballQuestion() }
-                }
-            }
-            return
-        }
-        score += answer.value
-        selectedAnswer = answer.id
-        if index + 1 < questions.count {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { index += 1; selectedAnswer = nil }
-        } else {
-            finishQuiz()
-        }
     }
     private func advanceFootballQuestion() {
         guard screen == "quiz" else { return }
