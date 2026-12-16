@@ -7,7 +7,6 @@ import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.media.MediaPlayer
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.view.Gravity
@@ -61,56 +60,6 @@ class MainActivity : AppCompatActivity() {
     private val selectedAnswers = mutableMapOf<Int, Int>()
 
     private var tts: TextToSpeech? = null
-    private var audioPlayer: MediaPlayer? = null
-
-    private fun playClip(clipNumber: Int, onComplete: (() -> Unit)? = null) {
-        audioPlayer?.release()
-        audioPlayer = null
-        val clipId = if (clipNumber in 1..14) {
-            resources.getIdentifier("cast_${clipNumber.toString().padStart(2, '0')}", "raw", packageName)
-        } else 0
-        if (clipId == 0) {
-            Toast.makeText(this, "Zvuk $clipNumber nebyl nalezen.", Toast.LENGTH_SHORT).show()
-            onComplete?.invoke()
-            return
-        }
-        try {
-            val player = MediaPlayer()
-            audioPlayer = player
-            player.setOnCompletionListener {
-                if (audioPlayer === player) audioPlayer = null
-                player.release()
-                onComplete?.invoke()
-            }
-            player.setOnErrorListener { _, what, extra ->
-                if (audioPlayer === player) audioPlayer = null
-                player.release()
-                Toast.makeText(this, "Chyba přehrávání zvuku ($what/$extra).", Toast.LENGTH_SHORT).show()
-                onComplete?.invoke()
-                true
-            }
-            val descriptor = resources.openRawResourceFd(clipId)
-            if (descriptor == null) {
-                player.release()
-                audioPlayer = null
-                onComplete?.invoke()
-                return
-            }
-            descriptor.use { player.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
-            player.setOnPreparedListener { it.start() }
-            player.prepareAsync()
-        } catch (e: Exception) {
-            audioPlayer?.release()
-            audioPlayer = null
-            Toast.makeText(this, "Zvuk se nepodařilo připravit: ${e.message}", Toast.LENGTH_SHORT).show()
-            onComplete?.invoke()
-        }
-    }
-
-    private fun playRandomClip(range: IntRange, onComplete: (() -> Unit)? = null) {
-        playClip(range.random(), onComplete)
-    }
-
     private var cameraProvider: ProcessCameraProvider? = null
     private var previewView: PreviewView? = null
 
@@ -577,8 +526,6 @@ class MainActivity : AppCompatActivity() {
         pendingQuizRestart = ""
         questionType = "FOOTBALL PASS"
         tts?.stop()
-        audioPlayer?.release()
-        audioPlayer = null
         showFootballPassScreen()
     }
 
@@ -738,7 +685,6 @@ class MainActivity : AppCompatActivity() {
         }.shuffled()
 
         showQuestion()
-        if (name == "FOOTBALL IQ TEST" && playIntro) playClip(14)
     }
 
     private fun showQuestion() {
@@ -840,7 +786,6 @@ class MainActivity : AppCompatActivity() {
                             if (tts == null) startQuestions(questionType, playIntro = false)
                             return@setOnClickListener
                         }
-                        playRandomClip(6..10)
                         selectedAnswers[questionIndex] = index
                         showQuestion()
                         return@setOnClickListener
@@ -848,7 +793,6 @@ class MainActivity : AppCompatActivity() {
                     selectedAnswers[questionIndex] = index
                     button.backgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(48, 190, 105))
                     showQuestion()
-                    playRandomClip(1..5) { advanceFootballQuestion() }
                 } else {
                     selectedAnswers[questionIndex] = index
                     showQuestion()
@@ -1291,8 +1235,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         stopCamera()
-        audioPlayer?.release()
-        audioPlayer = null
         tts?.stop()
         tts?.shutdown()
         tts = null
