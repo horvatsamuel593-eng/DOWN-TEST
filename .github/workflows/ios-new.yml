@@ -42,6 +42,13 @@ jobs:
           download_image czech_team_2006_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Closeup_Czech_Republic_versus_Ghana_at_2006_World_Cup.jpg"
           echo "All iOS quiz photos downloaded."
 
+      - name: Copy original Android voice clips into iOS app
+        run: |
+          set -euo pipefail
+          mkdir -p ios_new/DownTest/Resources
+          cp app/src/main/res/raw/cast_*.mp3 ios_new/DownTest/Resources/
+          ls -lh ios_new/DownTest/Resources/cast_*.mp3
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
