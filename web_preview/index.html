@@ -28,7 +28,8 @@ h2{font-size:23px;margin:0 0 14px;text-align:center}.hint{text-align:center;colo
 const modes=[["💀","DOWN TEST"],["✨","AURA TEST"],["😎","GOONER TEST"],["🤡","TROLL TEST"],["🗿","GIGACHAD TEST"],["🧠","BRAINROT TEST"],["🤖","NPC TEST"],["🐺","SIGMA TEST"],["⚽","FOOTBALL PASS"]];
 const football=["FOOTBALL IQ TEST","BARÇA IQ TEST","REAL MADRID IQ TEST","CZECH FOOTBALL IQ TEST"];
 let bank={},mode="DOWN TEST",questions=[],index=0,score=0,lives=3,selected=null,feedback="",history=JSON.parse(localStorage.getItem("downTestHistory")||"[]"),timer=null;
-const el=id=>document.getElementById(id),screen=el("screen");\nfunction shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}return items}
+const el=id=>document.getElementById(id),screen=el("screen");
+function shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}return items}
 const isFootball=()=>football.includes(mode);
 function button(label,fn,cls=""){const b=document.createElement("button");b.className="btn "+cls;b.textContent=label;b.onclick=fn;return b}
 function showMenu(){stopCamera();clearTimeout(timer);el("subtitle").textContent="Vyber si svůj test!";screen.innerHTML="";const wrap=document.createElement("div");wrap.className="stack";modes.forEach(([emoji,name])=>wrap.append(button(emoji+" "+name,()=>{mode=name;name==="FOOTBALL PASS"?showPass():showChoice()})));wrap.append(button("📚 HISTORIE",showHistory,"gray"));screen.append(wrap)}
