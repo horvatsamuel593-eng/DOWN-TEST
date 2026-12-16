@@ -67,3 +67,22 @@ jobs:
           name: DOWN-TEST-iOS-New-Simulator
           path: ios_new/build/Build/Products/Debug-iphonesimulator/DOWN_TEST_NEW.app
           if-no-files-found: error
+
+      - name: Build iPhone device app (unsigned)
+        working-directory: ios_new
+        run: |
+          xcodebuild \
+            -project DOWN_TEST_NEW.xcodeproj \
+            -scheme DOWN_TEST_NEW \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            -derivedDataPath device-build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Upload iPhone device app
+        uses: actions/upload-artifact@v4
+        with:
+          name: DOWN-TEST-iOS-New-Device-Unsigned
+          path: ios_new/device-build/Build/Products/Release-iphoneos/DOWN_TEST_NEW.app
+          if-no-files-found: error
