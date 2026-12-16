@@ -28,7 +28,10 @@ jobs:
           download_image() {
             local name="$1"
             local url="$2"
-            curl -L --fail --silent --show-error "$url" -o "ios_new/DownTest/Resources/$name"
+            curl -L --fail --silent --show-error \
+              --retry 5 --retry-all-errors --retry-delay 5 --retry-max-time 120 \
+              --user-agent "DOWN-TEST-iOS-build/1.0" \
+              "$url" -o "ios_new/DownTest/Resources/$name"
             test -s "ios_new/DownTest/Resources/$name"
           }
           download_image madrid_bernabeu_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Santiago_Bernabeu_Stadium.jpg"
