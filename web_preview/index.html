@@ -7,19 +7,23 @@
 <title>DOWN TEST</title>
 <style>
 :root{color-scheme:dark;--purple:#9146ff;--gold:#ffd232;--bg:#120c1e;--panel:#211632;--muted:#b9adc9}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#302044 0,var(--bg) 58%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-#app{width:min(100%,560px);min-height:100vh;margin:auto;padding:22px 18px 34px;display:flex;flex-direction:column}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#08060d;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:flex;justify-content:center;align-items:center;padding:0}
+#device{width:min(100vw,430px);height:100dvh;min-height:620px;background:radial-gradient(ellipse at top,#302044 0,var(--bg) 58%);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.ios-status{height:42px;flex:none;padding:12px 25px 0;display:flex;justify-content:space-between;align-items:flex-start;font-size:13px;font-weight:750;letter-spacing:.2px;background:#120c1e}
+.ios-status .island{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:92px;height:24px;border-radius:20px;background:#030206}
+#app{width:100%;height:calc(100% - 42px);min-height:0;margin:auto;padding:14px 18px 24px;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:600px){#device{height:min(900px,94dvh);border:8px solid #25222b;border-radius:42px;box-shadow:0 20px 80px #000b} .ios-status{border-radius:34px 34px 0 0} }
 header{text-align:center;padding:12px 0 22px}h1{font-size:clamp(28px,8vw,38px);margin:0;color:var(--purple);font-weight:950;letter-spacing:.5px;text-shadow:0 0 22px #9146ff55}
 .sub{color:var(--muted);margin:8px 0 0}.stack{display:grid;gap:11px}.btn{border:0;border-radius:14px;padding:15px 14px;background:var(--purple);color:white;font-size:16px;font-weight:750;width:100%;cursor:pointer;box-shadow:0 5px 16px #0003}.btn:active{transform:scale(.985);filter:brightness(.88)}.btn.gray{background:#51465f}.btn.gold{background:#a87900;color:#fff}.btn.red{background:#b8324b}.btn.green{background:#16834d}.btn:disabled{opacity:.65;cursor:default}
 .panel{background:#211632eF;border:1px solid #ffffff17;border-radius:18px;padding:18px;margin:6px 0 14px;box-shadow:0 12px 30px #0003}
 h2{font-size:23px;margin:0 0 14px;text-align:center}.hint{text-align:center;color:var(--muted);font-size:14px;line-height:1.5}.goldText{color:var(--gold)}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.small{font-size:13px;color:var(--muted)}.progress{height:8px;background:#ffffff20;border-radius:9px;overflow:hidden;margin:10px 0 17px}.bar{height:100%;background:var(--purple);transition:width .2s}.question{font-size:21px;font-weight:800;text-align:center;line-height:1.35;margin:16px 0 20px}.answers{display:grid;gap:10px}.answer{background:var(--purple);text-align:left}.answer.correct{background:#16834d}.answer.wrong{background:#b8324b}.feedback{text-align:center;min-height:28px;color:var(--gold);font-weight:800;margin-top:12px}.score{font-size:42px;text-align:center;color:var(--gold);font-weight:950;margin:10px 0}.hidden{display:none!important}.historyItem{padding:12px;border-bottom:1px solid #ffffff18;color:#eee}.foot{margin-top:auto;text-align:center;color:#80758e;font-size:11px;padding-top:22px}
 </style>
 </head>
-<body><main id="app">
+<body><div id="device"><div class="ios-status"><span>9:41</span><span class="island"></span><span>●●● ▰</span></div><main id="app">
 <header><h1>💀 DOWN TEST</h1><p class="sub" id="subtitle">Vyber si svůj test!</p></header>
 <section id="screen"></section>
-<div class="foot">DOWN TEST • webová testovací verze</div>
-</main>
+<div class="foot">DOWN TEST • iPhone preview</div>
+</main></div>
 <script>
 const modes=[["💀","DOWN TEST"],["✨","AURA TEST"],["😎","GOONER TEST"],["🤡","TROLL TEST"],["🗿","GIGACHAD TEST"],["🧠","BRAINROT TEST"],["🤖","NPC TEST"],["🐺","SIGMA TEST"],["⚽","FOOTBALL PASS"]];
 const football=["FOOTBALL IQ TEST","BARÇA IQ TEST","REAL MADRID IQ TEST","CZECH FOOTBALL IQ TEST"];
