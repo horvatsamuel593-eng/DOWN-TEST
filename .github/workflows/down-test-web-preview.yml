@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - web-preview
-    paths:
-      - 'web_preview/**'
-      - '.github/workflows/down-test-web-preview.yml'
   workflow_dispatch:
 
 permissions:
@@ -20,21 +17,16 @@ concurrency:
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Upload web preview
         uses: actions/upload-pages-artifact@v3
         with:
           path: web_preview
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
