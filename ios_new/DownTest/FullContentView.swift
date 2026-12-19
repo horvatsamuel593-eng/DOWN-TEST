@@ -121,10 +121,9 @@ struct FullContentView: View {
                     .font(.caption.bold()).foregroundStyle(.white)
                     .padding(9).background(Color.gray.opacity(0.45)).clipShape(RoundedRectangle(cornerRadius: 10))
             }
-            Text("OTÁZKA \\(index + 1) / \\(questions.count)").foregroundStyle(gold).font(.headline)
             ProgressView(value: Double(index + 1), total: Double(max(questions.count,1))).tint(purple)
             if isFootball {
-                Text("❤️ ŽIVOTY: \\(lives) / 3").font(.headline).foregroundStyle(lives == 1 ? .red : gold)
+                Text("❤️ ŽIVOTY: \(lives) / 3").font(.headline).foregroundStyle(lives == 1 ? .red : gold)
             }
             ScrollView {
                 Text(questions[index].title).font(.title2.bold()).multilineTextAlignment(.center).padding(.vertical, 16)
@@ -253,6 +252,30 @@ struct FullContentView: View {
         guard !questions.isEmpty else { notice("Otázky se nepodařilo načíst."); return }
         screen = "quiz"
     }
+    private func choose(_ answer: QuizAnswer) {
+        guard selectedAnswer == nil else { return }
+        selectedAnswer = answer.id
+        if isFootballMode {
+            if answer.value == 1 {
+                score += 1
+                feedback = "Správně! ✅"
+            } else {
+                lives -= 1
+                feedback = "Špatně! ❌"
+            }
+        } else {
+            score += answer.value
+            feedback = answer.value > 0 ? "Dobře! ✅" : "To není ono. ❌"
+        }
+        if isFootballMode && lives <= 0 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { finishQuiz() }
+            return
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            advanceFootballQuestion()
+        }
+    }
+
     private func advanceFootballQuestion() {
         guard screen == "quiz" else { return }
         if index + 1 < questions.count {
