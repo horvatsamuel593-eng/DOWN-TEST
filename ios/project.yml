@@ -13,7 +13,8 @@ targets:
     sources:
       - DownTest
     resources:
-      - DownTest/Resources/questions.json
+      - path: DownTest/Resources
+        buildPhase: resources
     info:
       path: DownTest/Info.plist
       properties:
