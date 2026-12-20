@@ -4,7 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "web_preview/**"
+      - "index.html"
+      - "icon-512.png"
+      - "manifest.json"
+      - "service-worker.js"
       - ".github/workflows/publish-website.yml"
   workflow_dispatch:
 
@@ -28,10 +31,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Prepare interactive DOWN TEST web preview
+      - name: Prepare DOWN TEST website
         run: |
           mkdir -p _site
-          cp -R web_preview/. _site/
+          cp index.html icon-512.png manifest.json service-worker.js _site/
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
