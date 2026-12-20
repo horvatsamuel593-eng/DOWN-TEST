@@ -18,6 +18,29 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Download and prepare Android quiz photos
+        run: |
+          set -euo pipefail
+          mkdir -p ios/DownTest/Resources
+          names="aguero anfield barca_abidal_photo barca_camp_nou barca_deco_photo barca_johan_cruyff barca_kluivert_photo barca_olimpic barca_rivaldo_photo barca_villa_photo bergkamp dunfermline_logo elversberg_logo estadio_azteca estadio_da_luz etoo metalist_logo pirlo san_siro seedorf signal_iduna_park"
+          for name in $names; do
+            curl -L --fail --silent --show-error --retry 4 \
+              "https://raw.githubusercontent.com/horvatsamuel593-eng/DOWN-TEST/main/ios/DownTest/Resources/$name.webp" \
+              -o "ios/DownTest/Resources/$name.webp"
+            test -s "ios/DownTest/Resources/$name.webp"
+          done
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet Pillow
+          .venv/bin/python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          folder = Path("ios/DownTest/Resources")
+          for source in folder.glob("*.webp"):
+              with Image.open(source) as image:
+                  image.convert("RGBA").save(folder / (source.stem + ".png"), format="PNG")
+          print("Prepared all Android quiz photos for iOS.")
+          PY
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
