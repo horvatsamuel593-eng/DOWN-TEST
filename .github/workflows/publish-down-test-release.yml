@@ -1,0 +1,30 @@
+name: Publish DOWN TEST Android APK Release
+
+on:
+  push:
+    paths:
+      - ".github/workflows/publish-down-test-release.yml"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download successful Android APK artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H "Accept: application/vnd.github+json" \
+            /repos/${{ github.repository }}/actions/artifacts/16082728847/zip > artifact.zip
+          unzip -o artifact.zip -d apk
+          test -f apk/DOWN_TEST_ONLINE.apk
+      - name: Create GitHub release and upload APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0 apk/DOWN_TEST_ONLINE.apk \
+            --title "DOWN TEST 1.0.0" \
+            --notes "První veřejné vydání DOWN TEST pro Android."
