@@ -1,6 +1,7 @@
 name: Publish DOWN TEST Android APK Release
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - ".github/workflows/publish-down-test-release.yml"
