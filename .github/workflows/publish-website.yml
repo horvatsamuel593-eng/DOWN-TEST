@@ -4,10 +4,6 @@ on:
   push:
     branches: [main]
     paths:
-      - "index.html"
-      - "icon-512.png"
-      - "manifest.json"
-      - "service-worker.js"
       - ".github/workflows/publish-website.yml"
   workflow_dispatch:
 
@@ -27,14 +23,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout workflow repository
         uses: actions/checkout@v4
+      - name: Checkout correct web preview
+        uses: actions/checkout@v4
+        with:
+          ref: web-preview
+          path: web-preview
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Prepare DOWN TEST website
+      - name: Prepare correct DOWN TEST website
         run: |
           mkdir -p _site
-          cp index.html icon-512.png manifest.json service-worker.js _site/
+          cp web-preview/index.html web-preview/manifest.json web-preview/service-worker.js web-preview/icon-512.png _site/
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
