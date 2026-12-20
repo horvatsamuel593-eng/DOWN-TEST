@@ -127,12 +127,26 @@ struct FullContentView: View {
             }
             ScrollView {
                 Text(questions[index].title).font(.title2.bold()).multilineTextAlignment(.center).padding(.vertical, 16)
-                if let asset = questions[index].imageAsset, let photo = loadQuizImage(asset) {
-                    Image(uiImage: photo)
-                        .resizable()
-                        .scaledToFit()
+                if let asset = questions[index].imageAsset {
+                    if let photo = loadQuizImage(asset) {
+                        Image(uiImage: photo)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(maxWidth: .infinity)
+                            .frame(maxHeight: 190)
+                    } else if asset == "botosani_logo" || asset == "vaduz_logo" {
+                        VStack(spacing: 4) {
+                            Text(asset == "botosani_logo" ? "FCB" : "FCV")
+                                .font(.system(size: 30, weight: .black))
+                            Text(asset == "botosani_logo" ? "BOTOȘANI" : "VADUZ")
+                                .font(.caption.bold())
+                        }
+                        .foregroundStyle(.white)
+                        .frame(width: 112, height: 92)
+                        .background(Color(red: 0.20, green: 0.22, blue: 0.34))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
                         .frame(maxWidth: .infinity)
-                        .frame(maxHeight: 190)
+                    }
                 }
                 VStack(spacing: 10) {
                     ForEach(questions[index].answers) { answer in
