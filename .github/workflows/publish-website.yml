@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "docs/**"
+      - "web_preview/**"
       - ".github/workflows/publish-website.yml"
   workflow_dispatch:
 
@@ -31,7 +31,7 @@ jobs:
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./docs"
+          path: "./web_preview"
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
