@@ -34,6 +34,8 @@ jobs:
               "$url" -o "ios_new/DownTest/Resources/$name"
             test -s "ios_new/DownTest/Resources/$name"
           }
+          download_image botosani_logo.webp "https://logowik.com/content/uploads/images/fc-botosani6767.logowik.com.webp"
+          download_image vaduz_logo.png "https://commons.wikimedia.org/wiki/Special:FilePath/FCV_Bildmarke_1-Farbig_Rot.png"
           download_image madrid_bernabeu_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Santiago_Bernabeu_Stadium.jpg"
           download_image madrid_ronaldo_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_Madrid.jpg"
           download_image madrid_modric_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Luka_Modri%C4%87_Real_Madrid.jpg"
@@ -64,7 +66,7 @@ jobs:
                   with Image.open(source) as image:
                       image.convert("RGBA").save(folder / (source.stem + ".png"), format="PNG")
           required = [
-              "metalist_logo", "elversberg_logo", "dunfermline_logo",
+              "metalist_logo", "elversberg_logo", "dunfermline_logo", "botosani_logo", "vaduz_logo",
               "signal_iduna_park",
               "estadio_azteca", "anfield", "san_siro", "estadio_da_luz",
               "pirlo", "etoo", "bergkamp", "seedorf", "aguero",
