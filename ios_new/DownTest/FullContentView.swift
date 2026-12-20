@@ -127,8 +127,12 @@ struct FullContentView: View {
             }
             ScrollView {
                 Text(questions[index].title).font(.title2.bold()).multilineTextAlignment(.center).padding(.vertical, 16)
-                if let asset = questions[index].imageAsset, UIImage(named: asset) != nil {
-                    Image(asset).resizable().scaledToFit().frame(maxHeight: 190)
+                if let asset = questions[index].imageAsset, let photo = loadQuizImage(asset) {
+                    Image(uiImage: photo)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: .infinity)
+                        .frame(maxHeight: 190)
                 }
                 VStack(spacing: 10) {
                     ForEach(questions[index].answers) { answer in
@@ -232,6 +236,21 @@ struct FullContentView: View {
     private func title(_ text: String, size: CGFloat) -> some View {
         Text(text).font(.system(size: size, weight: .heavy)).foregroundStyle(purple).multilineTextAlignment(.center)
     }
+    private func loadQuizImage(_ asset: String) -> UIImage? {
+        // Check both bundle root and Resources subfolder for bundled files.
+        for ext in ["png", "jpg", "jpeg"] {
+            if let url = Bundle.main.url(forResource: asset, withExtension: ext),
+               let image = UIImage(contentsOfFile: url.path) {
+                return image
+            }
+            if let url = Bundle.main.url(forResource: asset, withExtension: ext, subdirectory: "Resources"),
+               let image = UIImage(contentsOfFile: url.path) {
+                return image
+            }
+        }
+        return UIImage(named: asset)
+    }
+
     private func loadQuestions() {
         guard let url = Bundle.main.url(forResource: "questions", withExtension: "json"),
               let data = try? Data(contentsOf: url),
