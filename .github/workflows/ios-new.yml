@@ -35,19 +35,7 @@ jobs:
             test -s "ios_new/DownTest/Resources/$name"
           }
           download_image botosani_logo.webp "https://logowik.com/content/uploads/images/fc-botosani6767.logowik.com.webp"
-          VADUZ_URL="$(python3 - <<'PY'
-          import json, urllib.parse, urllib.request
-          title = urllib.parse.quote("File:FCV Bildmarke 1-Farbig Rot.png")
-          url = "https://commons.wikimedia.org/w/api.php?action=query&titles=" + title + "&prop=imageinfo&iiprop=url&format=json"
-          req = urllib.request.Request(url, headers={"User-Agent": "DOWN-TEST-iOS-build/1.0"})
-          with urllib.request.urlopen(req, timeout=30) as response:
-              data = json.load(response)
-          pages = data["query"]["pages"].values()
-          page = next(iter(pages))
-          print(page["imageinfo"][0]["url"])
-          PY
-          )"
-          download_image vaduz_logo.png "$VADUZ_URL"
+          download_image vaduz_logo.png "https://www.footylogos.com/downloads/logo/vaduz-logo-footylogos.png"
           download_image madrid_bernabeu_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Santiago_Bernabeu_Stadium.jpg"
           download_image madrid_ronaldo_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_Madrid.jpg"
           download_image madrid_modric_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Luka_Modri%C4%87_Real_Madrid.jpg"
