@@ -68,9 +68,10 @@ jobs:
           from pathlib import Path
           from PIL import Image
           folder = Path("ios_new/DownTest/Resources")
-          for source in folder.glob("*.webp"):
-              with Image.open(source) as image:
-                  image.convert("RGBA").save(folder / (source.stem + ".png"), format="PNG")
+          for pattern in ("*.webp", "*.jpg", "*.jpeg"):
+              for source in folder.glob(pattern):
+                  with Image.open(source) as image:
+                      image.convert("RGBA").save(folder / (source.stem + ".png"), format="PNG")
           required = [
               "metalist_logo", "elversberg_logo", "dunfermline_logo",
               "botosani_logo", "vaduz_logo", "signal_iduna_park",
