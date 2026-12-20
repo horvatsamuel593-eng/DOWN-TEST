@@ -14,6 +14,8 @@ jobs:
   publish-release:
     runs-on: ubuntu-latest
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
       - name: Download successful Android APK artifact
         env:
           GH_TOKEN: ${{ github.token }}
