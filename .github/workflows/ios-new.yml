@@ -46,6 +46,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ios_new/DownTest/Resources
+          # The original Football IQ Test also needs these two club crests.
+          curl -L --fail --silent --show-error --retry 4 \
+            "https://commons.wikimedia.org/wiki/Special:FilePath/FC_Boto%C8%99ani_logo.png" \
+            -o "ios_new/DownTest/Resources/botosani_logo.png"
+          curl -L --fail --silent --show-error --retry 4 \
+            "https://commons.wikimedia.org/wiki/Special:FilePath/FCV_Bildmarke_1-Farbig_Rot.png" \
+            -o "ios_new/DownTest/Resources/vaduz_logo.png"
+          test -s "ios_new/DownTest/Resources/botosani_logo.png"
+          test -s "ios_new/DownTest/Resources/vaduz_logo.png"
           names="aguero anfield barca_abidal_photo barca_camp_nou barca_deco_photo barca_johan_cruyff barca_kluivert_photo barca_olimpic barca_rivaldo_photo barca_villa_photo bergkamp dunfermline_logo elversberg_logo estadio_azteca estadio_da_luz etoo metalist_logo pirlo san_siro seedorf signal_iduna_park"
           for name in $names; do
             curl -L --fail --silent --show-error --retry 4 \
@@ -62,7 +71,18 @@ jobs:
           for source in folder.glob("*.webp"):
               with Image.open(source) as image:
                   image.convert("RGBA").save(folder / (source.stem + ".png"), format="PNG")
-          print("Prepared all 21 Android photos for the new iOS app.")
+          required = [
+              "metalist_logo", "elversberg_logo", "dunfermline_logo",
+              "botosani_logo", "vaduz_logo", "signal_iduna_park",
+              "estadio_azteca", "anfield", "san_siro", "estadio_da_luz",
+              "pirlo", "etoo", "bergkamp", "seedorf", "aguero",
+              "madrid_bernabeu_photo", "madrid_ronaldo_photo", "madrid_modric_photo",
+              "czech_nedved_photo", "czech_cech_photo", "czech_team_2006_photo"
+          ]
+          missing = [name for name in required if not (folder / (name + ".png")).is_file()]
+          if missing:
+              raise SystemExit("Missing required quiz images: " + ", ".join(missing))
+          print("Prepared and verified all required football quiz photos for the new iOS app.")
           PY
 
       - name: Install XcodeGen
