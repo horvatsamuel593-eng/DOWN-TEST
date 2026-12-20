@@ -42,6 +42,29 @@ jobs:
           download_image czech_team_2006_photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Closeup_Czech_Republic_versus_Ghana_at_2006_World_Cup.jpg"
           echo "All iOS quiz photos downloaded."
 
+      - name: Download Android quiz photos for the new iOS app
+        run: |
+          set -euo pipefail
+          mkdir -p ios_new/DownTest/Resources
+          names="aguero anfield barca_abidal_photo barca_camp_nou barca_deco_photo barca_johan_cruyff barca_kluivert_photo barca_olimpic barca_rivaldo_photo barca_villa_photo bergkamp dunfermline_logo elversberg_logo estadio_azteca estadio_da_luz etoo metalist_logo pirlo san_siro seedorf signal_iduna_park"
+          for name in $names; do
+            curl -L --fail --silent --show-error --retry 4 \
+              "https://raw.githubusercontent.com/horvatsamuel593-eng/DOWN-TEST/main/ios/DownTest/Resources/$name.webp" \
+              -o "ios_new/DownTest/Resources/$name.webp"
+            test -s "ios_new/DownTest/Resources/$name.webp"
+          done
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet Pillow
+          .venv/bin/python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          folder = Path("ios_new/DownTest/Resources")
+          for source in folder.glob("*.webp"):
+              with Image.open(source) as image:
+                  image.convert("RGBA").save(folder / (source.stem + ".png"), format="PNG")
+          print("Prepared all 21 Android photos for the new iOS app.")
+          PY
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
