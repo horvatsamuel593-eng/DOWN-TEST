@@ -48,7 +48,7 @@ jobs:
           mkdir -p ios_new/DownTest/Resources
           # The original Football IQ Test also needs these two club crests.
           curl -L --fail --silent --show-error --retry 4 \
-            "https://commons.wikimedia.org/wiki/Special:FilePath/FC_Boto%C8%99ani_logo.png" \
+            "https://commons.wikimedia.org/wiki/Special:FilePath/FC%20Boto%C8%99ani%20logo.png" \
             -o "ios_new/DownTest/Resources/botosani_logo.png"
           curl -L --fail --silent --show-error --retry 4 \
             "https://commons.wikimedia.org/wiki/Special:FilePath/FCV_Bildmarke_1-Farbig_Rot.png" \
