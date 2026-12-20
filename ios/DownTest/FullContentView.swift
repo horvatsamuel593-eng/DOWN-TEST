@@ -108,7 +108,6 @@ struct FullContentView: View {
     private var quiz: some View {
         VStack(spacing: 15) {
             title(mode, size: 27)
-            Text("OTÁZKA \(index + 1) / \(questions.count)").foregroundStyle(gold).font(.headline)
             ProgressView(value: Double(index + 1), total: Double(max(questions.count,1))).tint(purple)
             ScrollView {
                 Text(questions[index].title).font(.title2.bold()).multilineTextAlignment(.center).padding(.vertical, 16)
