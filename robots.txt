@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://horvatsamuel593-eng.github.io/DOWN-TEST/sitemap.xml
