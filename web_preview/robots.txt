@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 
-# DOWN TEST website sitemap
+# DOWN TEST website sitemaps
 Sitemap: https://horvatsamuel593-eng.github.io/DOWN-TEST/sitemap.xml
+Sitemap: https://horvatsamuel593-eng.github.io/DOWN-TEST/sitemap-down-test.txt
